@@ -1,0 +1,117 @@
+name: Vantage English — Recordatorios Diarios (Estilo Duolingo)
+
+on:
+  schedule:
+    # 08:00 AM hora de El Salvador (UTC-6) = 14:00 UTC
+    - cron: "0 14 * * *"
+    # 07:30 PM hora de El Salvador (UTC-6) = 01:30 UTC (día siguiente)
+    - cron: "30 1 * * *"
+  workflow_dispatch:
+    inputs:
+      slot:
+        description: "Tipo de recordatorio (manana / noche)"
+        required: false
+        default: "manana"
+
+jobs:
+  send-reminder:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Generar y enviar recordatorio diario estilo Duolingo
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          NTFY_TOPIC_LIZ: ${{ secrets.NTFY_TOPIC_LIZ }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          APP_URL: "https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/"
+          MANUAL_SLOT: ${{ inputs.slot }}
+        run: |
+          python3 - << 'PY'
+          import datetime
+          import json
+          import os
+          import urllib.request
+
+          app_url = os.environ.get("APP_URL", "")
+          now_utc = datetime.datetime.now(datetime.timezone.utc)
+          hour_sv = (now_utc.hour - 6) % 24
+          manual_slot = (os.environ.get("MANUAL_SLOT") or "").strip().lower()
+          is_evening = (manual_slot == "noche") or (not manual_slot and hour_sv >= 16)
+
+          daily_phrases = [
+              ("Keep me posted", "Mantenme al tanto", "Please keep me posted on the project."),
+              ("Figure out", "Resolver / Descifrar", "We will figure out the best solution together."),
+              ("On the same page", "En sintonía / De acuerdo", "Let's make sure we are on the same page."),
+              ("Wrap up", "Finalizar / Cerrar", "Let's wrap up this session in 5 minutes."),
+              ("Touch base", "Ponerse en contacto", "I'll touch base with you tomorrow morning."),
+              ("Heads up", "Aviso previo", "Quick heads up: our daily streak is waiting!"),
+              ("Worth the effort", "Vale la pena el esfuerzo", "Ten minutes of English every day is worth the effort."),
+          ]
+          day_idx = now_utc.timetuple().tm_yday % len(daily_phrases)
+          phrase, meaning, example = daily_phrases[day_idx]
+
+          if is_evening:
+              title = "Vantage English — Salva tu racha hoy"
+              tags = "owl,fire,alarm_clock"
+              priority = "high"
+              body = (
+                  f"🦉🔥 ¡Último llamado de hoy! No dejes morir tu racha de inglés.\n"
+                  f"Reto exprés (5 min): repite en voz alta:\n"
+                  f"👉 \"{phrase}\" ({meaning})\n"
+                  f"Ejemplo: {example}\n"
+                  f"Abre tu app: {app_url}"
+              )
+          else:
+              title = "Vantage English — Tu dosis diaria de inglés"
+              tags = "owl,sparkles"
+              priority = "default"
+              body = (
+                  f"☀️🦉 ¡Buenos días! 5 minutos hoy hacen la diferencia.\n"
+                  f"Frase del día: \"{phrase}\" = {meaning}\n"
+                  f"Ejemplo: {example}\n"
+                  f"Empieza tu misión diaria: {app_url}"
+              )
+
+          sent_any = False
+
+          def send_ntfy(topic: str, label: str):
+              global sent_any
+              topic = (topic or "").strip()
+              if not topic:
+                  return
+              req = urllib.request.Request(
+                  f"https://ntfy.sh/{topic}",
+                  data=body.encode("utf-8"),
+                  headers={
+                      "Title": title,
+                      "Priority": priority,
+                      "Tags": tags,
+                      "Click": app_url,
+                  },
+                  method="POST",
+              )
+              with urllib.request.urlopen(req, timeout=15) as resp:
+                  print(f"[ntfy:{label}] HTTP {resp.status}")
+                  sent_any = True
+
+          send_ntfy(os.environ.get("NTFY_TOPIC", ""), "primary")
+          send_ntfy(os.environ.get("NTFY_TOPIC_LIZ", ""), "liz")
+
+          tg_token = (os.environ.get("TELEGRAM_BOT_TOKEN") or "").strip()
+          tg_chat = (os.environ.get("TELEGRAM_CHAT_ID") or "").strip()
+          if tg_token and tg_chat:
+              payload = json.dumps({"chat_id": tg_chat, "text": f"{title}\n\n{body}"}).encode("utf-8")
+              req = urllib.request.Request(
+                  f"https://api.telegram.org/bot{tg_token}/sendMessage",
+                  data=payload,
+                  headers={"Content-Type": "application/json"},
+                  method="POST",
+              )
+              with urllib.request.urlopen(req, timeout=15) as resp:
+                  print(f"[telegram] HTTP {resp.status}")
+                  sent_any = True
+
+          if not sent_any:
+              print("ℹ️ Aún no hay canales configurados en GitHub Secrets (NTFY_TOPIC o TELEGRAM_BOT_TOKEN/TELEGRAM_CHAT_ID).")
+              print("Mensaje generado hoy:\n" + body)
+          PY

@@ -1,0 +1,19 @@
+# Secretos y configuracion local
+.env
+.env.*
+*.secret
+*.key
+*.pem
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editores / temporales
+.vscode/
+.idea/
+*.log
+*.tmp
+node_modules/
+__pycache__/

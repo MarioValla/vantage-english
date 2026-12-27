@@ -1,0 +1,17 @@
+vantage-english-kit/
+├── index.html                           # Plataforma web completa Vantage English
+├── manifest.json                        # Configuracion PWA para celular/tablet
+├── sw.js                                # Service Worker (carga rapida y modo app)
+├── icon.svg                             # Icono vectorial de la app
+├── README.md                            # Esta guia paso a paso
+├── ANTIGRAVITY_PROMPT.md                # Prompt listo para continuar en Antigravity
+├── .gitignore                           # Protege secretos locales
+├── .github/workflows/deploy-pages.yml   # Despliegue automatico a GitHub Pages
+├── .agent/skills/dager-english-method/  # Skill reutilizable del metodo de estudio
+│   ├── SKILL.md
+│   └── references/
+│       ├── metodologia.md
+│       └── plantillas.md
+└── seguimiento/                         # Expedientes Markdown locales por usuario
+    ├── mario/
+    └── liz/

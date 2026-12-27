@@ -1,0 +1,2114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Vantage English — Entrenador Diario</title>
+  <meta name="description" content="Plataforma PWA interactiva de inglés con rachas, lecciones tipo Duolingo, flashcards SRS, shadowing con voz y recordatorios automáticos diarios." />
+  <meta name="theme-color" content="#10b981" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <style>
+    :root {
+      --bg: #0b1120;
+      --bg-soft: #111827;
+      --card: #162033;
+      --card-hover: #1d2a42;
+      --border: rgba(148, 163, 184, 0.16);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --primary: #10b981;
+      --primary-dark: #059669;
+      --primary-glow: rgba(16, 185, 129, 0.22);
+      --amber: #f59e0b;
+      --orange: #f97316;
+      --indigo: #6366f1;
+      --rose: #f43f5e;
+      --sky: #38bdf8;
+      --radius: 18px;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font);
+      background: radial-gradient(circle at top right, #0f2933 0%, var(--bg) 48%, #070b14 100%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+      overflow-x: hidden;
+      padding-bottom: 84px;
+    }
+
+    /* Layout */
+    .app-shell {
+      display: grid;
+      grid-template-columns: 256px 1fr;
+      min-height: 100vh;
+    }
+
+    /* Sidebar (Desktop) */
+    .sidebar {
+      background: rgba(15, 23, 42, 0.85);
+      backdrop-filter: blur(16px);
+      border-right: 1px solid var(--border);
+      padding: 22px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 4px 8px;
+    }
+    .brand img { width: 42px; height: 42px; border-radius: 12px; }
+    .brand-title { font-size: 1.15rem; font-weight: 800; letter-spacing: -0.02em; }
+    .brand-sub { font-size: 0.72rem; color: var(--primary); font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; }
+
+    .profile-switcher {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: rgba(15, 23, 42, 0.9);
+      padding: 5px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+    }
+    .profile-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 8px 10px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .profile-btn.active {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #032219;
+      box-shadow: 0 4px 14px var(--primary-glow);
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+    .nav-item {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      padding: 12px 14px;
+      border-radius: 14px;
+      font-size: 0.94rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      transition: all 0.18s;
+      text-align: left;
+    }
+    .nav-item:hover { background: rgba(255, 255, 255, 0.04); color: var(--text); }
+    .nav-item.active {
+      background: var(--primary-glow);
+      border-color: rgba(16, 185, 129, 0.38);
+      color: #6ee7b7;
+    }
+    .nav-item .badge {
+      margin-left: auto;
+      background: var(--orange);
+      color: #fff;
+      font-size: 0.7rem;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-weight: 800;
+    }
+
+    .sidebar-footer {
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    /* Main Content */
+    .main {
+      max-width: 1020px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 22px 24px 48px;
+    }
+
+    /* Top HUD */
+    .hud {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: rgba(22, 32, 51, 0.85);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .hud-stats {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+    }
+    .stat-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid var(--border);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.9rem;
+    }
+    .stat-pill.streak { border-color: rgba(249, 115, 22, 0.45); color: #fdba74; }
+    .stat-pill.xp { border-color: rgba(245, 158, 11, 0.45); color: #fde047; }
+    .stat-pill.level { border-color: rgba(99, 102, 241, 0.45); color: #a5b4fc; }
+
+    .daily-progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 210px;
+      flex: 1;
+      max-width: 300px;
+    }
+    .progress-bar {
+      flex: 1;
+      height: 11px;
+      background: rgba(148, 163, 184, 0.16);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), #34d399, #facc15);
+      border-radius: 999px;
+      transition: width 0.4s cubic-bezier(.22,1,.36,1);
+    }
+    .progress-label { font-size: 0.8rem; color: var(--muted); font-weight: 700; white-space: nowrap; }
+
+    /* Mobile Header */
+    .mobile-header {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    /* Bottom Nav (Mobile) */
+    .bottom-nav {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(11, 17, 32, 0.95);
+      backdrop-filter: blur(16px);
+      border-top: 1px solid var(--border);
+      z-index: 50;
+      padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
+    }
+    .bottom-nav button {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      padding: 6px 4px;
+      border-radius: 12px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .bottom-nav button .ico { font-size: 1.25rem; }
+    .bottom-nav button.active { color: var(--primary); background: var(--primary-glow); }
+
+    /* Cards & Components */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .card-title { font-size: 1.15rem; font-weight: 800; letter-spacing: -0.01em; }
+    .card-sub { color: var(--muted); font-size: 0.88rem; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+
+    /* Buttons */
+    .btn {
+      border: none;
+      border-radius: 13px;
+      padding: 11px 18px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.12s, box-shadow 0.2s, background 0.2s;
+      color: var(--text);
+      background: #24334f;
+      border: 1px solid var(--border);
+    }
+    .btn:active { transform: translateY(1px) scale(0.98); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #032219;
+      border: none;
+      box-shadow: 0 5px 0 #047857, 0 8px 20px var(--primary-glow);
+    }
+    .btn-primary:hover { filter: brightness(1.06); }
+    .btn-amber {
+      background: linear-gradient(135deg, #fbbf24, var(--orange));
+      color: #1f1302;
+      border: none;
+      box-shadow: 0 4px 0 #c2410c;
+    }
+    .btn-indigo {
+      background: linear-gradient(135deg, #818cf8, var(--indigo));
+      color: #fff;
+      border: none;
+      box-shadow: 0 4px 0 #4338ca;
+    }
+    .btn-danger {
+      background: rgba(244, 63, 94, 0.16);
+      color: #fda4af;
+      border-color: rgba(244, 63, 94, 0.35);
+    }
+    .btn-sm { padding: 7px 12px; font-size: 0.8rem; border-radius: 10px; box-shadow: none; }
+
+    /* Mascot Coach Banner */
+    .mascot-banner {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.16), rgba(99, 102, 241, 0.14));
+      border: 1px solid rgba(16, 185, 129, 0.32);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      margin-bottom: 18px;
+    }
+    .mascot-avatar {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #10b981, #065f46);
+      display: grid;
+      place-items: center;
+      font-size: 1.9rem;
+      flex-shrink: 0;
+      box-shadow: 0 6px 18px var(--primary-glow);
+    }
+    .mascot-msg { font-weight: 700; font-size: 0.96rem; }
+    .mascot-sub { color: var(--muted); font-size: 0.83rem; margin-top: 2px; }
+
+    /* Weekly Streak Calendar */
+    .week-strip {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .day-chip {
+      background: rgba(15, 23, 42, 0.7);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 9px 4px;
+      text-align: center;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .day-chip .dot { font-size: 1.15rem; display: block; margin-top: 3px; }
+    .day-chip.done {
+      background: rgba(249, 115, 22, 0.16);
+      border-color: rgba(249, 115, 22, 0.5);
+      color: #fdba74;
+    }
+    .day-chip.today { border-color: var(--primary); box-shadow: 0 0 0 2px var(--primary-glow); }
+
+    /* Daily Quests */
+    .quest-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      margin-bottom: 10px;
+    }
+    .quest-item.done { border-color: rgba(16, 185, 129, 0.45); background: rgba(16, 185, 129, 0.08); }
+    .quest-icon { font-size: 1.35rem; }
+    .quest-info { flex: 1; }
+    .quest-name { font-weight: 700; font-size: 0.9rem; }
+    .quest-meta { font-size: 0.78rem; color: var(--muted); }
+
+    /* Learning Path Units */
+    .unit-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 16px;
+    }
+    .unit-card {
+      background: linear-gradient(160deg, rgba(30, 41, 59, 0.95), rgba(15, 23, 42, 0.95));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .unit-card:hover { transform: translateY(-3px); border-color: rgba(16, 185, 129, 0.45); }
+    .unit-card.completed { border-color: rgba(16, 185, 129, 0.55); }
+    .unit-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(99, 102, 241, 0.18);
+      color: #a5b4fc;
+      width: fit-content;
+    }
+    .unit-card.completed .unit-tag { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; }
+    .unit-title { font-size: 1.08rem; font-weight: 800; }
+    .unit-desc { font-size: 0.84rem; color: var(--muted); flex: 1; }
+
+    /* Lesson Modal / Active Exercise */
+    .lesson-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(7, 11, 20, 0.94);
+      backdrop-filter: blur(12px);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .lesson-overlay.open { display: flex; }
+    .lesson-box {
+      width: 100%;
+      max-width: 680px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: 0 24px 64px rgba(0,0,0,0.6);
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+    .lesson-top {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+    .q-type {
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--sky);
+      margin-bottom: 8px;
+    }
+    .q-prompt {
+      font-size: 1.32rem;
+      font-weight: 800;
+      margin-bottom: 18px;
+      line-height: 1.35;
+    }
+    .option-list { display: grid; gap: 10px; margin-bottom: 18px; }
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 2px solid var(--border);
+      background: rgba(15, 23, 42, 0.75);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.96rem;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .option-btn:hover { border-color: var(--sky); background: rgba(56, 189, 248, 0.08); }
+    .option-btn.selected { border-color: var(--primary); background: var(--primary-glow); }
+    .option-btn.correct { border-color: var(--primary); background: rgba(16, 185, 129, 0.25); color: #a7f3d0; }
+    .option-btn.wrong { border-color: var(--rose); background: rgba(244, 63, 94, 0.2); color: #fecdd3; }
+
+    /* Sentence Builder Tokens */
+    .answer-tray {
+      min-height: 58px;
+      border: 2px dashed rgba(148, 163, 184, 0.3);
+      border-radius: 14px;
+      padding: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+      background: rgba(15, 23, 42, 0.55);
+    }
+    .word-bank {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .token {
+      padding: 9px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      background: #1e293b;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      box-shadow: 0 3px 0 rgba(0,0,0,0.4);
+      transition: transform 0.1s;
+    }
+    .token:hover { border-color: var(--primary); }
+    .token.used { opacity: 0.25; pointer-events: none; }
+
+    .feedback-box {
+      padding: 14px 16px;
+      border-radius: 14px;
+      margin-bottom: 16px;
+      font-weight: 700;
+      display: none;
+    }
+    .feedback-box.ok { display: block; background: rgba(16, 185, 129, 0.18); border: 1px solid var(--primary); color: #a7f3d0; }
+    .feedback-box.err { display: block; background: rgba(244, 63, 94, 0.16); border: 1px solid var(--rose); color: #fecdd3; }
+
+    /* Flashcard 3D */
+    .flashcard-stage {
+      perspective: 1100px;
+      max-width: 560px;
+      margin: 0 auto 18px;
+    }
+    .flashcard {
+      min-height: 250px;
+      background: linear-gradient(145deg, #1e293b, #0f172a);
+      border: 2px solid rgba(16, 185, 129, 0.35);
+      border-radius: 22px;
+      padding: 28px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: transform 0.25s, border-color 0.25s;
+    }
+    .flashcard:hover { transform: translateY(-2px); border-color: var(--primary); }
+    .fc-word { font-size: 1.9rem; font-weight: 900; letter-spacing: -0.02em; margin-bottom: 8px; }
+    .fc-ipa { color: var(--sky); font-size: 0.95rem; font-family: monospace; margin-bottom: 12px; }
+    .fc-meaning { font-size: 1.25rem; font-weight: 800; color: #6ee7b7; margin-top: 8px; }
+    .fc-example { color: var(--muted); font-size: 0.94rem; margin-top: 10px; font-style: italic; max-width: 440px; }
+
+    /* Form Controls */
+    .input, .select, .textarea {
+      width: 100%;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 10px 13px;
+      font-size: 0.92rem;
+      font-family: inherit;
+    }
+    .input:focus, .select:focus, .textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-glow);
+    }
+    .form-row { display: grid; gap: 10px; margin-bottom: 12px; }
+    .label { font-size: 0.82rem; font-weight: 700; color: var(--muted); display: block; margin-bottom: 5px; }
+
+    /* Shadowing */
+    .shadow-phrase {
+      font-size: 1.35rem;
+      font-weight: 800;
+      line-height: 1.45;
+      margin: 12px 0;
+      padding: 16px;
+      background: rgba(15, 23, 42, 0.72);
+      border-radius: 14px;
+      border-left: 4px solid var(--primary);
+    }
+    .word-hit { color: #34d399; }
+    .word-miss { color: #fb7185; text-decoration: underline wavy #fb7185; }
+    .mic-pulse {
+      animation: pulse 1.2s infinite;
+    }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(244, 63, 94, 0.65); }
+      70% { box-shadow: 0 0 0 14px rgba(244, 63, 94, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(244, 63, 94, 0); }
+    }
+
+    /* Bar Chart */
+    .chart-bars {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 10px;
+      align-items: end;
+      height: 140px;
+      padding-top: 16px;
+    }
+    .chart-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      height: 100%;
+      justify-content: flex-end;
+    }
+    .chart-bar {
+      width: 100%;
+      max-width: 36px;
+      border-radius: 10px 10px 4px 4px;
+      background: linear-gradient(180deg, #34d399, #059669);
+      min-height: 6px;
+      transition: height 0.4s;
+    }
+    .chart-val { font-size: 0.72rem; color: var(--muted); font-weight: 700; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: 18px;
+      right: 18px;
+      background: #0f172a;
+      border: 1px solid var(--primary);
+      color: var(--text);
+      padding: 12px 18px;
+      border-radius: 14px;
+      box-shadow: 0 16px 36px rgba(0,0,0,0.55);
+      font-weight: 700;
+      font-size: 0.9rem;
+      z-index: 200;
+      transform: translateY(-20px);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s;
+      max-width: 360px;
+    }
+    .toast.show { transform: translateY(0); opacity: 1; }
+
+    /* Tab Visibility */
+    .tab-view { display: none; }
+    .tab-view.active { display: block; animation: fadeIn 0.22s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    .code-box {
+      background: #070b14;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.82rem;
+      color: #a7f3d0;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    @media (max-width: 860px) {
+      .app-shell { grid-template-columns: 1fr; }
+      .sidebar { display: none; }
+      .mobile-header { display: flex; }
+      .bottom-nav { display: grid; }
+      .main { padding: 14px 14px 28px; }
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Desktop Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <img src="./icon.svg" alt="Vantage English" />
+        <div>
+          <div class="brand-title">Vantage English</div>
+          <div class="brand-sub">Daily Mastery PWA</div>
+        </div>
+      </div>
+
+      <div class="profile-switcher" id="desktopProfileSwitcher">
+        <button class="profile-btn" data-user="mario">👤 Mario</button>
+        <button class="profile-btn" data-user="liz">👤 Liz</button>
+      </div>
+
+      <nav class="nav-list" id="desktopNav">
+        <button class="nav-item active" data-tab="practice">🎯 Ruta Diaria</button>
+        <button class="nav-item" data-tab="flashcards">🃏 Flashcards SRS <span class="badge" id="dueBadge">0</span></button>
+        <button class="nav-item" data-tab="shadowing">🎙️ Shadowing & Voz</button>
+        <button class="nav-item" data-tab="reminders">🔔 Recordatorios 24/7</button>
+        <button class="nav-item" data-tab="progress">📊 Expediente</button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="btn btn-sm" id="installPwaBtn" style="display:none;">📲 Instalar App</button>
+        <div style="font-size:0.75rem; color:var(--muted); text-align:center;">
+          Online 24/7 vía GitHub Pages
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="main">
+      <!-- Mobile Header -->
+      <div class="mobile-header">
+        <div class="brand" style="padding:0;">
+          <img src="./icon.svg" alt="Vantage English" style="width:36px;height:36px;" />
+          <div>
+            <div class="brand-title" style="font-size:1rem;">Vantage English</div>
+            <div class="brand-sub">Daily Mastery</div>
+          </div>
+        </div>
+        <div class="profile-switcher" id="mobileProfileSwitcher" style="width:165px;">
+          <button class="profile-btn" data-user="mario" style="padding:6px;font-size:0.78rem;">Mario</button>
+          <button class="profile-btn" data-user="liz" style="padding:6px;font-size:0.78rem;">Liz</button>
+        </div>
+      </div>
+
+      <!-- Top HUD -->
+      <section class="hud">
+        <div class="hud-stats">
+          <div class="stat-pill streak" title="Racha de días consecutivos">🔥 <span id="hudStreak">0</span> días</div>
+          <div class="stat-pill xp" title="Experiencia acumulada">⚡ <span id="hudXp">0</span> XP</div>
+          <div class="stat-pill level" title="Nivel actual">🏆 <span id="hudLevel">Nv. 1</span></div>
+        </div>
+        <div class="daily-progress-wrap">
+          <div class="progress-bar"><div class="progress-fill" id="dailyGoalBar" style="width:0%"></div></div>
+          <div class="progress-label" id="dailyGoalLabel">0 / 50 XP hoy</div>
+        </div>
+      </section>
+
+      <!-- TAB 1: PRACTICE / PATH -->
+      <section class="tab-view active" id="tab-practice">
+        <div class="mascot-banner">
+          <div class="mascot-avatar" id="mascotEmoji">🦉</div>
+          <div style="flex:1;">
+            <div class="mascot-msg" id="mascotGreeting">¡Hola! Protege tu racha con 5 minutos hoy.</div>
+            <div class="mascot-sub" id="mascotTip">Método Dager: 5 min de escucha + 5 flashcards + 1 bloque de shadowing = progreso compuesto.</div>
+          </div>
+          <button class="btn btn-primary" id="quickStartBtn">▶ Práctica Rápida</button>
+        </div>
+
+        <div class="grid-2">
+          <!-- Weekly Streak -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">🔥 Racha Semanal</div>
+                <div class="card-sub">Cada día con ≥ 20 XP enciende tu llama</div>
+              </div>
+              <span class="stat-pill" style="font-size:0.78rem;padding:5px 10px;">🧊 Freezes: <span id="freezeCount">2</span></span>
+            </div>
+            <div class="week-strip" id="weekStrip"></div>
+          </div>
+
+          <!-- Daily Quests -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">🎯 Misiones de Hoy</div>
+                <div class="card-sub">Completa las 3 para ganar +30 XP extra</div>
+              </div>
+            </div>
+            <div id="questsList"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">🗺️ Ruta de Lecciones Interactivas</div>
+              <div class="card-sub">Vocabulario real, construcción de frases estilo Duolingo y comprensión auditiva</div>
+            </div>
+          </div>
+          <div class="unit-grid" id="unitsGrid"></div>
+        </div>
+      </section>
+
+      <!-- TAB 2: FLASHCARDS SRS -->
+      <section class="tab-view" id="tab-flashcards">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">🃏 Entrenador de Flashcards (Repetición Espaciada)</div>
+              <div class="card-sub">Toca la tarjeta para ver la traducción y evalúa qué tan fácil la recordaste</div>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <span class="stat-pill" style="font-size:0.8rem;">Pendientes: <span id="fcDueCount">0</span></span>
+              <button class="btn btn-sm" id="fcListenBtn">🔊 Escuchar</button>
+            </div>
+          </div>
+
+          <div class="flashcard-stage" id="fcStage"></div>
+
+          <div id="fcRatingBar" style="display:none; justify-content:center; flex-wrap:wrap; gap:10px; margin-bottom:8px;">
+            <button class="btn btn-danger btn-sm" data-rate="1">1. Otra vez (hoy)</button>
+            <button class="btn btn-sm" style="border-color:var(--amber);color:#fde047;" data-rate="2">2. Difícil (1 día)</button>
+            <button class="btn btn-primary btn-sm" data-rate="3">3. Bien (3 días)</button>
+            <button class="btn btn-indigo btn-sm" data-rate="4">4. Fácil (7 días)</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">➕ Agregar Palabra o Frase Personalizada</div>
+              <div class="card-sub">Guarda expresiones de tu trabajo, series o lecturas para repasarlas con SRS</div>
+            </div>
+          </div>
+          <form id="addCardForm" class="grid-2">
+            <div>
+              <label class="label">Inglés (palabra o frase)</label>
+              <input class="input" id="newCardEn" placeholder="e.g. Keep me posted" required />
+            </div>
+            <div>
+              <label class="label">Significado en español</label>
+              <input class="input" id="newCardEs" placeholder="ej. Mantenme al tanto" required />
+            </div>
+            <div>
+              <label class="label">Pronunciación / Nota (opcional)</label>
+              <input class="input" id="newCardIpa" placeholder="/kiːp miː ˈpoʊstɪd/" />
+            </div>
+            <div>
+              <label class="label">Ejemplo en contexto</label>
+              <input class="input" id="newCardEx" placeholder="Please keep me posted on the deployment." />
+            </div>
+            <div style="grid-column: 1 / -1;">
+              <button type="submit" class="btn btn-primary">Guardar en mi mazo (+10 XP)</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- TAB 3: SHADOWING & SPEAKING -->
+      <section class="tab-view" id="tab-shadowing">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">🎙️ Estudio de Shadowing & Pronunciación</div>
+              <div class="card-sub">Escucha el ritmo nativo, repite en voz alta y mide tu precisión con el micrófono</div>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+              <select class="select" id="shadowCategory" style="width:auto;">
+                <option value="all">Todas las categorías</option>
+                <option value="daily">Vida Diaria</option>
+                <option value="work">Trabajo / Tech</option>
+                <option value="travel">Viajes & Reuniones</option>
+              </select>
+              <select class="select" id="speechRate" style="width:auto;">
+                <option value="0.75">🐢 0.75x Lento</option>
+                <option value="1" selected>⚡ 1.0x Normal</option>
+                <option value="1.15">🚀 1.15x Nativo</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="shadow-phrase" id="shadowText">Loading...</div>
+          <div style="color:var(--muted);font-size:0.92rem;margin-bottom:16px;" id="shadowTranslation"></div>
+
+          <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px;">
+            <button class="btn btn-indigo" id="shadowListenBtn">🔊 Escuchar frase</button>
+            <button class="btn btn-primary" id="shadowRecordBtn">🎙️ Hablar y evaluar</button>
+            <button class="btn" id="shadowNextBtn">⏭️ Siguiente frase</button>
+          </div>
+
+          <div id="shadowResult" style="display:none; padding:14px; border-radius:14px; background:rgba(15,23,42,0.75); border:1px solid var(--border);"></div>
+        </div>
+      </section>
+
+      <!-- TAB 4: REMINDERS (DUOLINGO STYLE 24/7) -->
+      <section class="tab-view" id="tab-reminders">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">🦉 Centro de Recordatorios Estilo Duolingo (24/7)</div>
+              <div class="card-sub">Activa recordatorios automáticos en tu celular aunque tu PC esté apagada</div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div>
+              <label class="label">Personalidad del recordatorio</label>
+              <select class="select" id="remTone">
+                <option value="friendly">😊 Amigable (suave y motivador)</option>
+                <option value="coach">💪 Coach Firme (enfocado en disciplina)</option>
+                <option value="owl" selected>🦉 Modo Búho Intenso (estilo Duolingo)</option>
+              </select>
+            </div>
+            <div>
+              <label class="label">Meta diaria de XP</label>
+              <select class="select" id="remGoal">
+                <option value="30">Suave — 30 XP (~5 min)</option>
+                <option value="50" selected>Constante — 50 XP (~10 min)</option>
+                <option value="100">Intenso — 100 XP (~20 min)</option>
+              </select>
+            </div>
+            <div>
+              <label class="label">Recordatorio Mañana (Hora local)</label>
+              <input type="time" class="input" id="remTime1" value="08:00" />
+            </div>
+            <div>
+              <label class="label">Recordatorio Noche / Salvar Racha</label>
+              <input type="time" class="input" id="remTime2" value="19:30" />
+            </div>
+          </div>
+
+          <div style="margin-top:14px; padding:14px; border-radius:14px; background:rgba(249,115,22,0.12); border:1px solid rgba(249,115,22,0.35);">
+            <div style="font-size:0.75rem; font-weight:800; color:#fdba74; text-transform:uppercase; margin-bottom:4px;">Vista previa de tu notificación</div>
+            <div id="remPreview" style="font-weight:700;"></div>
+          </div>
+
+          <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:14px;">
+            <button class="btn btn-primary" id="saveRemBtn">💾 Guardar configuración</button>
+            <button class="btn btn-amber" id="enableBrowserNotifBtn">🔔 Probar notificación en este dispositivo</button>
+            <button class="btn btn-indigo" id="downloadIcsBtn">📅 Descargar alarma diaria (.ics) para celular</button>
+          </div>
+        </div>
+
+        <!-- 24/7 GitHub Actions + ntfy.sh Push Engine -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">📲 Push Diario Automático desde GitHub (Sin depender de tu PC)</div>
+              <div class="card-sub">Conecta tu celular en 60 segundos con la app gratuita <strong>ntfy</strong> (Android / iPhone)</div>
+            </div>
+          </div>
+
+          <ol style="padding-left:20px; color:var(--muted); font-size:0.9rem; display:grid; gap:8px; margin-bottom:14px;">
+            <li>Instala la app gratuita <strong style="color:var(--text);">ntfy</strong> en tu celular (Play Store / App Store).</li>
+            <li>Abre la app, toca <strong style="color:var(--text);">+</strong> y suscríbete al canal privado de abajo (cópialo o personalízalo).</li>
+            <li>Pulsa <strong style="color:var(--text);">Enviar Push de Prueba ahora</strong> para comprobar que llega al instante a tu celular.</li>
+            <li>Agrega ese mismo nombre de canal en GitHub → <strong style="color:var(--text);">Settings → Secrets → Actions → <code>NTFY_TOPIC</code></strong> y GitHub Actions te enviará recordatorios diarios + reto de inglés 24/7 automáticamente.</li>
+          </ol>
+
+          <div class="grid-2" style="align-items:end;">
+            <div>
+              <label class="label">Tu canal privado ntfy (compártelo solo entre Mario y Liz o usa uno por persona)</label>
+              <input class="input" id="ntfyTopicInput" placeholder="vantage-english-mario-2026" />
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="btn btn-primary" id="testNtfyBtn">🚀 Enviar Push de Prueba ahora</button>
+              <button class="btn" id="copyNtfyBtn">📋 Copiar canal</button>
+            </div>
+          </div>
+          <div id="ntfyStatus" style="margin-top:10px; font-size:0.85rem; color:var(--muted);"></div>
+        </div>
+      </section>
+
+      <!-- TAB 5: PROGRESS & DOSSIER -->
+      <section class="tab-view" id="tab-progress">
+        <div class="grid-3">
+          <div class="card" style="margin-bottom:0;">
+            <div class="card-sub">Lecciones completadas</div>
+            <div style="font-size:2rem; font-weight:900; color:var(--primary);" id="statLessons">0</div>
+          </div>
+          <div class="card" style="margin-bottom:0;">
+            <div class="card-sub">Flashcards repasadas</div>
+            <div style="font-size:2rem; font-weight:900; color:var(--sky);" id="statCards">0</div>
+          </div>
+          <div class="card" style="margin-bottom:0;">
+            <div class="card-sub">Sesiones de Shadowing</div>
+            <div style="font-size:2rem; font-weight:900; color:var(--amber);" id="statShadow">0</div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:18px;">
+          <div class="card-header">
+            <div>
+              <div class="card-title">📈 XP de los últimos 7 días</div>
+              <div class="card-sub">Consistencia diaria del perfil activo</div>
+            </div>
+          </div>
+          <div class="chart-bars" id="xpChart"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">📁 Expediente Markdown (para <code>seguimiento/</code> y Antigravity)</div>
+              <div class="card-sub">Exporta tu avance diario listo para guardar en tu repo de GitHub</div>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="btn btn-primary btn-sm" id="downloadMdBtn">⬇️ Descargar .md</button>
+              <button class="btn btn-sm" id="copyMdBtn">📋 Copiar Markdown</button>
+              <button class="btn btn-sm" id="exportJsonBtn">💾 Respaldo JSON</button>
+            </div>
+          </div>
+          <div class="code-box" id="mdPreview"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="bottom-nav" id="mobileNav">
+    <button class="active" data-tab="practice"><span class="ico">🎯</span>Ruta</button>
+    <button data-tab="flashcards"><span class="ico">🃏</span>Cards</button>
+    <button data-tab="shadowing"><span class="ico">🎙️</span>Voz</button>
+    <button data-tab="reminders"><span class="ico">🔔</span>Alertas</button>
+    <button data-tab="progress"><span class="ico">📊</span>Avance</button>
+  </nav>
+
+  <!-- Interactive Lesson Modal -->
+  <div class="lesson-overlay" id="lessonModal">
+    <div class="lesson-box">
+      <div class="lesson-top">
+        <button class="btn btn-sm" id="closeLessonBtn">✕</button>
+        <div class="progress-bar"><div class="progress-fill" id="lessonProgressBar" style="width:0%"></div></div>
+        <div class="progress-label" id="lessonStepLabel">1 / 4</div>
+      </div>
+      <div id="lessonBody"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script>
+    /* ============================================================
+       VANTAGE ENGLISH — CORE DATA & GAMIFICATION ENGINE
+       ============================================================ */
+    const STORAGE_KEY = 'vantage_english_state_v1';
+
+    const DEFAULT_UNITS = [
+      {
+        id: 'u1',
+        level: 'A2 • Fundamentos',
+        title: 'Rutina Diaria & Conversación Natural',
+        desc: 'Domina saludos naturales, horarios y respuestas fluidas sin traducir palabra por palabra.',
+        xp: 30,
+        exercises: [
+          {
+            type: 'choice',
+            prompt: '¿Cómo dices de forma natural: "Me pongo al día contigo más tarde"?',
+            options: [
+              "I'll catch up with you later.",
+              "I will put myself to the day later.",
+              "I'm going to reach your day later.",
+              "I catch you in the day later."
+            ],
+            answer: 0,
+            explain: '"Catch up with someone" es la expresión natural más usada para ponerse al día.'
+          },
+          {
+            type: 'build',
+            prompt: 'Arma la frase en inglés: "Acabo de terminar mi primera reunión."',
+            tokens: ['I', 'just', 'finished', 'my', 'first', 'meeting', 'already', 'did'],
+            solution: 'I just finished my first meeting'
+          },
+          {
+            type: 'listen',
+            audio: 'Could you give me a quick hand with this?',
+            prompt: 'Escucha y elige qué significa exactamente:',
+            options: [
+              '¿Podrías darme una mano rápida con esto?',
+              '¿Puedes entregarme tu mano derecha?',
+              '¿Podrías llamar rápido al gerente?',
+              '¿Me puedes prestar tu reloj un segundo?'
+            ],
+            answer: 0,
+            explain: '"Give someone a hand" = ayudar a alguien.'
+          },
+          {
+            type: 'build',
+            prompt: 'Arma la frase: "Voy a practicar diez minutos todos los días."',
+            tokens: ['I', 'am', 'going', 'to', 'practice', 'ten', 'minutes', 'every', 'day'],
+            solution: 'I am going to practice ten minutes every day'
+          }
+        ]
+      },
+      {
+        id: 'u2',
+        level: 'B1 • Trabajo & Tech',
+        title: 'Reuniones, Proyectos y Reportes',
+        desc: 'Frases clave para actualizaciones de estado, bloqueos técnicos y seguimiento profesional.',
+        xp: 40,
+        exercises: [
+          {
+            type: 'choice',
+            prompt: 'En una reunión dices: "Estamos avanzando según lo previsto". ¿Cuál suena nativa?',
+            options: [
+              "We're right on track.",
+              "We are advancing according to the saw.",
+              "We walk on the planned road.",
+              "We stay inside the clock."
+            ],
+            answer: 0,
+            explain: '"Right on track" significa justo a tiempo y conforme al plan.'
+          },
+          {
+            type: 'build',
+            prompt: 'Arma la frase: "Por favor mantenme al tanto de cualquier cambio."',
+            tokens: ['Please', 'keep', 'me', 'posted', 'on', 'any', 'changes', 'fast'],
+            solution: 'Please keep me posted on any changes'
+          },
+          {
+            type: 'listen',
+            audio: 'Let us double check the system before we deploy it.',
+            prompt: 'Escucha la frase técnica y elige la traducción correcta:',
+            options: [
+              'Verifiquemos dos veces el sistema antes de desplegarlo.',
+              'Apaguemos dos sistemas antes del mediodía.',
+              'Revisemos la factura antes de enviarla.',
+              'Borremos los datos viejos del servidor.'
+            ],
+            answer: 0,
+            explain: '"Double check" = verificar cuidadosamente; "deploy" = desplegar a producción.'
+          },
+          {
+            type: 'choice',
+            prompt: '¿Qué significa "It slipped my mind"?',
+            options: [
+              'Se me pasó / se me olvidó por completo.',
+              'Me cayó una gran idea.',
+              'Lo tengo muy presente.',
+              'Estoy completamente seguro.'
+            ],
+            answer: 0,
+            explain: 'Muy usada en inglés hablado para disculparse cuando algo se te olvidó.'
+          }
+        ]
+      },
+      {
+        id: 'u3',
+        level: 'B1+ • Phrasal Verbs',
+        title: 'Phrasal Verbs que Usan Todos los Días',
+        desc: 'Figure out, follow up, run out of, look forward to — el verdadero secreto de la fluidez.',
+        xp: 40,
+        exercises: [
+          {
+            type: 'choice',
+            prompt: 'Completa: "We need to _____ why the server stopped responding." (descubrir / resolver)',
+            options: ['figure out', 'give up', 'turn off', 'put away'],
+            answer: 0,
+            explain: '"Figure out" = averiguar, descifrar o resolver un problema.'
+          },
+          {
+            type: 'build',
+            prompt: 'Arma la frase: "Daré seguimiento con el cliente mañana."',
+            tokens: ['I', 'will', 'follow', 'up', 'with', 'the', 'client', 'tomorrow'],
+            solution: 'I will follow up with the client tomorrow'
+          },
+          {
+            type: 'listen',
+            audio: 'I am really looking forward to our trip next month.',
+            prompt: 'Escucha y elige el significado:',
+            options: [
+              'Tengo muchas ganas de nuestro viaje el próximo mes.',
+              'Estoy buscando el mapa del viaje pasado.',
+              'Necesito cancelar nuestro viaje del mes.',
+              'Miré hacia adelante durante el vuelo.'
+            ],
+            answer: 0,
+            explain: '"Look forward to + noun/-ing" expresa entusiasmo por algo futuro.'
+          },
+          {
+            type: 'choice',
+            prompt: '"We ran out of coffee this morning." significa:',
+            options: [
+              'Se nos acabó el café esta mañana.',
+              'Salimos corriendo por un café.',
+              'Derramamos el café afuera.',
+              'Compramos demasiado café.'
+            ],
+            answer: 0,
+            explain: '"Run out of" = quedarse sin existencias de algo.'
+          }
+        ]
+      },
+      {
+        id: 'u4',
+        level: 'B2 • Viajes & Negociación',
+        title: 'Aeropuertos, Hoteles y Acuerdos',
+        desc: 'Resuelve imprevistos viajando y negocia fechas, precios o condiciones con seguridad.',
+        xp: 45,
+        exercises: [
+          {
+            type: 'build',
+            prompt: 'Arma la frase: "¿Podríamos reprogramar la llamada para el jueves?"',
+            tokens: ['Could', 'we', 'reschedule', 'the', 'call', 'for', 'Thursday', 'please'],
+            solution: 'Could we reschedule the call for Thursday please'
+          },
+          {
+            type: 'listen',
+            audio: 'Is there any chance we could get an early check in?',
+            prompt: 'Escucha la pregunta en el hotel:',
+            options: [
+              '¿Habría posibilidad de hacer check-in temprano?',
+              '¿A qué hora cierran el restaurante?',
+              '¿Dónde puedo cambiar efectivo?',
+              '¿Incluye transporte al aeropuerto?'
+            ],
+            answer: 0,
+            explain: '"Is there any chance we could...?" es una forma muy amable y natural de pedir un favor.'
+          },
+          {
+            type: 'choice',
+            prompt: '¿Cuál frase suena más diplomática al discrepar en una reunión?',
+            options: [
+              'I see your point, however I think we should consider another angle.',
+              'You are totally wrong about this.',
+              'No, that makes zero sense.',
+              'Listen to me instead.'
+            ],
+            answer: 0,
+            explain: '"I see your point, however..." valida al otro antes de proponer una alternativa.'
+          }
+        ]
+      }
+    ];
+
+    const DEFAULT_CARDS = [
+      { id: 'c1', en: 'Keep me posted', ipa: '/kiːp miː ˈpoʊstɪd/', es: 'Mantenme al tanto', ex: 'Keep me posted if anything changes today.', due: 0, interval: 1 },
+      { id: 'c2', en: 'Figure out', ipa: '/ˈfɪɡjər aʊt/', es: 'Resolver / Descifrar', ex: 'Let us figure out the fastest way to automate this.', due: 0, interval: 1 },
+      { id: 'c3', en: 'On the same page', ipa: '/ɒn ðə seɪm peɪdʒ/', es: 'De acuerdo / En sintonía', ex: 'Just to make sure we are on the same page, we launch Monday.', due: 0, interval: 1 },
+      { id: 'c4', en: 'Take it for granted', ipa: '/teɪk ɪt fɔːr ˈɡræntɪd/', es: 'Dar algo por sentado', ex: 'Never take good habits for granted.', due: 0, interval: 1 },
+      { id: 'c5', en: 'Wrap up', ipa: '/ræp ʌp/', es: 'Cerrar / Finalizar', ex: 'Let us wrap up this meeting in five minutes.', due: 0, interval: 1 },
+      { id: 'c6', en: 'Break the ice', ipa: '/breɪk ði aɪs/', es: 'Romper el hielo', ex: 'He told a quick joke to break the ice.', due: 0, interval: 1 },
+      { id: 'c7', en: 'Touch base', ipa: '/tʌtʃ beɪs/', es: 'Ponerse en contacto breve', ex: 'I will touch base with you tomorrow morning.', due: 0, interval: 1 },
+      { id: 'c8', en: 'Heads up', ipa: '/hɛdz ʌp/', es: 'Aviso preventivo', ex: 'Just a quick heads up: the update goes live tonight.', due: 0, interval: 1 },
+      { id: 'c9', en: 'Make ends meet', ipa: '/meɪk ɛndz miːt/', es: 'Llegar a fin de mes', ex: 'Good planning helps every family make ends meet.', due: 0, interval: 1 },
+      { id: 'c10', en: 'Worth the effort', ipa: '/wɜːrθ ði ˈɛfərt/', es: 'Vale la pena el esfuerzo', ex: 'Ten minutes of English every day is totally worth the effort.', due: 0, interval: 1 }
+    ];
+
+    const SHADOW_PHRASES = [
+      { cat: 'daily', en: 'Consistency beats intensity when learning a new language.', es: 'La constancia vence a la intensidad al aprender un nuevo idioma.' },
+      { cat: 'daily', en: 'Could you speak a little bit slower, please?', es: '¿Podrías hablar un poco más despacio, por favor?' },
+      { cat: 'work', en: 'Everything is up and running on the cloud right now.', es: 'Todo está funcionando en la nube en este momento.' },
+      { cat: 'work', en: 'Let me walk you through the main updates for this week.', es: 'Déjame explicarte las principales actualizaciones de esta semana.' },
+      { cat: 'work', en: 'We automated the daily reminders so nobody misses a session.', es: 'Automatizamos los recordatorios diarios para que nadie pierda una sesión.' },
+      { cat: 'travel', en: 'Excuse me, could you tell me where the boarding gate is?', es: 'Disculpe, ¿podría decirme dónde está la puerta de embarque?' },
+      { cat: 'travel', en: 'I have a reservation under my name for two nights.', es: 'Tengo una reservación a mi nombre por dos noches.' },
+      { cat: 'daily', en: 'I am proud of the progress I have made this month.', es: 'Estoy orgulloso del progreso que he logrado este mes.' }
+    ];
+
+    const REMINDER_TEMPLATES = {
+      friendly: [
+        '✨ ¡Hola {name}! Solo 5 minutos de inglés hoy mantienen tu mente activa. ¡Vamos con Vantage English!',
+        '🌱 Un pasito más hoy, {name}. Repasa 5 flashcards y suma XP sin estrés.'
+      ],
+      coach: [
+        '💪 {name}, disciplina diaria: tu meta de {goal} XP te espera. Sin excusas, 10 minutos ahora.',
+        '⚡ La fluidez se construye hoy, {name}. Entra a Vantage English y completa tus 3 misiones.'
+      ],
+      owl: [
+        '🦉🔥 ¡{name}! Tu racha de {streak} días corre peligro. Haz 1 lección rápida antes de medianoche o el búho se pondrá triste 👀',
+        '🦉⏰ Toc-toc, {name}... ¿Ya practicaste tus 5 minutos de inglés hoy? ¡No dejes morir tu racha!'
+      ]
+    };
+
+    function todayKey(offsetDays = 0) {
+      const d = new Date();
+      d.setDate(d.getDate() + offsetDays);
+      return d.toISOString().slice(0, 10);
+    }
+
+    function createEmptyUser(name) {
+      return {
+        name,
+        xp: 0,
+        streak: 0,
+        freezes: 2,
+        lastActiveDate: null,
+        completedUnits: [],
+        cards: JSON.parse(JSON.stringify(DEFAULT_CARDS)),
+        dailyLog: {}, // { 'YYYY-MM-DD': { xp, lessons, cards, shadow } }
+        settings: {
+          goal: 50,
+          tone: 'owl',
+          time1: '08:00',
+          time2: '19:30',
+          ntfyTopic: 'vantage-english-' + name.toLowerCase() + '-' + Math.random().toString(36).slice(2, 6)
+        }
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.users && parsed.users.mario && parsed.users.liz) return parsed;
+        }
+      } catch (e) {}
+      return {
+        activeUser: 'mario',
+        users: {
+          mario: createEmptyUser('Mario'),
+          liz: createEmptyUser('Liz')
+        }
+      };
+    }
+
+    let state = loadState();
+    function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+    function currentUser() { return state.users[state.activeUser]; }
+
+    function ensureTodayLog(u) {
+      const k = todayKey();
+      if (!u.dailyLog[k]) u.dailyLog[k] = { xp: 0, lessons: 0, cards: 0, shadow: 0, bonusClaimed: false };
+      return u.dailyLog[k];
+    }
+
+    function computeStreak(u) {
+      let streak = 0;
+      const t0 = u.dailyLog[todayKey()];
+      let offset = (t0 && t0.xp >= 20) ? 0 : -1;
+      for (let i = 0; i < 365; i++) {
+        const log = u.dailyLog[todayKey(offset - i)];
+        if (log && log.xp >= 20) streak++;
+        else break;
+      }
+      u.streak = streak;
+      return streak;
+    }
+
+    function addXp(amount, kind = null) {
+      const u = currentUser();
+      const log = ensureTodayLog(u);
+      u.xp += amount;
+      log.xp += amount;
+      if (kind === 'lesson') log.lessons += 1;
+      if (kind === 'card') log.cards += 1;
+      if (kind === 'shadow') log.shadow += 1;
+      u.lastActiveDate = todayKey();
+
+      // Check 3 daily quests bonus
+      if (!log.bonusClaimed && log.lessons >= 1 && log.cards >= 5 && log.shadow >= 1) {
+        log.bonusClaimed = true;
+        u.xp += 30;
+        log.xp += 30;
+        showToast('🎉 ¡Completaste las 3 misiones diarias! +30 XP extra');
+      }
+      computeStreak(u);
+      saveState();
+      renderAll();
+    }
+
+    /* Simple WebAudio Chime */
+    function playTone(ok = true) {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.type = ok ? 'triangle' : 'sawtooth';
+        osc.frequency.setValueAtTime(ok ? 587.33 : 220, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(ok ? 880 : 150, ctx.currentTime + 0.16);
+        gain.gain.setValueAtTime(0.14, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.22);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.23);
+      } catch (e) {}
+    }
+
+    /* Speech Synthesis */
+    function speakEn(text, rate = 1.0) {
+      if (!('speechSynthesis' in window)) {
+        showToast('Tu navegador no soporta síntesis de voz.');
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'en-US';
+      utter.rate = rate;
+      const voices = window.speechSynthesis.getVoices();
+      const preferred = voices.find(v => /en[-_]US/i.test(v.lang) && /Natural|Google|Samantha|Microsoft/i.test(v.name))
+        || voices.find(v => /en/i.test(v.lang));
+      if (preferred) utter.voice = preferred;
+      window.speechSynthesis.speak(utter);
+    }
+
+    /* Toast */
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 3400);
+    }
+
+    /* ============================================================
+       RENDERERS
+       ============================================================ */
+    function renderHud() {
+      const u = currentUser();
+      const streak = computeStreak(u);
+      const log = ensureTodayLog(u);
+      const level = Math.floor(u.xp / 150) + 1;
+      const pct = Math.min(100, Math.round((log.xp / u.settings.goal) * 100));
+
+      document.getElementById('hudStreak').textContent = streak;
+      document.getElementById('hudXp').textContent = u.xp;
+      document.getElementById('hudLevel').textContent = 'Nv. ' + level;
+      document.getElementById('dailyGoalBar').style.width = pct + '%';
+      document.getElementById('dailyGoalLabel').textContent = `${log.xp} / ${u.settings.goal} XP hoy`;
+      document.getElementById('freezeCount').textContent = u.freezes;
+
+      // Active profile buttons
+      document.querySelectorAll('.profile-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.user === state.activeUser);
+      });
+
+      // Mascot message
+      const pool = REMINDER_TEMPLATES[u.settings.tone] || REMINDER_TEMPLATES.owl;
+      const msg = (log.xp >= u.settings.goal)
+        ? `🎉 ¡Brutal, ${u.name}! Ya cumpliste tu meta de ${u.settings.goal} XP hoy. Racha protegida 🔥`
+        : pool[0].replace('{name}', u.name).replace('{streak}', streak).replace('{goal}', u.settings.goal);
+      document.getElementById('mascotGreeting').textContent = msg;
+      document.getElementById('mascotEmoji').textContent = u.settings.tone === 'owl' ? '🦉' : (u.settings.tone === 'coach' ? '💪' : '✨');
+    }
+
+    function renderWeekAndQuests() {
+      const u = currentUser();
+      const daysEs = ['D', 'L', 'M', 'X', 'J', 'V', 'S'];
+      const strip = document.getElementById('weekStrip');
+      strip.innerHTML = '';
+      for (let i = -6; i <= 0; i++) {
+        const k = todayKey(i);
+        const d = new Date(k + 'T12:00:00');
+        const log = u.dailyLog[k];
+        const done = log && log.xp >= 20;
+        const div = document.createElement('div');
+        div.className = 'day-chip' + (done ? ' done' : '') + (i === 0 ? ' today' : '');
+        div.innerHTML = `${daysEs[d.getDay()]}<span class="dot">${done ? '🔥' : '⚪'}</span>`;
+        strip.appendChild(div);
+      }
+
+      const t = ensureTodayLog(u);
+      const quests = [
+        { icon: '🎯', name: 'Completa 1 lección interactiva', cur: Math.min(t.lessons, 1), target: 1 },
+        { icon: '🃏', name: 'Repasa 5 flashcards SRS', cur: Math.min(t.cards, 5), target: 5 },
+        { icon: '🎙️', name: 'Practica 1 frase en Shadowing', cur: Math.min(t.shadow, 1), target: 1 }
+      ];
+      document.getElementById('questsList').innerHTML = quests.map(q => {
+        const done = q.cur >= q.target;
+        return `<div class="quest-item ${done ? 'done' : ''}">
+          <div class="quest-icon">${done ? '✅' : q.icon}</div>
+          <div class="quest-info">
+            <div class="quest-name">${q.name}</div>
+            <div class="quest-meta">${q.cur} / ${q.target} completado</div>
+          </div>
+        </div>`;
+      }).join('');
+    }
+
+    function renderUnits() {
+      const u = currentUser();
+      const grid = document.getElementById('unitsGrid');
+      grid.innerHTML = DEFAULT_UNITS.map(unit => {
+        const done = u.completedUnits.includes(unit.id);
+        return `<div class="unit-card ${done ? 'completed' : ''}">
+          <span class="unit-tag">${done ? '✅ Completada' : unit.level}</span>
+          <div class="unit-title">${unit.title}</div>
+          <div class="unit-desc">${unit.desc}</div>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-top:6px;">
+            <span style="font-size:0.82rem;color:#fde047;font-weight:800;">⚡ +${unit.xp} XP</span>
+            <button class="btn ${done ? '' : 'btn-primary'} btn-sm" onclick="startLesson('${unit.id}')">
+              ${done ? 'Repasar' : 'Iniciar ▶'}
+            </button>
+          </div>
+        </div>`;
+      }).join('');
+    }
+
+    /* ============================================================
+       INTERACTIVE LESSON ENGINE
+       ============================================================ */
+    let activeLesson = null;
+
+    function startLesson(unitId) {
+      const unit = DEFAULT_UNITS.find(u => u.id === unitId) || DEFAULT_UNITS[0];
+      activeLesson = {
+        unit,
+        index: 0,
+        correctCount: 0,
+        selectedOption: null,
+        builtTokens: [],
+        checked: false
+      };
+      document.getElementById('lessonModal').classList.add('open');
+      renderLessonStep();
+    }
+
+    function renderLessonStep() {
+      const { unit, index } = activeLesson;
+      const total = unit.exercises.length;
+      const pct = Math.round((index / total) * 100);
+      document.getElementById('lessonProgressBar').style.width = pct + '%';
+      document.getElementById('lessonStepLabel').textContent = `${Math.min(index + 1, total)} / ${total}`;
+
+      const body = document.getElementById('lessonBody');
+      if (index >= total) {
+        const u = currentUser();
+        if (!u.completedUnits.includes(unit.id)) u.completedUnits.push(unit.id);
+        addXp(unit.xp, 'lesson');
+        playTone(true);
+        body.innerHTML = `
+          <div style="text-align:center;padding:18px 8px;">
+            <div style="font-size:3.5rem;margin-bottom:8px;">🏆🔥</div>
+            <h2 style="font-size:1.6rem;margin-bottom:8px;">¡Lección Completada!</h2>
+            <p style="color:var(--muted);margin-bottom:18px;">
+              Acertaste ${activeLesson.correctCount} de ${total} ejercicios en <strong>${unit.title}</strong>.
+            </p>
+            <div class="stat-pill xp" style="display:inline-flex;margin-bottom:22px;">⚡ +${unit.xp} XP ganados</div>
+            <div><button class="btn btn-primary" onclick="closeLesson()">Continuar</button></div>
+          </div>`;
+        return;
+      }
+
+      const ex = unit.exercises[index];
+      activeLesson.selectedOption = null;
+      activeLesson.builtTokens = [];
+      activeLesson.checked = false;
+
+      if (ex.type === 'choice' || ex.type === 'listen') {
+        const audioHtml = ex.type === 'listen' ? `
+          <div style="display:flex;gap:10px;margin-bottom:16px;">
+            <button class="btn btn-indigo" onclick="speakEn('${ex.audio.replace(/'/g, "\\'")}', 1.0)">🔊 Escuchar normal</button>
+            <button class="btn" onclick="speakEn('${ex.audio.replace(/'/g, "\\'")}', 0.72)">🐢 Lento</button>
+          </div>` : '';
+        body.innerHTML = `
+          <div class="q-type">${ex.type === 'listen' ? '🎧 Comprensión Auditiva' : '💡 Selección Natural'}</div>
+          <div class="q-prompt">${ex.prompt}</div>
+          ${audioHtml}
+          <div class="option-list">
+            ${ex.options.map((opt, i) => `<button class="option-btn" data-idx="${i}" onclick="selectChoice(${i})">${opt}</button>`).join('')}
+          </div>
+          <div class="feedback-box" id="lessonFeedback"></div>
+          <button class="btn btn-primary" style="width:100%;" id="lessonActionBtn" onclick="checkOrNext()">Comprobar</button>`;
+        if (ex.type === 'listen') setTimeout(() => speakEn(ex.audio, 0.95), 250);
+      } else if (ex.type === 'build') {
+        const shuffled = [...ex.tokens].sort(() => Math.random() - 0.5);
+        activeLesson.shuffled = shuffled;
+        body.innerHTML = `
+          <div class="q-type">🧩 Constructor de Frases (Estilo Duolingo)</div>
+          <div class="q-prompt">${ex.prompt}</div>
+          <div class="answer-tray" id="answerTray"><span style="color:var(--muted);font-size:0.85rem;">Toca las palabras abajo en orden...</span></div>
+          <div class="word-bank" id="wordBank">
+            ${shuffled.map((w, i) => `<button class="token" data-tidx="${i}" onclick="addToken(${i})">${w}</button>`).join('')}
+          </div>
+          <div class="feedback-box" id="lessonFeedback"></div>
+          <button class="btn btn-primary" style="width:100%;" id="lessonActionBtn" onclick="checkOrNext()">Comprobar</button>`;
+      }
+    }
+
+    function selectChoice(idx) {
+      if (activeLesson.checked) return;
+      activeLesson.selectedOption = idx;
+      document.querySelectorAll('.option-btn').forEach(b => b.classList.toggle('selected', Number(b.dataset.idx) === idx));
+    }
+
+    function addToken(tidx) {
+      if (activeLesson.checked) return;
+      if (activeLesson.builtTokens.includes(tidx)) return;
+      activeLesson.builtTokens.push(tidx);
+      renderBuildTray();
+    }
+
+    function removeToken(tidx) {
+      if (activeLesson.checked) return;
+      activeLesson.builtTokens = activeLesson.builtTokens.filter(x => x !== tidx);
+      renderBuildTray();
+    }
+
+    function renderBuildTray() {
+      const tray = document.getElementById('answerTray');
+      if (!activeLesson.builtTokens.length) {
+        tray.innerHTML = '<span style="color:var(--muted);font-size:0.85rem;">Toca las palabras abajo en orden...</span>';
+      } else {
+        tray.innerHTML = activeLesson.builtTokens.map(tidx =>
+          `<button class="token" onclick="removeToken(${tidx})">${activeLesson.shuffled[tidx]}</button>`
+        ).join('');
+      }
+      document.querySelectorAll('#wordBank .token').forEach(btn => {
+        btn.classList.toggle('used', activeLesson.builtTokens.includes(Number(btn.dataset.tidx)));
+      });
+    }
+
+    function checkOrNext() {
+      const ex = activeLesson.unit.exercises[activeLesson.index];
+      if (activeLesson.checked) {
+        activeLesson.index++;
+        renderLessonStep();
+        return;
+      }
+
+      const fb = document.getElementById('lessonFeedback');
+      const actionBtn = document.getElementById('lessonActionBtn');
+      let isOk = false;
+
+      if (ex.type === 'choice' || ex.type === 'listen') {
+        if (activeLesson.selectedOption === null) {
+          showToast('Elige una opción primero');
+          return;
+        }
+        isOk = activeLesson.selectedOption === ex.answer;
+        document.querySelectorAll('.option-btn').forEach(b => {
+          const i = Number(b.dataset.idx);
+          if (i === ex.answer) b.classList.add('correct');
+          else if (i === activeLesson.selectedOption && !isOk) b.classList.add('wrong');
+        });
+        fb.className = 'feedback-box ' + (isOk ? 'ok' : 'err');
+        fb.textContent = (isOk ? '✅ ¡Excelente! ' : '❌ Casi. ') + ex.explain;
+      } else if (ex.type === 'build') {
+        const built = activeLesson.builtTokens.map(i => activeLesson.shuffled[i]).join(' ').trim();
+        if (!built) {
+          showToast('Arma la frase tocando las palabras');
+          return;
+        }
+        isOk = built.toLowerCase() === ex.solution.toLowerCase();
+        fb.className = 'feedback-box ' + (isOk ? 'ok' : 'err');
+        fb.textContent = isOk
+          ? `✅ ¡Perfecto! "${ex.solution}"`
+          : `❌ Respuesta esperada: "${ex.solution}"`;
+        speakEn(ex.solution, 0.95);
+      }
+
+      if (isOk) activeLesson.correctCount++;
+      playTone(isOk);
+      activeLesson.checked = true;
+      actionBtn.textContent = 'Siguiente →';
+    }
+
+    function closeLesson() {
+      document.getElementById('lessonModal').classList.remove('open');
+    }
+
+    /* ============================================================
+       FLASHCARDS SRS ENGINE
+       ============================================================ */
+    let currentCard = null;
+    let cardFlipped = false;
+
+    function getDueCards(u) {
+      const now = Date.now();
+      return u.cards.filter(c => (c.due || 0) <= now);
+    }
+
+    function renderFlashcards() {
+      const u = currentUser();
+      const due = getDueCards(u);
+      document.getElementById('dueBadge').textContent = due.length;
+      document.getElementById('fcDueCount').textContent = due.length;
+      const stage = document.getElementById('fcStage');
+      const ratingBar = document.getElementById('fcRatingBar');
+
+      if (!due.length) {
+        currentCard = null;
+        ratingBar.style.display = 'none';
+        stage.innerHTML = `
+          <div class="flashcard" style="cursor:default;">
+            <div style="font-size:2.8rem;margin-bottom:8px;">🎉</div>
+            <div class="fc-word" style="font-size:1.35rem;">¡Mazo al día!</div>
+            <p class="card-sub" style="margin:8px 0 16px;">Ya repasaste todas tus flashcards pendientes de hoy.</p>
+            <button class="btn btn-primary btn-sm" onclick="resetDeckDue()">Repasar todas de nuevo</button>
+          </div>`;
+        return;
+      }
+
+      if (!currentCard || !due.some(c => c.id === currentCard.id)) {
+        currentCard = due[0];
+        cardFlipped = false;
+      }
+
+      stage.innerHTML = `
+        <div class="flashcard" onclick="flipCard()">
+          <div style="font-size:0.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:10px;">
+            ${cardFlipped ? 'Respuesta & Contexto' : 'Toca para voltear'}
+          </div>
+          <div class="fc-word">${currentCard.en}</div>
+          ${currentCard.ipa ? `<div class="fc-ipa">${currentCard.ipa}</div>` : ''}
+          ${cardFlipped ? `
+            <div class="fc-meaning">${currentCard.es}</div>
+            ${currentCard.ex ? `<div class="fc-example">"${currentCard.ex}"</div>` : ''}
+          ` : `<div style="color:var(--muted);font-size:0.86rem;margin-top:8px;">🔊 Escucha o piensa su significado antes de voltear</div>`}
+        </div>`;
+      ratingBar.style.display = cardFlipped ? 'flex' : 'none';
+    }
+
+    function flipCard() {
+      if (!currentCard) return;
+      cardFlipped = !cardFlipped;
+      if (cardFlipped) speakEn(currentCard.en, 0.95);
+      renderFlashcards();
+    }
+
+    function rateCard(level) {
+      if (!currentCard) return;
+      const u = currentUser();
+      const card = u.cards.find(c => c.id === currentCard.id);
+      const daysMap = { 1: 0, 2: 1, 3: 3, 4: 7 };
+      const days = daysMap[level] || 1;
+      card.interval = days;
+      card.due = level === 1 ? Date.now() + 60 * 1000 : Date.now() + days * 24 * 60 * 60 * 1000;
+      currentCard = null;
+      cardFlipped = false;
+      playTone(level >= 3);
+      addXp(level >= 3 ? 8 : 4, 'card');
+    }
+
+    function resetDeckDue() {
+      const u = currentUser();
+      u.cards.forEach(c => { c.due = 0; });
+      saveState();
+      renderFlashcards();
+    }
+
+    /* ============================================================
+       SHADOWING & VOICE RECOGNITION ENGINE
+       ============================================================ */
+    let shadowIdx = 0;
+    function getFilteredShadow() {
+      const cat = document.getElementById('shadowCategory').value;
+      return cat === 'all' ? SHADOW_PHRASES : SHADOW_PHRASES.filter(p => p.cat === cat);
+    }
+
+    function renderShadowing() {
+      const list = getFilteredShadow();
+      if (shadowIdx >= list.length) shadowIdx = 0;
+      const item = list[shadowIdx];
+      document.getElementById('shadowText').textContent = item.en;
+      document.getElementById('shadowTranslation').textContent = '🇪🇸 ' + item.es;
+    }
+
+    function startVoiceEvaluation() {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      const item = getFilteredShadow()[shadowIdx];
+      const resEl = document.getElementById('shadowResult');
+      const recBtn = document.getElementById('shadowRecordBtn');
+
+      if (!SR) {
+        resEl.style.display = 'block';
+        resEl.innerHTML = `
+          <div style="margin-bottom:10px;">Tu navegador no tiene micrófono Web Speech API habilitado (usa Chrome/Edge). Puedes autoevaluarte:</div>
+          <button class="btn btn-primary btn-sm" onclick="addXp(15,'shadow');showToast('✅ +15 XP por práctica de shadowing');">✅ La repetí en voz alta (+15 XP)</button>`;
+        return;
+      }
+
+      const rec = new SR();
+      rec.lang = 'en-US';
+      rec.interimResults = false;
+      rec.maxAlternatives = 1;
+      recBtn.classList.add('mic-pulse');
+      recBtn.textContent = '🔴 Escuchando... habla ahora';
+
+      rec.onresult = (e) => {
+        const spoken = e.results[0][0].transcript || '';
+        const clean = s => s.toLowerCase().replace(/[^a-z0-9'\s]/g, '').split(/\s+/).filter(Boolean);
+        const targetWords = clean(item.en);
+        const spokenSet = new Set(clean(spoken));
+        let hits = 0;
+        const colored = item.en.split(/\s+/).map(raw => {
+          const norm = raw.toLowerCase().replace(/[^a-z0-9']/g, '');
+          if (spokenSet.has(norm)) { hits++; return `<span class="word-hit">${raw}</span>`; }
+          return `<span class="word-miss">${raw}</span>`;
+        }).join(' ');
+        const score = Math.round((hits / Math.max(1, targetWords.length)) * 100);
+        resEl.style.display = 'block';
+        resEl.innerHTML = `
+          <div style="font-size:1.1rem;font-weight:800;margin-bottom:6px;">Precisión: ${score}% ${score >= 75 ? '🔥' : '💪'}</div>
+          <div style="margin-bottom:6px;"><strong>Comparación:</strong> ${colored}</div>
+          <div style="color:var(--muted);font-size:0.86rem;">Escuché: "${spoken}"</div>`;
+        playTone(score >= 65);
+        addXp(score >= 75 ? 20 : 10, 'shadow');
+      };
+
+      rec.onerror = () => {
+        showToast('No se detectó audio. Revisa permiso de micrófono.');
+      };
+      rec.onend = () => {
+        recBtn.classList.remove('mic-pulse');
+        recBtn.textContent = '🎙️ Hablar y evaluar';
+      };
+      rec.start();
+    }
+
+    /* ============================================================
+       REMINDERS, NTFY PUSH & .ICS CALENDAR EXPORT
+       ============================================================ */
+    function renderReminders() {
+      const u = currentUser();
+      document.getElementById('remTone').value = u.settings.tone;
+      document.getElementById('remGoal').value = String(u.settings.goal);
+      document.getElementById('remTime1').value = u.settings.time1;
+      document.getElementById('remTime2').value = u.settings.time2;
+      document.getElementById('ntfyTopicInput').value = u.settings.ntfyTopic;
+      updateReminderPreview();
+    }
+
+    function updateReminderPreview() {
+      const u = currentUser();
+      const tone = document.getElementById('remTone').value;
+      const goal = document.getElementById('remGoal').value;
+      const tmpl = (REMINDER_TEMPLATES[tone] || REMINDER_TEMPLATES.owl)[0];
+      document.getElementById('remPreview').textContent = tmpl
+        .replace('{name}', u.name)
+        .replace('{streak}', u.streak || 1)
+        .replace('{goal}', goal);
+    }
+
+    function downloadIcsReminder() {
+      const u = currentUser();
+      const [h1, m1] = (u.settings.time1 || '08:00').split(':');
+      const [h2, m2] = (u.settings.time2 || '19:30').split(':');
+      const baseDate = todayKey().replace(/-/g, '');
+      const url = window.location.href.split('#')[0];
+
+      const ics = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//Vantage English//Daily Reminder//ES',
+        'BEGIN:VEVENT',
+        `UID:vantage-am-${u.name.toLowerCase()}@vantage-english`,
+        `DTSTART:${baseDate}T${h1}${m1}00`,
+        `DTEND:${baseDate}T${h1}${String(Math.min(59, Number(m1) + 15)).padStart(2, '0')}00`,
+        'RRULE:FREQ=DAILY',
+        `SUMMARY:🦉 Vantage English — Práctica Matutina (${u.name})`,
+        `DESCRIPTION:Protege tu racha diaria (5-10 min): ${url}`,
+        'BEGIN:VALARM',
+        'TRIGGER:-PT0M',
+        'ACTION:DISPLAY',
+        'DESCRIPTION:¡Hora de tu inglés diario con Vantage English!',
+        'END:VALARM',
+        'END:VEVENT',
+        'BEGIN:VEVENT',
+        `UID:vantage-pm-${u.name.toLowerCase()}@vantage-english`,
+        `DTSTART:${baseDate}T${h2}${m2}00`,
+        `DTEND:${baseDate}T${h2}${String(Math.min(59, Number(m2) + 15)).padStart(2, '0')}00`,
+        'RRULE:FREQ=DAILY',
+        `SUMMARY:🔥 Vantage English — Salva tu Racha (${u.name})`,
+        `DESCRIPTION:Último recordatorio del día para mantener tu racha activa: ${url}`,
+        'BEGIN:VALARM',
+        'TRIGGER:-PT0M',
+        'ACTION:DISPLAY',
+        'DESCRIPTION:¡No dejes morir tu racha de inglés hoy!',
+        'END:VALARM',
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].join('\r\n');
+
+      const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `vantage-english-recordatorios-${u.name.toLowerCase()}.ics`;
+      a.click();
+      showToast('📅 Archivo .ics descargado. Ábrelo en tu celular para activar la alarma diaria.');
+    }
+
+    async function sendNtfyTest() {
+      const topic = document.getElementById('ntfyTopicInput').value.trim().replace(/[^a-zA-Z0-9_-]/g, '');
+      const statusEl = document.getElementById('ntfyStatus');
+      if (!topic) { showToast('Escribe un nombre de canal válido'); return; }
+      const u = currentUser();
+      u.settings.ntfyTopic = topic;
+      saveState();
+
+      statusEl.textContent = 'Enviando notificación push a ntfy.sh/' + topic + '...';
+      try {
+        const res = await fetch(`https://ntfy.sh/${encodeURIComponent(topic)}`, {
+          method: 'POST',
+          headers: {
+            'Title': `Vantage English — Prueba para ${u.name}`,
+            'Priority': 'high',
+            'Tags': 'owl,fire',
+            'Click': window.location.href.split('#')[0]
+          },
+          body: `🦉🔥 ¡Conexión lista, ${u.name}! Así llegarán tus recordatorios diarios estilo Duolingo directo a tu celular.`
+        });
+        if (res.ok) {
+          statusEl.style.color = '#6ee7b7';
+          statusEl.textContent = `✅ ¡Push enviado al canal "${topic}"! Si ya te suscribiste en la app ntfy, acaba de sonar en tu celular.`;
+          showToast('🚀 Push enviado correctamente');
+        } else {
+          throw new Error('HTTP ' + res.status);
+        }
+      } catch (err) {
+        statusEl.style.color = '#fda4af';
+        statusEl.textContent = '❌ No se pudo enviar la prueba (verifica conexión a internet): ' + err.message;
+      }
+    }
+
+    /* ============================================================
+       PROGRESS & MARKDOWN DOSSIER
+       ============================================================ */
+    function buildMarkdownReport(u) {
+      const t = ensureTodayLog(u);
+      const totalLessons = Object.values(u.dailyLog).reduce((s, d) => s + (d.lessons || 0), 0);
+      const totalCards = Object.values(u.dailyLog).reduce((s, d) => s + (d.cards || 0), 0);
+      const totalShadow = Object.values(u.dailyLog).reduce((s, d) => s + (d.shadow || 0), 0);
+      return `# Expediente Diario — ${u.name} (${todayKey()})
+
+- **Racha actual:** ${u.streak} días 🔥
+- **XP total acumulado:** ${u.xp} XP (Nivel ${Math.floor(u.xp / 150) + 1})
+- **XP de hoy:** ${t.xp} / ${u.settings.goal} XP
+- **Lecciones hoy / total:** ${t.lessons} / ${totalLessons}
+- **Flashcards SRS hoy / total:** ${t.cards} / ${totalCards}
+- **Shadowing hoy / total:** ${t.shadow} / ${totalShadow}
+- **Unidades dominadas:** ${u.completedUnits.length ? u.completedUnits.join(', ') : 'En progreso'}
+
+## Notas de práctica (Método Dager)
+- Input comprensible completado: [ ]
+- Shadowing en voz alta (mín. 5 min): ${t.shadow > 0 ? '[x]' : '[ ]'}
+- Repaso de flashcards SRS: ${t.cards >= 5 ? '[x]' : '[ ]'}
+`;
+    }
+
+    function renderProgress() {
+      const u = currentUser();
+      const logs = Object.values(u.dailyLog);
+      document.getElementById('statLessons').textContent = logs.reduce((s, d) => s + (d.lessons || 0), 0);
+      document.getElementById('statCards').textContent = logs.reduce((s, d) => s + (d.cards || 0), 0);
+      document.getElementById('statShadow').textContent = logs.reduce((s, d) => s + (d.shadow || 0), 0);
+
+      const daysEs = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
+      const vals = [];
+      for (let i = -6; i <= 0; i++) {
+        const k = todayKey(i);
+        vals.push({ label: daysEs[new Date(k + 'T12:00:00').getDay()], xp: (u.dailyLog[k] || {}).xp || 0 });
+      }
+      const maxXp = Math.max(u.settings.goal, ...vals.map(v => v.xp), 50);
+      document.getElementById('xpChart').innerHTML = vals.map(v => {
+        const h = Math.max(6, Math.round((v.xp / maxXp) * 100));
+        return `<div class="chart-col">
+          <div class="chart-val">${v.xp}</div>
+          <div class="chart-bar" style="height:${h}%"></div>
+          <div class="chart-val">${v.label}</div>
+        </div>`;
+      }).join('');
+
+      document.getElementById('mdPreview').textContent = buildMarkdownReport(u);
+    }
+
+    function renderAll() {
+      renderHud();
+      renderWeekAndQuests();
+      renderUnits();
+      renderFlashcards();
+      renderShadowing();
+      renderReminders();
+      renderProgress();
+    }
+
+    /* ============================================================
+       NAVIGATION & EVENTS
+       ============================================================ */
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-view').forEach(v => v.classList.toggle('active', v.id === 'tab-' + tabId));
+      document.querySelectorAll('#desktopNav .nav-item, #mobileNav button').forEach(b => {
+        b.classList.toggle('active', b.dataset.tab === tabId);
+      });
+      window.location.hash = tabId;
+    }
+
+    document.querySelectorAll('#desktopNav .nav-item, #mobileNav button').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    document.querySelectorAll('.profile-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.activeUser = btn.dataset.user;
+        currentCard = null;
+        cardFlipped = false;
+        saveState();
+        renderAll();
+        showToast('👤 Perfil activo: ' + currentUser().name);
+      });
+    });
+
+    document.getElementById('quickStartBtn').addEventListener('click', () => {
+      const u = currentUser();
+      const next = DEFAULT_UNITS.find(un => !u.completedUnits.includes(un.id)) || DEFAULT_UNITS[0];
+      startLesson(next.id);
+    });
+    document.getElementById('closeLessonBtn').addEventListener('click', closeLesson);
+
+    document.getElementById('fcListenBtn').addEventListener('click', () => {
+      if (currentCard) speakEn(currentCard.en, 0.92);
+    });
+    document.querySelectorAll('#fcRatingBar button').forEach(b => {
+      b.addEventListener('click', () => rateCard(Number(b.dataset.rate)));
+    });
+    document.getElementById('addCardForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const u = currentUser();
+      u.cards.unshift({
+        id: 'custom_' + Date.now(),
+        en: document.getElementById('newCardEn').value.trim(),
+        es: document.getElementById('newCardEs').value.trim(),
+        ipa: document.getElementById('newCardIpa').value.trim(),
+        ex: document.getElementById('newCardEx').value.trim(),
+        due: 0,
+        interval: 1
+      });
+      e.target.reset();
+      addXp(10);
+      showToast('✅ Tarjeta agregada a tu mazo SRS (+10 XP)');
+    });
+
+    document.getElementById('shadowCategory').addEventListener('change', () => { shadowIdx = 0; renderShadowing(); });
+    document.getElementById('shadowListenBtn').addEventListener('click', () => {
+      const item = getFilteredShadow()[shadowIdx];
+      speakEn(item.en, Number(document.getElementById('speechRate').value));
+    });
+    document.getElementById('shadowRecordBtn').addEventListener('click', startVoiceEvaluation);
+    document.getElementById('shadowNextBtn').addEventListener('click', () => {
+      shadowIdx++;
+      document.getElementById('shadowResult').style.display = 'none';
+      renderShadowing();
+    });
+
+    document.getElementById('remTone').addEventListener('change', updateReminderPreview);
+    document.getElementById('remGoal').addEventListener('change', updateReminderPreview);
+    document.getElementById('saveRemBtn').addEventListener('click', () => {
+      const u = currentUser();
+      u.settings.tone = document.getElementById('remTone').value;
+      u.settings.goal = Number(document.getElementById('remGoal').value);
+      u.settings.time1 = document.getElementById('remTime1').value;
+      u.settings.time2 = document.getElementById('remTime2').value;
+      u.settings.ntfyTopic = document.getElementById('ntfyTopicInput').value.trim() || u.settings.ntfyTopic;
+      saveState();
+      renderAll();
+      showToast('💾 Configuración de recordatorios guardada');
+    });
+
+    document.getElementById('enableBrowserNotifBtn').addEventListener('click', async () => {
+      if (!('Notification' in window)) {
+        showToast('Este navegador no soporta notificaciones web locales.');
+        return;
+      }
+      const perm = await Notification.requestPermission();
+      if (perm === 'granted') {
+        const msg = document.getElementById('remPreview').textContent;
+        new Notification('Vantage English 🦉', { body: msg, icon: './icon.svg' });
+        showToast('🔔 Notificación local enviada');
+      } else {
+        showToast('Permiso de notificaciones bloqueado en el navegador.');
+      }
+    });
+    document.getElementById('downloadIcsBtn').addEventListener('click', downloadIcsReminder);
+    document.getElementById('testNtfyBtn').addEventListener('click', sendNtfyTest);
+    document.getElementById('copyNtfyBtn').addEventListener('click', () => {
+      navigator.clipboard.writeText(document.getElementById('ntfyTopicInput').value.trim());
+      showToast('📋 Canal ntfy copiado');
+    });
+
+    document.getElementById('downloadMdBtn').addEventListener('click', () => {
+      const u = currentUser();
+      const blob = new Blob([buildMarkdownReport(u)], { type: 'text/markdown;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `${todayKey()}-${u.name.toLowerCase()}.md`;
+      a.click();
+    });
+    document.getElementById('copyMdBtn').addEventListener('click', () => {
+      navigator.clipboard.writeText(buildMarkdownReport(currentUser()));
+      showToast('📋 Expediente Markdown copiado');
+    });
+    document.getElementById('exportJsonBtn').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `vantage-english-backup-${todayKey()}.json`;
+      a.click();
+    });
+
+    /* PWA Install Prompt & Service Worker */
+    let deferredPrompt = null;
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      document.getElementById('installPwaBtn').style.display = 'inline-flex';
+    });
+    document.getElementById('installPwaBtn').addEventListener('click', async () => {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice;
+      deferredPrompt = null;
+      document.getElementById('installPwaBtn').style.display = 'none';
+    });
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+
+    // Initial Hash & Render
+    const initHash = window.location.hash.replace('#', '');
+    if (['practice', 'flashcards', 'shadowing', 'reminders', 'progress'].includes(initHash)) {
+      switchTab(initHash);
+    }
+    renderAll();
+  </script>
+</body>
+</html>

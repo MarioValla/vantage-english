@@ -1,0 +1,41 @@
+{
+  "name": "Vantage English — Entrenador Diario",
+  "short_name": "Vantage English",
+  "description": "Plataforma PWA interactiva de inglés con rachas, misiones diarias, flashcards SRS, shadowing y recordatorios estilo Duolingo para Mario y Liz.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0b1120",
+  "theme_color": "#10b981",
+  "lang": "es",
+  "categories": ["education", "productivity"],
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Práctica rápida (5 min)",
+      "short_name": "Practicar",
+      "description": "Inicia tu lección diaria y protege tu racha",
+      "url": "./#practice"
+    },
+    {
+      "name": "Flashcards SRS",
+      "short_name": "Flashcards",
+      "description": "Repasa vocabulario con repetición espaciada",
+      "url": "./#flashcards"
+    },
+    {
+      "name": "Recordatorios",
+      "short_name": "Recordatorios",
+      "description": "Configura alertas diarias estilo Duolingo",
+      "url": "./#reminders"
+    }
+  ]
+}
