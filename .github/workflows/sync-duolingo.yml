@@ -1,0 +1,37 @@
+name: Sync Duolingo Progress Daily
+
+on:
+  schedule:
+    # 07:15 AM hora de El Salvador (UTC-6) = 13:15 UTC
+    - cron: "15 13 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync-duolingo:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Fetch latest Duolingo progress
+        run: python3 scripts/sync_duolingo.py
+
+      - name: Commit updated duolingo-sync.json if changed
+        run: |
+          if git diff --quiet duolingo-sync.json; then
+            echo "No changes in duolingo-sync.json"
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add duolingo-sync.json
+            git commit -m "chore: auto-sync Duolingo progress [skip ci]"
+            git push
+          fi

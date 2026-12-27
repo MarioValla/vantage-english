@@ -1,0 +1,100 @@
+{
+  "updatedAt": "2026-12-27T18:43:38Z",
+  "source": "Duolingo Public API (2017-06-30)",
+  "users": {
+    "mario": {
+      "id": 976317617,
+      "username": "MarioValladaresx",
+      "name": "Mario Valladares",
+      "streak": 237,
+      "streakStartDate": "2026-06-27",
+      "streakEndDate": "2026-12-26",
+      "totalXp": 48507,
+      "englishXp": 45119,
+      "learningLanguage": "en",
+      "fromLanguage": "es",
+      "currentCourseId": "DUOLINGO_EN_ES",
+      "motivation": "work",
+      "hasPlus": true,
+      "courses": [
+        {
+          "id": "DUOLINGO_EN_ES",
+          "title": "English",
+          "learningLanguage": "en",
+          "fromLanguage": "es",
+          "xp": 45119
+        }
+      ],
+      "inferredCefr": "B1",
+      "cefrLabel": "B1 Ejecutivo (Base A1–A2 dominada)",
+      "recommendedStartUnit": "u4",
+      "convalidatedUnits": [
+        "u1",
+        "u2"
+      ],
+      "masteredTopicsEs": [
+        "Vocabulario base A1–A2 de rutina, familia, compras y viajes",
+        "Lectura y traducción escrita de oraciones simples en presente y pasado",
+        "Disciplina diaria demostrada (racha activa de alto impacto)"
+      ],
+      "focusGapsEs": [
+        "Producción oral espontánea sin traducir del español (U4 Present Perfect, U5 Modales ejecutivos)",
+        "Phrasal verbs reales de oficina y vida diaria (U6: figure out, follow up, put off)",
+        "Oído rápido / Connected Speech (TikTok Lab: gonna, didja, would've, lemme)",
+        "Eliminar calcos L1 frecuentes (depend on, I agree, for vs since)"
+      ],
+      "coachSummaryEs": "En Duolingo ya superaste 45,119 XP de inglés con 237 días de racha (meta: trabajo). NO repetiremos vocabulario básico A1: enfocaremos tus sesiones en HABLAR fluido, entender inglés rápido real y sonar profesional en español + inglés.",
+      "syncedAt": "2026-12-27T18:43:38Z"
+    },
+    "liz": {
+      "id": 982536116,
+      "username": "lizGuevara26",
+      "name": "liz",
+      "streak": 118,
+      "streakStartDate": "2026-08-18",
+      "streakEndDate": "2026-12-26",
+      "totalXp": 35373,
+      "englishXp": 30810,
+      "learningLanguage": "en",
+      "fromLanguage": "es",
+      "currentCourseId": "DUOLINGO_EN_ES",
+      "motivation": "school",
+      "hasPlus": true,
+      "courses": [
+        {
+          "id": "DUOLINGO_EN_ES",
+          "title": "English",
+          "learningLanguage": "en",
+          "fromLanguage": "es",
+          "xp": 30810
+        },
+        {
+          "id": "DUOLINGO_ZH-CN_ES",
+          "title": "Chinese (Simplified)",
+          "learningLanguage": "zh",
+          "fromLanguage": "es",
+          "xp": 2825
+        }
+      ],
+      "inferredCefr": "B1",
+      "cefrLabel": "A2+ → B1 Inicial (Base A1 dominada)",
+      "recommendedStartUnit": "u3",
+      "convalidatedUnits": [
+        "u1"
+      ],
+      "masteredTopicsEs": [
+        "Vocabulario esencial A1 y estructuras afirmativas básicas",
+        "Comprensión escrita de frases cotidianas y saludos",
+        "Constancia diaria comprobada en Duolingo"
+      ],
+      "focusGapsEs": [
+        "Preposiciones y colocaciones fijas sin calcos (U3: depend on, good at)",
+        "Present Perfect con for/since vs Past Simple (U4)",
+        "Pronunciación natural y enlaces rápidos (TikTok Lab + Shadowing)",
+        "Soltura al responder preguntas abiertas con voz (Alex y Claire)"
+      ],
+      "coachSummaryEs": "En Duolingo ya lograste 30,810 XP de inglés con 118 días de racha. Saltamos lo básico de A1 y reforzamos desde U3 para convertir tu conocimiento escrito en inglés hablado real (bilingüe español + inglés).",
+      "syncedAt": "2026-12-27T18:43:38Z"
+    }
+  }
+}

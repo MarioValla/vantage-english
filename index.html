@@ -237,6 +237,9 @@
         <span id="header-streak-pill" class="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-50 border border-amber-200 text-xs font-bold text-amber-700">
           <span>🔥</span><span id="header-streak-val">1d</span>
         </span>
+        <button onclick="handleAppDownloadButton()" id="header-download-app-btn" title="Descargar App Android (VantageEnglish.apk)" class="inline-flex items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition-colors">
+          <span>📲</span><span class="hidden sm:inline">Descargar App</span>
+        </button>
         <button onclick="openRemindersModal()" title="Recordatorios Diarios 24/7 (Estilo Duolingo)" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full bg-amber-50 hover:bg-amber-100/80 border border-amber-200 text-xs font-bold text-amber-800 transition-colors">
           <span>🔔</span><span class="hidden lg:inline">Recordatorios</span>
         </button>
@@ -262,7 +265,9 @@
     <!-- TAB 1: MI RUTA (SINGLE UNIFIED ENTRY POINT)             -->
     <!-- ======================================================= -->
     <section id="tab-ruta" class="tab-view space-y-6 fade-in">
+      <div id="ruta-android-banner" class="hidden"></div>
       <div id="ruta-hero-container"></div>
+      <div id="ruta-duolingo-card"></div>
       <div id="ruta-daily-steps"></div>
       <div id="ruta-six-month-roadmap"></div>
       <div id="ruta-time-engine"></div>
@@ -773,13 +778,40 @@
         </button>
       </div>
 
-      <!-- Optional Standalone Key for GitHub Pages -->
-      <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
-        <label class="block text-xs font-bold text-[#0F172A]">Clave de Motor de Voz y Tutor (Modo Independiente)</label>
-        <p class="text-[11px] text-slate-500">Opcional: solo necesaria si alojas este archivo por tu cuenta en GitHub Pages. Se guarda únicamente en tu dispositivo.</p>
-        <div class="flex gap-2">
-          <input id="standalone-key-input" type="password" placeholder="Pega tu clave opcional aquí..." class="flex-1 bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs text-[#0F172A]" />
-          <button onclick="saveStandaloneKey()" class="px-3.5 py-2 rounded-xl bg-[#2563EB] text-white text-xs font-bold">Guardar</button>
+      <!-- Gemini Multi-Model Engine & Encrypted Activation Vault -->
+      <div class="p-4 rounded-2xl bg-blue-50/60 border border-blue-200 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <label class="block text-xs font-extrabold text-[#0F172A]">🤖 Motor Gemini IA (Multi-Modelo &amp; Voz)</label>
+          <span id="sync-gemini-status-badge" class="px-2 py-0.5 rounded-full bg-slate-200 text-slate-700 text-[10px] font-bold">Sin activar</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <div>
+            <label class="block text-[10px] font-bold text-slate-600 mb-1">Modelo de IA</label>
+            <select id="sync-gemini-model" onchange="setGeminiModel(this.value)" class="w-full bg-white border border-slate-200 rounded-xl px-2.5 py-2 text-xs font-semibold text-[#0F172A]">
+              <option value="gemini-2.5-flash-lite">⚡ 2.5 Flash-Lite (Ultra-rápido)</option>
+              <option value="gemini-2.5-flash">🎯 2.5 Flash (Equilibrado)</option>
+              <option value="gemini-2.5-pro">🧠 2.5 Pro (Profesor Senior)</option>
+              <option value="gemini-3-flash-preview">🚀 3 Flash Preview</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[10px] font-bold text-slate-600 mb-1">Motor de Voz</label>
+            <select id="sync-voice-engine" onchange="setVoiceEngine(this.value)" class="w-full bg-white border border-slate-200 rounded-xl px-2.5 py-2 text-xs font-semibold text-[#0F172A]">
+              <option value="instant">⚡ Nativa Instantánea (0ms)</option>
+              <option value="gemini_hd">🎙️ Gemini TTS HD (Con caché)</option>
+            </select>
+          </div>
+        </div>
+        <div class="space-y-1.5 pt-1 border-t border-blue-200/70">
+          <label class="block text-[11px] font-bold text-[#0F172A]">Activar clave segura con tu código (1 sola vez)</label>
+          <div class="flex gap-2">
+            <input id="vault-code-input" type="text" placeholder="Ej: VGXXXX-XXXXX-XXXXX" class="flex-1 bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs font-mono uppercase text-[#0F172A]" />
+            <button onclick="unlockGeminiVaultFromInput('vault-code-input')" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shrink-0">🔓 Activar</button>
+          </div>
+          <div class="flex gap-2">
+            <input id="standalone-key-input" type="password" placeholder="O pega una Gemini API Key manual..." class="flex-1 bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs text-[#0F172A]" />
+            <button onclick="saveStandaloneKey()" class="px-3.5 py-2 rounded-xl bg-[#2563EB] text-white text-xs font-bold shrink-0">Guardar</button>
+          </div>
         </div>
       </div>
 
@@ -968,6 +1000,56 @@
       <div id="cc-board-stepper" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
       <!-- Active Board Content -->
       <div id="cc-board-content"></div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- DOWNLOAD ANDROID APK & PERMISSIONS MODAL                  -->
+  <!-- ========================================================= -->
+  <div id="download-app-modal" class="fixed inset-0 z-[76] hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 space-y-5 shadow-2xl border border-slate-200 max-h-[90vh] overflow-y-auto fade-in">
+      <div class="flex items-start justify-between border-b border-slate-100 pb-3 gap-3">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-700">App Nativa Android · Auto-Actualizable</span>
+          <h3 class="text-xl font-extrabold text-[#0F172A]">📲 Descargar Vantage English</h3>
+          <p class="text-xs text-slate-500 mt-0.5">Micrófono nativo sin bloqueos, todos los permisos, voz rápida 0ms y actualizaciones automáticas OTA.</p>
+        </div>
+        <button onclick="closeDownloadAppModal()" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100">✕</button>
+      </div>
+
+      <div class="p-4 rounded-2xl bg-gradient-to-br from-[#0F172A] to-[#1D4ED8] text-white space-y-3">
+        <div class="flex items-center justify-between text-[11px] font-bold">
+          <span class="px-2.5 py-0.5 rounded-full bg-white/15">Android 8.0 – 15+</span>
+          <span id="apk-meta-label" class="text-blue-100">Cargando versión...</span>
+        </div>
+        <ul class="text-xs text-blue-50 space-y-1">
+          <li>✅ <strong>Micrófono nativo Android</strong> (siempre funciona, sin errores de navegador)</li>
+          <li>✅ <strong>Todos los permisos integrados</strong> (audio, notificaciones, batería, OTA)</li>
+          <li>✅ <strong>Auto-actualización OTA</strong> (se actualiza sola en cada mejora de GitHub)</li>
+          <li>✅ <strong>Sync en vivo con Duolingo</strong> sin bloqueos CORS</li>
+        </ul>
+        <a href="./VantageEnglish.apk" download="VantageEnglish.apk" class="block w-full text-center py-3.5 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-[#032219] text-sm font-extrabold shadow-lg transition-colors">
+          ⬇ Descargar VantageEnglish.apk
+        </a>
+      </div>
+
+      <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2 text-xs text-slate-600">
+        <div class="font-extrabold text-[#0F172A]">Instalación en 15 segundos (Android):</div>
+        <ol class="list-decimal pl-4 space-y-1">
+          <li>Toca <strong>Descargar VantageEnglish.apk</strong> y abre el archivo descargado.</li>
+          <li>Si Android pregunta, autoriza <em>"Instalar apps desconocidas"</em> (1 sola vez).</li>
+          <li>Al abrir la app, acepta <strong>Micrófono</strong> y <strong>Notificaciones</strong> (o toca <strong>🔐 Permisos</strong> arriba).</li>
+        </ol>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        <button onclick="triggerPwaInstall()" class="py-2.5 px-4 rounded-xl bg-blue-50 hover:bg-blue-100 border border-blue-200 text-[#2563EB] text-xs font-bold">
+          💻 Instalar PWA (iPhone / PC)
+        </button>
+        <button onclick="closeDownloadAppModal();openSyncModal();" class="py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-[#0F172A] text-xs font-bold">
+          🤖 Configurar Modelo Gemini
+        </button>
+      </div>
     </div>
   </div>
 
@@ -1872,11 +1954,9 @@
 
     window.saveStandaloneKey = function() {
       const val = (document.getElementById('standalone-key-input')?.value || '').trim();
-      try {
-        if (val) localStorage.setItem(STANDALONE_KEY_STORAGE, val);
-        else localStorage.removeItem(STANDALONE_KEY_STORAGE);
-        showToast('Configuración de modo independiente guardada.', 'success');
-      } catch (e) {}
+      persistGeminiKey(val);
+      showToast(val ? '🟢 Clave Gemini guardada en este dispositivo.' : 'Clave eliminada.', 'success');
+      openSyncModal();
     };
 
     /* -----------------------------------------------------------
@@ -2006,7 +2086,123 @@
        8. MOTOR INTELIGENTE VANTAGE (HIDDEN AI + VOICE)
     ----------------------------------------------------------- */
     function getEngineApiKey() {
-      try { return localStorage.getItem(STANDALONE_KEY_STORAGE) || ''; } catch (e) { return ''; }
+      try {
+        const local = localStorage.getItem(STANDALONE_KEY_STORAGE) || '';
+        if (local) return local;
+        if (window.VantageNative && typeof window.VantageNative.getNativeSecret === 'function') {
+          const nat = window.VantageNative.getNativeSecret('gemini_key') || '';
+          if (nat) {
+            localStorage.setItem(STANDALONE_KEY_STORAGE, nat);
+            return nat;
+          }
+        }
+      } catch (e) {}
+      return '';
+    }
+
+    function persistGeminiKey(key) {
+      const clean = String(key || '').trim();
+      try {
+        if (clean) localStorage.setItem(STANDALONE_KEY_STORAGE, clean);
+        else localStorage.removeItem(STANDALONE_KEY_STORAGE);
+        if (window.VantageNative && typeof window.VantageNative.saveNativeSecret === 'function') {
+          window.VantageNative.saveNativeSecret('gemini_key', clean);
+        }
+      } catch (e) {}
+    }
+
+    function b64ToBytes(b64) {
+      const bin = atob(b64);
+      const out = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+      return out;
+    }
+
+    window.unlockGeminiVault = async function(passcode, silent = false) {
+      const code = String(passcode || '').trim().toUpperCase();
+      if (!code) {
+        if (!silent) showToast('Escribe tu código de activación.', 'warning');
+        return false;
+      }
+      try {
+        const resp = await fetch('./gemini-vault.json?t=' + Date.now(), { cache: 'no-store' });
+        if (!resp.ok) throw new Error('No se encontró gemini-vault.json');
+        const vault = await resp.json();
+        const enc = new TextEncoder();
+        const keyMat = await window.crypto.subtle.importKey('raw', enc.encode(code), 'PBKDF2', false, ['deriveKey']);
+        const aesKey = await window.crypto.subtle.deriveKey(
+          { name: 'PBKDF2', salt: b64ToBytes(vault.saltB64), iterations: vault.iter || 250000, hash: 'SHA-256' },
+          keyMat,
+          { name: 'AES-GCM', length: 256 },
+          false,
+          ['decrypt']
+        );
+        const plainBuf = await window.crypto.subtle.decrypt(
+          { name: 'AES-GCM', iv: b64ToBytes(vault.ivB64) },
+          aesKey,
+          b64ToBytes(vault.ctB64)
+        );
+        const apiKey = new TextDecoder().decode(plainBuf).trim();
+        if (!apiKey || apiKey.length < 20) throw new Error('Clave inválida');
+        persistGeminiKey(apiKey);
+        if (!silent) showToast('🟢 Motor Gemini IA activado permanentemente en este dispositivo.', 'success');
+        if (typeof renderAll === 'function') renderAll();
+        if (document.getElementById('sync-modal') && !document.getElementById('sync-modal').classList.contains('hidden')) {
+          openSyncModal();
+        }
+        return true;
+      } catch (e) {
+        if (!silent) showToast('Código inválido o sin soporte WebCrypto. Verifica el código.', 'error');
+        return false;
+      }
+    };
+
+    window.unlockGeminiVaultFromInput = async function(inputId) {
+      const inp = document.getElementById(inputId);
+      const val = (inp?.value || '').trim();
+      const ok = await window.unlockGeminiVault(val, false);
+      if (ok && inp) inp.value = '';
+    };
+
+    window.getGeminiModel = function() {
+      return state?.profile?.geminiModel || 'gemini-2.5-flash';
+    };
+    window.setGeminiModel = function(model) {
+      if (!state.profile) state.profile = {};
+      state.profile.geminiModel = model || 'gemini-2.5-flash';
+      saveState();
+      showToast(`Modelo Gemini activo: ${state.profile.geminiModel}`, 'success');
+    };
+    window.getVoiceEngine = function() {
+      return state?.profile?.voiceEngine || 'instant';
+    };
+    window.setVoiceEngine = function(eng) {
+      if (!state.profile) state.profile = {};
+      state.profile.voiceEngine = eng === 'gemini_hd' ? 'gemini_hd' : 'instant';
+      saveState();
+      showToast(state.profile.voiceEngine === 'instant' ? '⚡ Voz nativa instantánea (0ms)' : '🎙️ Voz Gemini HD (con caché)', 'success');
+    };
+
+    const ttsAudioCache = new Map();
+    const nativeFetchCallbacks = new Map();
+    window.__onVantageNativeFetch = function(cbId, body) {
+      const fn = nativeFetchCallbacks.get(cbId);
+      if (fn) {
+        nativeFetchCallbacks.delete(cbId);
+        fn(body);
+      }
+    };
+    function nativeFetchText(url) {
+      return new Promise((resolve) => {
+        if (window.VantageNative && typeof window.VantageNative.fetchExternalJson === 'function') {
+          const cbId = 'nf_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
+          const timer = setTimeout(() => { nativeFetchCallbacks.delete(cbId); resolve(''); }, 12000);
+          nativeFetchCallbacks.set(cbId, (body) => { clearTimeout(timer); resolve(body || ''); });
+          window.VantageNative.fetchExternalJson(url, cbId);
+        } else {
+          fetch(url).then(r => r.ok ? r.text() : '').then(resolve).catch(() => resolve(''));
+        }
+      });
     }
 
     async function fetchWithBackoff(url, options, maxRetries = 2) {
@@ -2020,7 +2216,7 @@
             delay *= 2;
             continue;
           }
-          throw new Error('Engine error');
+          throw new Error('Engine HTTP ' + res.status);
         } catch (e) {
           if (i < maxRetries) { await new Promise(r => setTimeout(r, delay)); delay *= 2; }
           else throw e;
@@ -2031,7 +2227,8 @@
     async function runVantageEngine(prompt, systemInstruction, jsonSchema = null) {
       const apiKey = getEngineApiKey();
       if (!apiKey) throw new Error('Offline mode');
-      const models = ['gemini-2.5-flash', 'gemini-2.0-flash'];
+      const preferred = window.getGeminiModel();
+      const models = [...new Set([preferred, 'gemini-2.5-flash', 'gemini-2.5-flash-lite'])];
       const payload = { contents: [{ role: 'user', parts: [{ text: prompt }] }] };
       if (systemInstruction) payload.systemInstruction = { parts: [{ text: systemInstruction }] };
       if (jsonSchema) payload.generationConfig = { responseMimeType: "application/json", responseSchema: jsonSchema };
@@ -2061,6 +2258,199 @@
       }
       throw lastErr;
     }
+
+    /* -----------------------------------------------------------
+       8B. MICRÓFONO UNIVERSAL TRIPLE-MOTOR
+       1) Android Nativo SpeechRecognizer (APK)
+       2) Browser Web Speech API (Chrome/Edge)
+       3) MediaRecorder + Gemini Audio Multimodal (Fallback Universal)
+    ----------------------------------------------------------- */
+    let activeMicHandler = null;
+    let activeMediaRecorder = null;
+    let activeMediaStream = null;
+    let activeMediaTimer = null;
+
+    window.__onVantageNativeSpeech = function(ev) {
+      if (!activeMicHandler) return;
+      const h = activeMicHandler;
+      if (ev.type === 'listening') {
+        if (h.onStatus) h.onStatus('listening', 'Escuchando (Micrófono Nativo Android)...');
+      } else if (ev.type === 'partial') {
+        if (h.onPartial) h.onPartial(ev.text || '');
+      } else if (ev.type === 'final') {
+        activeMicHandler = null;
+        if (h.onStatus) h.onStatus('idle', '');
+        if (h.onResult) h.onResult(ev.text || '', 'native');
+      } else if (ev.type === 'error') {
+        activeMicHandler = null;
+        if (h.onStatus) h.onStatus('idle', '');
+        if (ev.message === 'PERMISSION_REQUIRED') {
+          showToast('Autoriza el permiso de Micrófono en la app.', 'warning');
+          window.VantageNative?.openPermissionsManager();
+        } else if (ev.message !== 'CANCELLED') {
+          showToast('No pude captar audio. Intenta de nuevo.', 'warning');
+        }
+        if (h.onError) h.onError(ev);
+      }
+    };
+
+    function blobToBase64(blob) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onloadend = () => {
+          const s = String(reader.result || '');
+          resolve(s.includes(',') ? s.split(',')[1] : s);
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(blob);
+      });
+    }
+
+    async function transcribeAudioWithGemini(blob, lang = 'en-US', targetPhrase = '') {
+      const apiKey = getEngineApiKey();
+      if (!apiKey) throw new Error('NO_GEMINI_KEY');
+      const b64 = await blobToBase64(blob);
+      const mimeType = (blob.type || 'audio/webm').split(';')[0];
+      const hint = targetPhrase
+        ? `The learner tried to say this English phrase: "${targetPhrase}". Transcribe strictly what they actually spoke (English or Spanish).`
+        : `Transcribe accurately what the speaker said in language "${lang}" (may mix Spanish and English).`;
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-lite:generateContent?key=${apiKey}`;
+      const body = {
+        contents: [{
+          role: 'user',
+          parts: [
+            { text: `${hint} Return JSON only: {"transcript": "..."}.` },
+            { inlineData: { mimeType, data: b64 } }
+          ]
+        }],
+        generationConfig: { responseMimeType: 'application/json' }
+      };
+      const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const data = await res.json();
+      const raw = data?.candidates?.[0]?.content?.parts?.[0]?.text || '{}';
+      const parsed = JSON.parse(raw);
+      return String(parsed.transcript || '').trim();
+    }
+
+    window.stopUniversalMic = function() {
+      if (activeMediaTimer) { clearTimeout(activeMediaTimer); activeMediaTimer = null; }
+      if (activeMediaRecorder && activeMediaRecorder.state === 'recording') {
+        activeMediaRecorder.stop();
+        return;
+      }
+      if (window.VantageNative && typeof window.VantageNative.stopNativeSpeech === 'function') {
+        window.VantageNative.stopNativeSpeech();
+      }
+      activeMicHandler = null;
+    };
+
+    async function startMediaRecorderFallback(opts) {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === 'undefined') {
+        showToast('Este dispositivo no permite grabar audio. Usa el botón de texto o la App Android.', 'warning');
+        if (opts.onError) opts.onError('NO_MEDIA');
+        return;
+      }
+      try {
+        activeMediaStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        const mimePref = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg'].find(t => MediaRecorder.isTypeSupported?.(t)) || '';
+        const chunks = [];
+        activeMediaRecorder = mimePref ? new MediaRecorder(activeMediaStream, { mimeType: mimePref }) : new MediaRecorder(activeMediaStream);
+        activeMediaRecorder.ondataavailable = (ev) => { if (ev.data && ev.data.size > 0) chunks.push(ev.data); };
+        activeMediaRecorder.onstop = async () => {
+          if (activeMediaTimer) { clearTimeout(activeMediaTimer); activeMediaTimer = null; }
+          if (activeMediaStream) { activeMediaStream.getTracks().forEach(t => t.stop()); activeMediaStream = null; }
+          const recBlob = new Blob(chunks, { type: activeMediaRecorder?.mimeType || 'audio/webm' });
+          activeMediaRecorder = null;
+          if (opts.onStatus) opts.onStatus('thinking', 'Transcribiendo tu audio con Gemini...');
+          try {
+            const text = await transcribeAudioWithGemini(recBlob, opts.lang, opts.targetPhrase);
+            if (opts.onStatus) opts.onStatus('idle', '');
+            if (text) opts.onResult(text, 'gemini_audio');
+            else {
+              showToast('No se escuchó voz clara. Intenta de nuevo.', 'warning');
+              if (opts.onError) opts.onError('EMPTY_AUDIO');
+            }
+          } catch (err) {
+            if (opts.onStatus) opts.onStatus('idle', '');
+            showToast(err.message === 'NO_GEMINI_KEY' ? 'Activa tu código Gemini (o instala la App Android) para usar el micrófono universal.' : 'Error transcribiendo audio: ' + err.message, 'warning');
+            if (opts.onError) opts.onError(err);
+          }
+        };
+        activeMediaRecorder.start();
+        if (opts.onStatus) opts.onStatus('listening', '🔴 Grabando... toca de nuevo para enviar');
+        showToast('🔴 Grabando tu voz... toca el micrófono de nuevo para enviar (máx 10s).', 'info');
+        activeMediaTimer = setTimeout(() => {
+          if (activeMediaRecorder && activeMediaRecorder.state === 'recording') activeMediaRecorder.stop();
+        }, 10000);
+      } catch (e) {
+        if (opts.onStatus) opts.onStatus('idle', '');
+        showToast('Permiso de micrófono bloqueado. En navegador dale Permitir o usa la App Vantage English (.APK).', 'warning');
+        if (opts.onError) opts.onError(e);
+      }
+    }
+
+    window.startUniversalMic = function(opts = {}) {
+      stopAllAudio();
+      // If currently recording via MediaRecorder, second tap stops & sends
+      if (activeMediaRecorder && activeMediaRecorder.state === 'recording') {
+        activeMediaRecorder.stop();
+        return;
+      }
+      const lang = opts.lang || 'en-US';
+
+      // Engine 1: Native Android SpeechRecognizer (APK)
+      if (window.VantageNative && typeof window.VantageNative.startNativeSpeech === 'function') {
+        activeMicHandler = opts;
+        window.VantageNative.startNativeSpeech(lang);
+        return;
+      }
+
+      // Engine 2: Browser Web Speech API with automatic fallback to Engine 3 (MediaRecorder + Gemini)
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (SR) {
+        try {
+          const rec = new SR();
+          rec.lang = lang;
+          rec.interimResults = !!opts.onPartial;
+          let gotFinal = false;
+          let fellBack = false;
+          rec.onstart = () => { if (opts.onStatus) opts.onStatus('listening', 'Escuchando...'); };
+          rec.onresult = (e) => {
+            const transcript = Array.from(e.results).map(r => r[0].transcript).join('');
+            if (opts.onPartial) opts.onPartial(transcript);
+            if (e.results[e.results.length - 1].isFinal) {
+              gotFinal = true;
+              if (opts.onStatus) opts.onStatus('idle', '');
+              if (opts.onResult) opts.onResult(transcript, 'webspeech');
+            }
+          };
+          rec.onerror = (ev) => {
+            if (fellBack) return;
+            const code = ev?.error || '';
+            if (code === 'not-allowed' || code === 'service-not-allowed' || code === 'audio-capture' || code === 'network') {
+              fellBack = true;
+              startMediaRecorderFallback(opts);
+            } else {
+              if (opts.onStatus) opts.onStatus('idle', '');
+              showToast('No pude escucharte. Intenta hablar más cerca.', 'warning');
+              if (opts.onError) opts.onError(ev);
+            }
+          };
+          rec.onend = () => {
+            if (!gotFinal && !fellBack && opts.onStatus) opts.onStatus('idle', '');
+          };
+          rec.start();
+          return;
+        } catch (err) {
+          startMediaRecorderFallback(opts);
+          return;
+        }
+      }
+
+      // Engine 3: MediaRecorder + Gemini Multimodal Audio
+      startMediaRecorderFallback(opts);
+    };
 
     window.playTeacherVoice = function(textEs, textEn = '', accent = 'US') {
       stopAllAudio();
@@ -2095,6 +2485,9 @@
     window.stopAllAudio = function() {
       if (activeAudio) { activeAudio.pause(); activeAudio = null; }
       if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      if (window.VantageNative && typeof window.VantageNative.stopNativeSpeak === 'function') {
+        window.VantageNative.stopNativeSpeak();
+      }
       setLiveStatus('idle');
     };
 
@@ -2122,11 +2515,47 @@
     window.playNativeAudio = async function(text, accent = 'US', speed = 1.0, isLive = false) {
       stopAllAudio();
       if (isLive) setLiveStatus('speaking');
+      const voiceEngine = window.getVoiceEngine ? window.getVoiceEngine() : 'instant';
+      const apiKey = getEngineApiKey();
+
+      // Fast 0ms path: Native Android TTS or Browser SpeechSynthesis (default for speed!)
+      const playInstant = () => {
+        if (window.VantageNative && typeof window.VantageNative.speakNative === 'function') {
+          const ok = window.VantageNative.speakNative(text, accent === 'UK' ? 'en-GB' : 'en-US', parseFloat(speed) || 1.0);
+          if (ok) {
+            if (isLive) setTimeout(() => setLiveStatus('idle'), Math.min(6000, Math.max(1200, text.length * 60)));
+            return;
+          }
+        }
+        if ('speechSynthesis' in window) {
+          const u = new SpeechSynthesisUtterance(text);
+          u.lang = accent === 'UK' ? 'en-GB' : 'en-US';
+          u.rate = parseFloat(speed) || 1.0;
+          u.onend = () => { if (isLive) setLiveStatus('idle'); };
+          u.onerror = () => { if (isLive) setLiveStatus('idle'); };
+          window.speechSynthesis.speak(u);
+        } else if (isLive) setLiveStatus('idle');
+      };
+
+      if (voiceEngine !== 'gemini_hd' || !apiKey) {
+        playInstant();
+        return;
+      }
+
+      const cacheKey = `${accent}|${text}`;
+      if (ttsAudioCache.has(cacheKey)) {
+        const cachedUrl = ttsAudioCache.get(cacheKey);
+        activeAudio = new Audio(cachedUrl);
+        activeAudio.playbackRate = parseFloat(speed) || 1.0;
+        activeAudio.onended = () => { if (isLive) setLiveStatus('idle'); };
+        activeAudio.onerror = () => { playInstant(); };
+        await activeAudio.play().catch(playInstant);
+        return;
+      }
+
       const voiceName = accent === 'UK' ? 'Aoede' : 'Puck';
       const dir = accent === 'UK' ? `Say clearly with a natural British accent: ${text}` : `Say clearly with a warm American accent: ${text}`;
       try {
-        const apiKey = getEngineApiKey();
-        if (!apiKey) throw new Error('Fallback');
         const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=${apiKey}`;
         const data = await fetchWithBackoff(url, {
           method: 'POST',
@@ -2136,7 +2565,7 @@
             generationConfig: { responseModalities: ["AUDIO"], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName } } } },
             model: "gemini-2.5-flash-preview-tts"
           })
-        }, 1);
+        }, 0);
         const part = data?.candidates?.[0]?.content?.parts?.[0];
         const b64 = part?.inlineData?.data;
         const mime = part?.inlineData?.mimeType || 'audio/L16;rate=24000';
@@ -2144,23 +2573,17 @@
           const rate = parseInt((mime.match(/rate=(\d+)/) || [])[1] || '24000', 10);
           const wav = pcmToWav(new Int16Array(base64ToArrayBuffer(b64)), rate);
           const audioUrl = URL.createObjectURL(wav);
+          ttsAudioCache.set(cacheKey, audioUrl);
           activeAudio = new Audio(audioUrl);
           activeAudio.playbackRate = parseFloat(speed) || 1.0;
-          activeAudio.onended = () => { if (isLive) setLiveStatus('idle'); URL.revokeObjectURL(audioUrl); };
-          activeAudio.onerror = () => { if (isLive) setLiveStatus('idle'); };
+          activeAudio.onended = () => { if (isLive) setLiveStatus('idle'); };
+          activeAudio.onerror = () => { playInstant(); };
           await activeAudio.play();
           return;
         }
         throw new Error('Fallback');
       } catch (e) {
-        if ('speechSynthesis' in window) {
-          const u = new SpeechSynthesisUtterance(text);
-          u.lang = accent === 'UK' ? 'en-GB' : 'en-US';
-          u.rate = parseFloat(speed) || 1.0;
-          u.onend = () => { if (isLive) setLiveStatus('idle'); };
-          u.onerror = () => { if (isLive) setLiveStatus('idle'); };
-          window.speechSynthesis.speak(u);
-        } else if (isLive) setLiveStatus('idle');
+        playInstant();
       }
     };
 
@@ -2196,7 +2619,252 @@
       if (btn) btn.textContent = state.isDemo ? '↩ Volver a mis datos reales' : '📊 Simular 3 semanas de historial medible (Demo)';
       const inp = document.getElementById('standalone-key-input');
       if (inp) inp.value = getEngineApiKey();
+      const modSel = document.getElementById('sync-gemini-model');
+      if (modSel) modSel.value = window.getGeminiModel();
+      const vSel = document.getElementById('sync-voice-engine');
+      if (vSel) vSel.value = window.getVoiceEngine();
+      const badge = document.getElementById('sync-gemini-status-badge');
+      if (badge) {
+        const active = !!getEngineApiKey();
+        badge.textContent = active ? '🟢 Activo' : 'Sin activar';
+        badge.className = active
+          ? 'px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-[10px] font-bold'
+          : 'px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-bold';
+      }
     };
+
+    window.handleAppDownloadButton = function() {
+      if (window.VantageNative && typeof window.VantageNative.openPermissionsManager === 'function') {
+        window.VantageNative.openPermissionsManager();
+      } else {
+        openDownloadAppModal();
+      }
+    };
+
+    window.openDownloadAppModal = async function() {
+      const m = document.getElementById('download-app-modal');
+      if (m) { m.classList.remove('hidden'); m.classList.add('flex'); }
+      const lbl = document.getElementById('apk-meta-label');
+      if (lbl) {
+        try {
+          const r = await fetch('./apk_meta.json?t=' + Date.now(), { cache: 'no-store' });
+          if (r.ok) {
+            const meta = await r.json();
+            const kb = Math.round((meta.apk_size || 0) / 1024);
+            lbl.textContent = `v${meta.version_name} · ${kb} KB`;
+          }
+        } catch (e) {
+          lbl.textContent = 'Versión más reciente';
+        }
+      }
+    };
+
+    window.closeDownloadAppModal = function() {
+      const m = document.getElementById('download-app-modal');
+      if (m) { m.classList.add('hidden'); m.classList.remove('flex'); }
+    };
+
+    /* -----------------------------------------------------------
+       9C. DUOLINGO REAL SYNC & ADAPTIVE CALIBRATION (ES + EN)
+    ----------------------------------------------------------- */
+    let duolingoSyncMap = {};
+    const DUOLINGO_DEFAULT_HANDLES = {
+      mario: 'MarioValladaresx',
+      liz: 'lizGuevara26'
+    };
+
+    function inferDuolingoPedagogy(englishXp, streak, motivation) {
+      if (englishXp >= 40000) {
+        return {
+          inferredCefr: 'B1',
+          cefrLabel: 'B1 Ejecutivo (Base A1–A2 dominada)',
+          recommendedStartUnit: 'u4',
+          convalidatedUnits: ['u1', 'u2'],
+          masteredTopicsEs: [
+            'Vocabulario base A1–A2 de rutina, familia, compras y viajes',
+            'Lectura y traducción escrita de oraciones simples',
+            `Disciplina diaria comprobada (${streak} días de racha)`
+          ],
+          focusGapsEs: [
+            'Producción oral fluida sin traducir (U4 Present Perfect, U5 Modales ejecutivos)',
+            'Phrasal verbs reales de oficina y vida diaria (U6)',
+            'Oído rápido / Connected Speech (TikTok Lab)',
+            'Eliminar calcos L1 (depend on, I agree, for vs since)'
+          ],
+          coachSummaryEs: `En Duolingo ya superaste ${englishXp.toLocaleString()} XP de inglés con ${streak} días de racha${motivation === 'work' ? ' (meta: trabajo)' : ''}. NO repetimos lo básico A1: enfocamos tus sesiones en HABLAR fluido y entender inglés rápido real (Español + Inglés).`
+        };
+      }
+      if (englishXp >= 20000) {
+        return {
+          inferredCefr: 'B1',
+          cefrLabel: 'A2+ → B1 Inicial (Base A1 dominada)',
+          recommendedStartUnit: 'u3',
+          convalidatedUnits: ['u1'],
+          masteredTopicsEs: [
+            'Vocabulario esencial A1 y estructuras afirmativas básicas',
+            'Comprensión escrita de frases cotidianas',
+            `Constancia diaria (${streak} días de racha)`
+          ],
+          focusGapsEs: [
+            'Preposiciones fijas sin calcos (U3: depend on, good at)',
+            'Present Perfect con for/since vs Past Simple (U4)',
+            'Connected Speech y Shadowing (TikTok Lab)',
+            'Soltura al hablar con Alex y Claire'
+          ],
+          coachSummaryEs: `En Duolingo llevas ${englishXp.toLocaleString()} XP de inglés (${streak} días de racha). Saltamos lo básico A1 y reforzamos desde U3 hacia fluidez oral bilingüe (Español + Inglés).`
+        };
+      }
+      return {
+        inferredCefr: 'A2',
+        cefrLabel: 'A1–A2 (En construcción)',
+        recommendedStartUnit: 'u1',
+        convalidatedUnits: [],
+        masteredTopicsEs: ['Primer contacto con vocabulario cotidiano en inglés'],
+        focusGapsEs: ['Estructuras base Cambridge (U1–U2) y oído real bilingüe (Español + Inglés)'],
+        coachSummaryEs: `Llevas ${englishXp.toLocaleString()} XP en Duolingo. Empezamos con base sólida Cambridge desde U1.`
+      };
+    }
+
+    async function loadDuolingoSyncData() {
+      try {
+        const res = await fetch('./duolingo-sync.json?t=' + Date.now(), { cache: 'no-store' });
+        if (res.ok) {
+          const data = await res.json();
+          if (data && data.users) {
+            duolingoSyncMap = data.users;
+            if (typeof renderDuolingoCard === 'function') renderDuolingoCard();
+          }
+        }
+      } catch (e) {}
+    }
+
+    function getActiveDuolingoProfile() {
+      return duolingoSyncMap[currentUsername] || null;
+    }
+
+    function getDuolingoCoachPromptContext() {
+      const d = getActiveDuolingoProfile();
+      if (!d) return 'REGLA BILINGÜE: Enseña siempre mezclando inglés real hablado + explicación clara en español.';
+      return [
+        `PROGRESO REAL DE DUOLINGO (@${d.username}): ${d.englishXp.toLocaleString()} XP en inglés desde español, racha activa ${d.streak} días, meta "${d.motivation || 'general'}", nivel inferido ${d.cefrLabel || d.inferredCefr}.`,
+        `YA DOMINADO (NO repetir ejercicios básicos): ${(d.masteredTopicsEs || []).join('; ')}.`,
+        `BRECHAS A ENTRENAR AQUÍ: ${(d.focusGapsEs || []).join('; ')}.`,
+        `REGLA BILINGÜE OBLIGATORIA: Explica en ESPAÑOL claro y responde/ejemplifica siempre en INGLÉS natural real (para que el alumno entienda y hable rápido).`
+      ].join('\n');
+    }
+
+    window.syncDuolingoLive = async function() {
+      const inp = document.getElementById('duo-handle-input');
+      const handle = (inp?.value || state?.profile?.duolingoUsername || DUOLINGO_DEFAULT_HANDLES[currentUsername] || '').trim().replace(/^@/, '');
+      if (!handle) return showToast('Escribe tu usuario de Duolingo.', 'warning');
+      state.profile.duolingoUsername = handle;
+      saveState();
+      showToast(`Sincronizando @${handle} con Duolingo...`, 'info');
+      try {
+        const raw = await nativeFetchText(`https://www.duolingo.com/2017-06-30/users?username=${encodeURIComponent(handle)}`);
+        if (!raw) throw new Error('Sin respuesta directa (usa Sync diario automático en GitHub)');
+        const payload = JSON.parse(raw);
+        const u = (payload.users || [])[0];
+        if (!u) throw new Error('Usuario no encontrado');
+        const courses = u.courses || [];
+        const enC = courses.find(c => c.learningLanguage === 'en' && c.fromLanguage === 'es') || courses.find(c => c.learningLanguage === 'en');
+        const englishXp = enC ? Number(enC.xp || 0) : 0;
+        const streak = Number(u.streak || 0);
+        const motivation = String(u.motivation || 'general');
+        const ped = inferDuolingoPedagogy(englishXp, streak, motivation);
+        duolingoSyncMap[currentUsername] = {
+          id: u.id, username: u.username || handle, name: u.name || handle,
+          streak, totalXp: Number(u.totalXp || 0), englishXp, motivation,
+          syncedAt: new Date().toISOString(),
+          ...ped
+        };
+        showToast(`🦉 Duolingo actualizado: ${englishXp.toLocaleString()} XP · ${streak}d de racha`, 'success');
+        renderDuolingoCard();
+      } catch (e) {
+        await loadDuolingoSyncData();
+        showToast('Mostrando último respaldo sincronizado de Duolingo (se actualiza diario en GitHub).', 'info');
+      }
+    };
+
+    window.applyDuolingoCalibration = function() {
+      const d = getActiveDuolingoProfile();
+      if (!d) return showToast('Sincroniza primero tu usuario de Duolingo.', 'warning');
+      state.profile.cefrLevel = d.inferredCefr || 'B1';
+      state.curriculum.currentUnitId = d.recommendedStartUnit || 'u4';
+      if (Array.isArray(d.convalidatedUnits)) {
+        d.convalidatedUnits.forEach(uid => {
+          if (!state.curriculum.completedUnits.includes(uid)) state.curriculum.completedUnits.push(uid);
+        });
+      }
+      if ((d.streak || 0) > (state.curriculum.streak || 0)) {
+        state.curriculum.streak = d.streak;
+      }
+      state.profile.duolingoApplied = true;
+      state.diagnostic.completed = true;
+      saveState();
+      renderAll();
+      showToast(`✅ Ruta calibrada con Duolingo: MCER ${state.profile.cefrLevel}, iniciando en ${(d.recommendedStartUnit || 'u4').toUpperCase()}`, 'success');
+    };
+
+    function renderDuolingoCard() {
+      const el = document.getElementById('ruta-duolingo-card');
+      if (!el) return;
+      const d = getActiveDuolingoProfile();
+      const handle = state?.profile?.duolingoUsername || d?.username || DUOLINGO_DEFAULT_HANDLES[currentUsername] || '';
+      if (!d) {
+        el.innerHTML = `
+          <div class="academy-card rounded-3xl p-4 sm:p-5 bg-gradient-to-r from-emerald-50/60 to-blue-50/50 border-emerald-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <div class="text-xs font-extrabold text-emerald-700 uppercase">🦉 Conecta tu Duolingo (Adaptativo Español + Inglés)</div>
+              <p class="text-xs text-slate-600 mt-0.5">Sincroniza tu XP y racha para que Vantage sepa qué YA sabes y no pierdas tiempo repitiendo lo básico.</p>
+            </div>
+            <div class="flex gap-2 shrink-0">
+              <input id="duo-handle-input" type="text" value="${escapeHtml(handle)}" placeholder="tu_usuario_duolingo" class="bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs text-[#0F172A] w-44" />
+              <button type="button" onclick="syncDuolingoLive()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">🔄 Jalar Progreso</button>
+            </div>
+          </div>`;
+        return;
+      }
+      el.innerHTML = `
+        <div class="academy-card rounded-3xl p-5 sm:p-6 bg-gradient-to-br from-emerald-50/70 via-white to-blue-50/50 border-emerald-200 space-y-4">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-emerald-100 pb-3">
+            <div class="flex items-center gap-3">
+              <div class="w-11 h-11 rounded-2xl bg-emerald-500 text-white flex items-center justify-center text-2xl shrink-0 shadow-sm">🦉</div>
+              <div>
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="text-xs font-extrabold text-emerald-800 uppercase">Duolingo Sincronizado · @${escapeHtml(d.username)}</span>
+                  <span class="px-2 py-0.5 rounded-full bg-blue-100 text-[#2563EB] text-[10px] font-extrabold">${escapeHtml(d.cefrLabel || d.inferredCefr)}</span>
+                </div>
+                <div class="text-xs sm:text-sm font-extrabold text-[#0F172A] mt-0.5">
+                  🔥 ${d.streak} días racha · ⚡ ${Number(d.englishXp || 0).toLocaleString()} XP Inglés (de ${Number(d.totalXp || 0).toLocaleString()} totales)
+                </div>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <input id="duo-handle-input" type="text" value="${escapeHtml(handle)}" class="bg-white border border-slate-200 rounded-xl px-3 py-1.5 text-xs text-[#0F172A] w-36" />
+              <button type="button" onclick="syncDuolingoLive()" class="px-3 py-1.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-xs font-bold text-[#0F172A]">🔄 Actualizar</button>
+              <button type="button" onclick="applyDuolingoCalibration()" class="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold">
+                ${state?.profile?.duolingoApplied ? '✅ Nivel Aplicado' : '⚡ Aplicar mi nivel'}
+              </button>
+            </div>
+          </div>
+          <p class="text-xs text-slate-700 leading-relaxed">${escapeHtml(d.coachSummaryEs || '')}</p>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+            <div class="p-3.5 rounded-2xl bg-emerald-50/80 border border-emerald-200/80 space-y-1">
+              <div class="font-extrabold text-emerald-800 uppercase text-[10px]">✅ Ya dominado en Duolingo (Sin perder tiempo)</div>
+              <ul class="list-disc pl-4 text-slate-700 space-y-0.5">
+                ${(d.masteredTopicsEs || []).map(x => `<li>${escapeHtml(x)}</li>`).join('')}
+              </ul>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-blue-50/80 border border-blue-200/80 space-y-1">
+              <div class="font-extrabold text-[#2563EB] uppercase text-[10px]">🎯 Lo que entrenamos aquí (Español + Inglés)</div>
+              <ul class="list-disc pl-4 text-slate-700 space-y-0.5">
+                ${(d.focusGapsEs || []).map(x => `<li>${escapeHtml(x)}</li>`).join('')}
+              </ul>
+            </div>
+          </div>
+        </div>`;
+    }
     window.closeSyncModal = function() {
       const m = document.getElementById('sync-modal');
       m.classList.add('hidden'); m.classList.remove('flex');
@@ -2282,7 +2950,14 @@
       cfg.ntfyTopic = (document.getElementById('rem-ntfy-topic')?.value || '').trim().replace(/[^a-zA-Z0-9_-]/g, '') || cfg.ntfyTopic;
       saveState();
       updateReminderPreview();
-      showToast('Configuración de recordatorios guardada.', 'success');
+      if (window.VantageNative && typeof window.VantageNative.scheduleNativeReminders === 'function') {
+        const [h1, m1] = (cfg.time1 || '08:00').split(':').map(n => parseInt(n, 10) || 0);
+        const [h2, m2] = (cfg.time2 || '19:30').split(':').map(n => parseInt(n, 10) || 0);
+        window.VantageNative.scheduleNativeReminders(h1, m1, h2, m2, buildReminderMessage(cfg.tone));
+        showToast('🔔 Recordatorios nativos diarios programados en Android.', 'success');
+      } else {
+        showToast('Configuración de recordatorios guardada.', 'success');
+      }
     };
 
     window.testLocalNotification = async function() {
@@ -2561,6 +3236,23 @@
           </div>`;
       }
 
+      // Render Duolingo Real Sync Card & Android Browser Banner
+      renderDuolingoCard();
+      const bannerEl = document.getElementById('ruta-android-banner');
+      if (bannerEl) {
+        const isAndroidBrowser = /Android/i.test(navigator.userAgent || '') && !window.VantageNative;
+        if (isAndroidBrowser) {
+          bannerEl.classList.remove('hidden');
+          bannerEl.innerHTML = `
+            <div class="p-3.5 rounded-2xl bg-gradient-to-r from-emerald-600 to-[#1D4ED8] text-white flex flex-wrap items-center justify-between gap-2.5 shadow-md">
+              <div class="text-xs font-bold">📲 ¿El navegador te bloquea el micrófono o va lento? Descarga la App Nativa con todos los permisos y auto-update.</div>
+              <button type="button" onclick="openDownloadAppModal()" class="px-3.5 py-1.5 rounded-xl bg-white text-[#0F172A] text-xs font-extrabold shrink-0">Descargar .APK</button>
+            </div>`;
+        } else {
+          bannerEl.classList.add('hidden');
+        }
+      }
+
       // Update Summaries Counter Badge
       const sumCount = (state.sessionSummaries || []).length;
       const sumBtnLbl = document.getElementById('ruta-summaries-btn-label');
@@ -2722,8 +3414,8 @@
       const plan = computeDailyPlan();
       try {
         const res = await runVantageEngine(
-          `Analiza este expediente real y dame una recomendación de 7 días:\n${tel.promptSummary}`,
-          "Eres el Coach Académico de Vantage English (Harvard Make It Stick + Stanford). Responde en español con 3 viñetas muy concretas y accionables basadas en sus números reales. Nunca menciones IA ni marcas externas."
+          `Analiza este expediente real y dame una recomendación bilingüe de 7 días:\n${getDuolingoCoachPromptContext()}\n${tel.promptSummary}`,
+          "Eres el Coach Académico de Vantage English (Cambridge CELTA + Harvard Make It Stick + Stanford). Responde en español con 3 viñetas muy concretas y accionables + 1 frase clave en inglés. Nunca menciones marcas externas."
         );
         state.coachNote = res;
       } catch (e) {
@@ -3406,25 +4098,22 @@
       renderPlayerStep();
     };
     window.recordSrsVoice = function() {
-      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (!SR) return showToast('Tu navegador no soporta micrófono aquí. Usa Armar o Escribir.', 'warning');
       const it = player.steps[player.idx]?.item;
       if (!it) return;
-      const btn = document.getElementById('btn-srs-mic');
-      if (btn) btn.textContent = '🔴 Escuchando... habla ahora';
-      const rec = new SR();
-      rec.lang = 'en-US';
-      rec.onresult = (e) => {
-        const spoken = e.results[0][0].transcript || '';
-        const ss = ensureSrsState(it);
-        ss.voiceTranscript = spoken;
-        const m = computeSpeechMatch(spoken, it.correctAnswer);
-        ss.voicePct = m.pct;
-        renderPlayerStep();
-      };
-      rec.onerror = () => { showToast('No se detectó audio. Reintenta.', 'warning'); renderPlayerStep(); };
-      rec.onend = () => { const b = document.getElementById('btn-srs-mic'); if (b) b.textContent = '🎙️ Hablar la frase correcta'; };
-      rec.start();
+      startUniversalMic({
+        lang: 'en-US',
+        targetPhrase: it.correctAnswer,
+        onStatus: (st, msg) => {
+          const b = document.getElementById('btn-srs-mic');
+          if (b) b.textContent = st === 'listening' ? '🔴 Escuchando / Toca para enviar' : (st === 'thinking' ? '⏳ Transcribiendo...' : '🎙️ Hablar la frase correcta');
+        },
+        onResult: (spoken) => {
+          const ss = ensureSrsState(it);
+          ss.voiceTranscript = spoken;
+          ss.voicePct = computeSpeechMatch(spoken, it.correctAnswer).pct;
+          renderPlayerStep();
+        }
+      });
     };
     window.checkSrsInteractive = function() {
       const step = player.steps[player.idx];
@@ -3509,28 +4198,25 @@
       renderPlayerStep();
     };
     window.recordWordOrderVoice = function() {
-      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (!SR) return showToast('Tu navegador no soporta micrófono aquí.', 'warning');
       const step = player.steps[player.idx];
       const p = step?.p;
       if (!p) return;
-      showToast('Escuchando... dilo en inglés.', 'info');
-      const rec = new SR();
-      rec.lang = 'en-US';
-      rec.onresult = (e) => {
-        const spoken = e.results[0][0].transcript || '';
-        const pct = computeSpeechMatch(spoken, p.targetEn).pct;
-        const ok = isEnglishMatch(spoken, [p.targetEn]) || pct >= 75;
-        player.answered = true;
-        player.totalGraded++;
-        if (ok) player.correctCount++;
-        recordDailyMetrics({ exTotal: 1, exCorrect: ok ? 1 : 0, skill: 'speaking', skillOk: ok });
-        player.feedback = { ok, title: ok ? `✓ ¡Excelente por voz! (${pct}%)` : `✕ Escuché: "${spoken}" (${pct}%)`, text: `${p.exp} (Objetivo: "${p.targetEn}")` };
-        playNativeAudio(p.targetEn, 'US', 0.96);
-        renderPlayerStep();
-      };
-      rec.onerror = () => showToast('No pude captar audio. Intenta tocando las fichas.', 'warning');
-      rec.start();
+      startUniversalMic({
+        lang: 'en-US',
+        targetPhrase: p.targetEn,
+        onStatus: (st) => { if (st === 'listening') showToast('Escuchando... dilo en inglés.', 'info'); },
+        onResult: (spoken) => {
+          const pct = computeSpeechMatch(spoken, p.targetEn).pct;
+          const ok = isEnglishMatch(spoken, [p.targetEn]) || pct >= 75;
+          player.answered = true;
+          player.totalGraded++;
+          if (ok) player.correctCount++;
+          recordDailyMetrics({ exTotal: 1, exCorrect: ok ? 1 : 0, skill: 'speaking', skillOk: ok });
+          player.feedback = { ok, title: ok ? `✓ ¡Excelente por voz! (${pct}%)` : `✕ Escuché: "${spoken}" (${pct}%)`, text: `${p.exp} (Objetivo: "${p.targetEn}")` };
+          playNativeAudio(p.targetEn, 'US', 0.96);
+          renderPlayerStep();
+        }
+      });
     };
     window.checkWordOrderPractice = function() {
       const step = player.steps[player.idx];
@@ -3553,35 +4239,33 @@
       renderPlayerStep();
     };
     window.recordShadowPractice = function() {
-      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (!SR) return showToast('Tu navegador no soporta micrófono aquí. Usa el botón "Ya lo repetí".', 'warning');
       const step = player.steps[player.idx];
       const p = step?.p;
       if (!p) return;
-      const btn = document.getElementById('btn-shadow-mic');
-      if (btn) btn.textContent = '🔴 Escuchando... habla ahora';
-      const rec = new SR();
-      rec.lang = 'en-US';
-      rec.onresult = (e) => {
-        const spoken = e.results[0][0].transcript || '';
-        const res = computeSpeechMatch(spoken, p.targetEn);
-        const ps = ensurePracState(p);
-        ps.transcript = spoken;
-        ps.pct = res.pct;
-        ps.htmlDiff = res.htmlDiff;
-        const ok = res.pct >= 65;
-        recordDailyMetrics({ exTotal: 1, exCorrect: ok ? 1 : 0, liveTurns: 1, speakAcc: res.pct, speakNat: Math.min(100, res.pct + 4), skill: 'speaking', skillOk: ok });
-        if (ok && !player.answered) {
-          player.answered = true;
-          player.totalGraded++;
-          player.correctCount++;
-          player.feedback = { ok: true, title: `🔥 ¡Excelente Shadowing! (${res.pct}%)`, text: p.connectedTipEs || 'Sigue manteniendo ese ritmo natural.' };
+      startUniversalMic({
+        lang: 'en-US',
+        targetPhrase: p.targetEn,
+        onStatus: (st) => {
+          const b = document.getElementById('btn-shadow-mic');
+          if (b) b.textContent = st === 'listening' ? '🔴 Escuchando / Toca para enviar' : (st === 'thinking' ? '⏳ Analizando...' : '🎙️ Hablar y Medir');
+        },
+        onResult: (spoken) => {
+          const res = computeSpeechMatch(spoken, p.targetEn);
+          const ps = ensurePracState(p);
+          ps.transcript = spoken;
+          ps.pct = res.pct;
+          ps.htmlDiff = res.htmlDiff;
+          const ok = res.pct >= 65;
+          recordDailyMetrics({ exTotal: 1, exCorrect: ok ? 1 : 0, liveTurns: 1, speakAcc: res.pct, speakNat: Math.min(100, res.pct + 4), skill: 'speaking', skillOk: ok });
+          if (ok && !player.answered) {
+            player.answered = true;
+            player.totalGraded++;
+            player.correctCount++;
+            player.feedback = { ok: true, title: `🔥 ¡Excelente Shadowing! (${res.pct}%)`, text: p.connectedTipEs || 'Sigue manteniendo ese ritmo natural.' };
+          }
+          renderPlayerStep();
         }
-        renderPlayerStep();
-      };
-      rec.onerror = () => { showToast('No se detectó audio. Intenta de nuevo.', 'warning'); renderPlayerStep(); };
-      rec.onend = () => { const b = document.getElementById('btn-shadow-mic'); if (b) b.textContent = '🎙️ Hablar y Medir'; };
-      rec.start();
+      });
     };
     window.completeShadowFallback = function() {
       const p = player.steps[player.idx]?.p;
@@ -3657,13 +4341,11 @@
     };
 
     window.dictateToField = function(fieldId) {
-      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (!SR) return showToast('Tu navegador no soporta dictado por voz aquí.', 'warning');
-      const rec = new SR();
-      rec.lang = 'en-US';
-      rec.onresult = (e) => { const el = document.getElementById(fieldId); if (el) el.value = e.results[0][0].transcript; };
-      rec.start();
-      showToast('Escuchando... habla en inglés.', 'info');
+      startUniversalMic({
+        lang: 'en-US',
+        onStatus: (st) => { if (st === 'listening') showToast('Escuchando... habla en inglés.', 'info'); },
+        onResult: (spoken) => { const el = document.getElementById(fieldId); if (el) el.value = spoken; }
+      });
     };
 
     /* -----------------------------------------------------------
@@ -3866,23 +4548,21 @@
     };
 
     window.recordClassPronunciation = function() {
-      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (!SR) return showToast('Tu navegador no soporta micrófono aquí.', 'warning');
       const u = ALL_UNITS.find(x => x.id === ccState.unitId) || ALL_UNITS[0];
       const target = u.cambridgeTheory?.pronunciation?.drillSentenceEn || '';
-      const btn = document.getElementById('cc-mic-drill-btn');
-      if (btn) btn.textContent = '🔴 Escuchando...';
-      const rec = new SR();
-      rec.lang = 'en-US';
-      rec.onresult = (e) => {
-        const spoken = e.results[0][0].transcript || '';
-        ccState.shadowRes = { transcript: spoken, ...computeSpeechMatch(spoken, target) };
-        recordDailyMetrics({ minutes: 1, liveTurns: 1, speakAcc: ccState.shadowRes.pct, speakNat: ccState.shadowRes.pct, skill: 'speaking', skillOk: ccState.shadowRes.pct >= 65 });
-        renderCambridgeClass();
-      };
-      rec.onerror = () => { showToast('No se detectó audio. Intenta de nuevo.', 'warning'); renderCambridgeClass(); };
-      rec.onend = () => { const b = document.getElementById('cc-mic-drill-btn'); if (b) b.textContent = '🎙️ Repetir con el Docente'; };
-      rec.start();
+      startUniversalMic({
+        lang: 'en-US',
+        targetPhrase: target,
+        onStatus: (st) => {
+          const b = document.getElementById('cc-mic-drill-btn');
+          if (b) b.textContent = st === 'listening' ? '🔴 Escuchando / Toca para enviar' : (st === 'thinking' ? '⏳ Analizando...' : '🎙️ Repetir con el Docente');
+        },
+        onResult: (spoken) => {
+          ccState.shadowRes = { transcript: spoken, ...computeSpeechMatch(spoken, target) };
+          recordDailyMetrics({ minutes: 1, liveTurns: 1, speakAcc: ccState.shadowRes.pct, speakNat: ccState.shadowRes.pct, skill: 'speaking', skillOk: ccState.shadowRes.pct >= 65 });
+          renderCambridgeClass();
+        }
+      });
     };
 
     window.askTeacherQuick = function(q) {
@@ -3892,19 +4572,15 @@
     };
 
     window.askTeacherVoice = function() {
-      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (!SR) return showToast('Tu navegador no soporta micrófono aquí. Escribe tu pregunta.', 'warning');
-      showToast('Escuchando tu pregunta en español o inglés...', 'info');
-      const rec = new SR();
-      rec.lang = 'es-MX';
-      rec.onresult = (e) => {
-        const txt = e.results[0][0].transcript || '';
-        const inp = document.getElementById('cc-teacher-input');
-        if (inp) inp.value = txt;
-        askCambridgeTeacher();
-      };
-      rec.onerror = () => showToast('No pude escucharte. Intenta de nuevo.', 'warning');
-      rec.start();
+      startUniversalMic({
+        lang: 'es-MX',
+        onStatus: (st) => { if (st === 'listening') showToast('Escuchando tu pregunta (español o inglés)...', 'info'); },
+        onResult: (txt) => {
+          const inp = document.getElementById('cc-teacher-input');
+          if (inp) inp.value = txt;
+          askCambridgeTeacher();
+        }
+      });
     };
 
     window.askCambridgeTeacher = async function(ev) {
@@ -3923,8 +4599,8 @@
       let replyEn = th.lexicalChunks?.[0]?.en || '';
       try {
         const res = await runVantageEngine(
-          `El alumno (nivel ${u.cefr}, unidad ${u.code}: "${u.title}", subnivel ${u.sublevels?.[ccState.subIdx]?.code || u.code}) pregunta: "${q}".\nContexto de la clase: ${th.meaningEs}\nFórmula: ${th.formFormula}`,
-          'Eres un Docente Senior Cambridge CELTA especializado en hispanohablantes. Responde en máximo 4 líneas muy claras y cálidas en español (replyEs) y añade 1 ejemplo natural en inglés listo para leer en voz alta (replyEn). Devuelve JSON.',
+          `El alumno (nivel ${u.cefr}, unidad ${u.code}: "${u.title}", subnivel ${u.sublevels?.[ccState.subIdx]?.code || u.code}) pregunta: "${q}".\nContexto de la clase: ${th.meaningEs}\nFórmula: ${th.formFormula}\n${getDuolingoCoachPromptContext()}`,
+          'Eres un Docente Senior Cambridge CELTA especializado en hispanohablantes. Enseña en modo bilingüe (ESPAÑOL + INGLÉS): responde en máximo 4 líneas muy claras y cálidas en español (replyEs) y añade 1 o 2 ejemplos naturales en inglés listos para leer en voz alta (replyEn). Adapta según su progreso real en Duolingo. Devuelve JSON.',
           { type: 'OBJECT', properties: { replyEs: { type: 'STRING' }, replyEn: { type: 'STRING' } }, required: ['replyEs', 'replyEn'] }
         );
         replyEs = res.replyEs;
@@ -4001,16 +4677,22 @@
                 <div class="text-xs text-slate-500">Metodología CELTA: Meaning (CCQs) → Form &amp; Lexical Chunks → Pronunciation → Dudas en Vivo</div>
               </div>
             </div>
-            <div class="flex flex-wrap gap-1.5">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <select onchange="setGeminiModel(this.value)" class="bg-white border border-slate-200 rounded-xl px-2.5 py-1.5 text-[11px] font-bold text-[#0F172A]">
+                <option value="gemini-2.5-flash-lite" ${window.getGeminiModel() === 'gemini-2.5-flash-lite' ? 'selected' : ''}>⚡ 2.5 Flash-Lite</option>
+                <option value="gemini-2.5-flash" ${window.getGeminiModel() === 'gemini-2.5-flash' ? 'selected' : ''}>🎯 2.5 Flash</option>
+                <option value="gemini-2.5-pro" ${window.getGeminiModel() === 'gemini-2.5-pro' ? 'selected' : ''}>🧠 2.5 Pro</option>
+                <option value="gemini-3-flash-preview" ${window.getGeminiModel() === 'gemini-3-flash-preview' ? 'selected' : ''}>🚀 3 Flash</option>
+              </select>
               ${(u.sublevels || []).map((sl, idx) => `
                 <button type="button" onclick="switchClassSublevel(${idx})" class="px-3 py-1.5 rounded-xl text-[11px] font-bold border ${ccState.subIdx === idx ? 'bg-[#2563EB] text-white border-[#2563EB]' : 'bg-white text-slate-600 border-slate-200'}">${sl.code}</button>`).join('')}
             </div>
           </div>
           ${!hasKey ? `
             <div class="flex flex-col sm:flex-row gap-2 pt-2 border-t border-slate-200/70 items-stretch sm:items-center">
-              <span class="text-[11px] font-semibold text-amber-800 shrink-0">🔑 Opcional — Conecta Gemini aquí (solo local):</span>
-              <input id="cc-gemini-key-inp" type="password" placeholder="AIza... (se guarda solo en tu navegador)" class="flex-1 bg-white border border-amber-200 rounded-xl px-3 py-1.5 text-xs text-[#0F172A]" />
-              <button type="button" onclick="saveInlineGeminiKey()" class="px-3.5 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold shrink-0">Activar Docente Gemini</button>
+              <span class="text-[11px] font-semibold text-amber-800 shrink-0">🔑 Activa Gemini con tu código:</span>
+              <input id="cc-vault-code-inp" type="text" placeholder="VGXXXX-XXXXX-XXXXX" class="flex-1 bg-white border border-amber-200 rounded-xl px-3 py-1.5 text-xs font-mono uppercase text-[#0F172A]" />
+              <button type="button" onclick="unlockGeminiVaultFromInput('cc-vault-code-inp')" class="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shrink-0">Activar Gemini</button>
             </div>` : ''}
         </div>`;
 
@@ -4355,51 +5037,44 @@
     };
 
     window.startTikTokDuet = function(id) {
-      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
       const r = getAllTikTokReels().find(x => x.id === id);
       if (!r) return;
-      if (!SR) {
-        tiktokCardState[id] = { ...(tiktokCardState[id] || {}), decoded: true, duetPct: 80, duetText: '(Práctica oral completada)' };
-        if (!state.completedTikTokIds.includes(id)) state.completedTikTokIds.push(id);
-        recordDailyMetrics({ minutes: 1, liveTurns: 1, speakAcc: 80, speakNat: 80, skill: 'speaking', skillOk: true });
-        showToast('Tu navegador no soporta micrófono aquí; práctica marcada.', 'info');
-        renderTikTokSection();
-        return;
-      }
-      showToast('🎙️ Di la línea B en inglés ahora...', 'info');
-      const rec = new SR();
-      rec.lang = 'en-US';
-      rec.onresult = (e) => {
-        const spoken = e.results[0][0].transcript || '';
-        const res = computeSpeechMatch(spoken, r.duetReplyEn);
-        tiktokCardState[id] = { ...(tiktokCardState[id] || {}), decoded: true, duetPct: res.pct, duetText: spoken };
-        recordDailyMetrics({ minutes: 1, liveTurns: 1, speakAcc: res.pct, speakNat: Math.min(100, res.pct + 5), skill: 'speaking', skillOk: res.pct >= 65 });
-        if (res.pct >= 60 && !state.completedTikTokIds.includes(id)) {
-          state.completedTikTokIds.push(id);
-          state.curriculum.xp += 15;
-          if (state.completedTikTokIds.length % 3 === 0) {
-            saveSessionSummary({
-              type: 'TikTok & Oído Real Lab',
-              cefr: state.profile.cefrLevel,
-              unitCode: 'REEL',
-              unitTitle: `${state.completedTikTokIds.length} Reels Dominados`,
-              durationMin: 6,
-              accuracyPct: res.pct,
-              keyRuleEs: r.funTipEs,
-              connectedSpeechTip: r.soundsLikeEn,
-              chunks: [r.duetReplyEn],
-              nextActionEs: 'Aplica este chunk en tu próxima conversación En Vivo.'
-            });
-            showToast('🔥 ¡3 Reels más dominados! Resumen guardado (+15 XP).', 'success');
-          } else {
-            showToast(`🔥 ¡Dueto logrado (${res.pct}%)! +15 XP`, 'success');
+      startUniversalMic({
+        lang: 'en-US',
+        targetPhrase: r.duetReplyEn,
+        onStatus: (st) => {
+          if (st === 'listening') showToast('🎙️ Di la línea B en inglés ahora...', 'info');
+          else if (st === 'thinking') showToast('⏳ Evaluando tu dueto con Gemini...', 'info');
+        },
+        onResult: (spoken) => {
+          const res = computeSpeechMatch(spoken, r.duetReplyEn);
+          tiktokCardState[id] = { ...(tiktokCardState[id] || {}), decoded: true, duetPct: res.pct, duetText: spoken };
+          recordDailyMetrics({ minutes: 1, liveTurns: 1, speakAcc: res.pct, speakNat: Math.min(100, res.pct + 5), skill: 'speaking', skillOk: res.pct >= 65 });
+          if (res.pct >= 60 && !state.completedTikTokIds.includes(id)) {
+            state.completedTikTokIds.push(id);
+            state.curriculum.xp += 15;
+            if (state.completedTikTokIds.length % 3 === 0) {
+              saveSessionSummary({
+                type: 'TikTok & Oído Real Lab',
+                cefr: state.profile.cefrLevel,
+                unitCode: 'REEL',
+                unitTitle: `${state.completedTikTokIds.length} Reels Dominados`,
+                durationMin: 6,
+                accuracyPct: res.pct,
+                keyRuleEs: r.funTipEs,
+                connectedSpeechTip: r.soundsLikeEn,
+                chunks: [r.duetReplyEn],
+                nextActionEs: 'Aplica este chunk en tu próxima conversación En Vivo.'
+              });
+              showToast('🔥 ¡3 Reels más dominados! Resumen guardado (+15 XP).', 'success');
+            } else {
+              showToast(`🔥 ¡Dueto logrado (${res.pct}%)! +15 XP`, 'success');
+            }
           }
+          saveState();
+          renderTikTokSection();
         }
-        saveState();
-        renderTikTokSection();
-      };
-      rec.onerror = () => showToast('No se detectó audio. Intenta de nuevo.', 'warning');
-      rec.start();
+      });
     };
 
     window.saveTikTokToSRS = function(id) {
@@ -4574,27 +5249,44 @@
     }
 
     window.toggleMic = function() {
-      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (!SR) return showToast('Tu navegador no soporta micrófono aquí. Usa el campo de texto.', 'warning');
-      if (isMicOn && liveRec) { liveRec.stop(); isMicOn = false; setLiveStatus('idle'); return; }
-      stopAllAudio();
-      liveRec = new SR();
-      liveRec.lang = state.live.coach === 'claire' ? 'en-GB' : 'en-US';
-      liveRec.interimResults = true;
       const interimBox = document.getElementById('live-interim-box');
-      liveRec.onstart = () => { isMicOn = true; setLiveStatus('listening'); if (interimBox) { interimBox.classList.remove('hidden'); interimBox.textContent = 'Escuchando...'; } };
-      liveRec.onresult = (e) => {
-        const transcript = Array.from(e.results).map(r => r[0].transcript).join('');
-        if (interimBox) interimBox.textContent = `"${transcript}"`;
-        if (e.results[e.results.length - 1].isFinal) {
+      if (isMicOn) {
+        stopUniversalMic();
+        isMicOn = false;
+        setLiveStatus('idle');
+        if (interimBox) interimBox.classList.add('hidden');
+        return;
+      }
+      startUniversalMic({
+        lang: state.live.coach === 'claire' ? 'en-GB' : 'en-US',
+        onStatus: (st, msg) => {
+          if (st === 'listening') {
+            isMicOn = true;
+            setLiveStatus('listening');
+            if (interimBox) { interimBox.classList.remove('hidden'); interimBox.textContent = msg || 'Escuchando...'; }
+          } else if (st === 'thinking') {
+            isMicOn = false;
+            setLiveStatus('thinking');
+            if (interimBox) { interimBox.classList.remove('hidden'); interimBox.textContent = msg || 'Transcribiendo audio...'; }
+          } else {
+            isMicOn = false;
+            if (interimBox) interimBox.classList.add('hidden');
+          }
+        },
+        onPartial: (txt) => {
+          if (interimBox) { interimBox.classList.remove('hidden'); interimBox.textContent = `"${txt}"`; }
+        },
+        onResult: (transcript) => {
           isMicOn = false;
           if (interimBox) interimBox.classList.add('hidden');
-          sendLiveTurn(transcript);
+          if (transcript) sendLiveTurn(transcript);
+        },
+        onError: () => {
+          isMicOn = false;
+          if (interimBox) interimBox.classList.add('hidden');
+          setLiveStatus('idle');
         }
-      };
-      liveRec.onerror = () => { isMicOn = false; if (interimBox) interimBox.classList.add('hidden'); setLiveStatus('idle'); showToast('No pude escucharte bien. Intenta de nuevo.', 'warning'); };
-      liveRec.onend = () => { isMicOn = false; if (interimBox) interimBox.classList.add('hidden'); };
-      liveRec.start();
+      });
     };
 
     window.handleLiveTextSubmit = function(e) {
@@ -4670,13 +5362,14 @@
 
       const systemPrompt = `Eres ${isAlex ? 'Alex de Seattle (EE.UU.), tutor nativo amigable, ingenioso y experto en inglés cotidiano y tech' : 'Claire de Londres (Reino Unido), tutora nativa cálida, aguda y experta en inglés británico y profesional'}.
 Eres maestro de inglés especializado en enseñar a HABLANTES NATIVOS DE ESPAÑOL a HABLAR inglés fluido.
+${getDuolingoCoachPromptContext()}
 EXPEDIENTE MEDIBLE REAL DEL ALUMNO:
 ${tel.promptSummary}
 
 INSTRUCCIONES:
 - Modo Enfoque Quirúrgico: ${state.live.surgicalMode ? 'ACTIVO (teje situaciones naturales que pongan a prueba sus áreas débiles, sus trampas Español→Inglés recurrentes y sus ítems testarudos del 2-5-10-17 sin parecer un examen aburrido).' : 'Desactivado (charla fluida general).'}
 - Escenario actual: ${sc}.
-- Responde en inglés hablado natural acorde a su nivel ${state.profile.cefrLevel}, en 2-3 frases terminando con una pregunta abierta para que siga hablando.
+- Responde siempre de forma BILINGÜE: replyEn en inglés hablado natural acorde a su nivel ${state.profile.cefrLevel} (2-3 frases terminando con pregunta abierta), y replyEs con la traducción/apoyo claro en español.
 - Evalúa su último turno con precisión y naturalidad real (0-100), detecta interferencias Español→Inglés (l1TrapCategory debe ser una de: preposiciones_calco, sujeto_omitido, falsos_amigos, present_perfect_duracion, auxiliares_pasado, orden_adjetivos, pronunciacion_ritmo, o none), y da un consejo corto de pronunciación/ritmo para hispanohablantes.
 - Nunca menciones IA ni marcas externas.`;
 
@@ -5176,14 +5869,82 @@ INSTRUCCIONES:
     };
 
     /* -----------------------------------------------------------
-       14. BOOTSTRAP (AUTO-LOGIN IF DEVICE IS BOUND + PWA SW)
+       14. BOOTSTRAP (AUTO-LOGIN + VAULT + DUOLINGO + AUTO-UPDATE)
     ----------------------------------------------------------- */
+    if (window.VantageNative && typeof window.VantageNative.isNativeApp === 'function') {
+      const dlBtn = document.getElementById('header-download-app-btn');
+      if (dlBtn) {
+        const ver = window.VantageNative.getVersionName ? window.VantageNative.getVersionName() : '4.0';
+        dlBtn.innerHTML = `<span>🔐</span><span class="hidden sm:inline">App v${escapeHtml(ver.split('.').slice(0,2).join('.'))}</span>`;
+        dlBtn.title = 'Gestionar permisos nativos y auto-actualizaciones OTA';
+      }
+    }
+
+    // Auto-update web watcher (checks version.json on load & whenever user returns)
+    const LOCAL_WEB_VERSION_KEY = 'vantage_loaded_web_ver';
+    async function checkWebVersionUpdate() {
+      try {
+        const r = await fetch('./version.json?t=' + Date.now(), { cache: 'no-store' });
+        if (!r.ok) return;
+        const info = await r.json();
+        const remoteVer = String(info.version || '');
+        if (!remoteVer) return;
+        const prev = localStorage.getItem(LOCAL_WEB_VERSION_KEY);
+        if (prev && prev !== remoteVer) {
+          localStorage.setItem(LOCAL_WEB_VERSION_KEY, remoteVer);
+          if ('serviceWorker' in navigator) {
+            const regs = await navigator.serviceWorker.getRegistrations();
+            for (const reg of regs) {
+              if (reg.waiting) reg.waiting.postMessage({ type: 'SKIP_WAITING' });
+              await reg.update().catch(() => {});
+            }
+          }
+          showToast(`⬆️ Actualizando a Vantage v${remoteVer}...`, 'info');
+          setTimeout(() => window.location.reload(), 900);
+        } else {
+          localStorage.setItem(LOCAL_WEB_VERSION_KEY, remoteVer);
+        }
+      } catch (e) {}
+    }
+
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js').catch(() => {});
+        navigator.serviceWorker.register('./sw.js').then(reg => {
+          reg.addEventListener('updatefound', () => {
+            const nw = reg.installing;
+            if (!nw) return;
+            nw.addEventListener('statechange', () => {
+              if (nw.state === 'installed' && navigator.serviceWorker.controller) {
+                nw.postMessage({ type: 'SKIP_WAITING' });
+              }
+            });
+          });
+        }).catch(() => {});
       });
     }
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') checkWebVersionUpdate();
+    });
+
+    // Check 1-click encrypted Gemini vault activation code in URL (#activate=CODE or ?activate=CODE)
+    (async function checkActivationParam() {
+      try {
+        const hashMatch = (window.location.hash || '').match(/activate=([A-Za-z0-9\-]+)/);
+        const searchParams = new URLSearchParams(window.location.search || '');
+        const actCode = (hashMatch && hashMatch[1]) || searchParams.get('activate') || '';
+        if (actCode) {
+          const ok = await window.unlockGeminiVault(actCode, false);
+          if (ok) {
+            history.replaceState(null, '', window.location.pathname);
+          }
+        }
+      } catch (e) {}
+    })();
+
     initCloudSync();
+    loadDuolingoSyncData();
+    checkWebVersionUpdate();
+
     let boundUser = null;
     try { boundUser = localStorage.getItem(BOUND_USER_KEY); } catch (e) {}
     if (boundUser && getAllAccounts()[boundUser]) {

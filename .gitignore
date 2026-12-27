@@ -12,6 +12,8 @@ desktop.ini
 
 # Archivo fuente original de respaldo local (produccion usa index.html)
 vantage_english.html
+.local_vault_code.txt
+android_vantage_app/build/
 
 # Editores / temporales
 .vscode/

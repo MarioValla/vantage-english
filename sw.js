@@ -1,8 +1,10 @@
-const CACHE_NAME = 'vantage-english-academy-v3.0.0';
+const CACHE_NAME = 'vantage-english-academy-v4.0.0';
 const CORE_ASSETS = [
   './',
   './index.html',
   './cambridge-data.js',
+  './duolingo-sync.json',
+  './gemini-vault.json',
   './manifest.json',
   './icon.svg'
 ];
@@ -27,10 +29,26 @@ self.addEventListener('activate', (event) => {
   self.clients.claim();
 });
 
+self.addEventListener('message', (event) => {
+  if (event.data && event.data.type === 'SKIP_WAITING') {
+    self.skipWaiting();
+  }
+});
+
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
+
+  // Always fetch fresh update manifests & APK binary from network
+  if (
+    url.pathname.endsWith('/version.json') ||
+    url.pathname.endsWith('/apk_meta.json') ||
+    url.pathname.endsWith('/VantageEnglish.apk')
+  ) {
+    event.respondWith(fetch(event.request, { cache: 'no-store' }));
+    return;
+  }
 
   event.respondWith(
     fetch(event.request)

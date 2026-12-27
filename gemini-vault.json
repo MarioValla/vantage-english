@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "alg": "AES-256-GCM",
+  "kdf": "PBKDF2-SHA256",
+  "iter": 250000,
+  "saltB64": "hMFUe7xeNQANlmI7PDEIxQ==",
+  "ivB64": "O067IRjIbaSLqpyB",
+  "ctB64": "ljaMkIcjQ62bXyajUjE1KWCgCHJRNZLkXpRsxNj1nf5ZVT/+c1T8b041A3pzWhbQV4mSgwhjiR0Ijh+YHG7LeFseAXN2"
+}
