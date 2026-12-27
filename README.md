@@ -1,32 +1,27 @@
-# Vantage English — Plataforma PWA + Recordatorios Diarios 24/7
+# Vantage English — Academia Ejecutiva 6 Meses (Cambridge CELTA + Gemini Voice + TikTok Lab)
 
-Plataforma interactiva de inglés estilo Duolingo pensada para **Mario y Liz**, alojada 24/7 gratis en **GitHub Pages** (sin depender de tu PC encendida) y con motor automático de recordatorios diarios vía **GitHub Actions**.
+Plataforma web **PWA instalable** diseñada para **hablar y entender inglés real en 6 meses (24 semanas)**, alojada 24/7 gratis en **GitHub Pages** con recordatorios automáticos diarios estilo Duolingo vía **GitHub Actions + ntfy**.
 
-## Qué incluye
-- **Ruta Diaria gamificada:** rachas (🔥), XP, niveles, misiones diarias, ejercicios de selección, constructor de frases estilo Duolingo y comprensión auditiva con voz en inglés.
-- **Flashcards SRS (Repetición Espaciada):** tarjetas interactivas con audio + posibilidad de agregar tus propias frases.
-- **Shadowing & Voz:** práctica con velocidad regulable (0.75x / 1.0x / 1.15x) y evaluación por micrófono en vivo.
-- **App Instalable (PWA):** instálala desde Chrome (Android) o Safari (iPhone) en tu pantalla de inicio.
-- **Recordatorios estilo Duolingo 24/7 (sin tu PC):**
-  1. **Push directo al celular vía GitHub Actions + `ntfy` (gratis):** el workflow `.github/workflows/daily-reminders.yml` se ejecuta automáticamente todos los días a las **8:00 AM** y **7:30 PM (hora El Salvador)** y envía recordatorios con reto diario y enlace directo a tu app.
-  2. **Alarma recurrente `.ics`:** descarga desde la pestaña **🔔 Recordatorios 24/7** e impórtala en el calendario de tu celular.
-  3. **Notificaciones locales PWA** y soporte opcional para **Telegram Bot**.
+## Novedades Versión Empresarial v3.0
+- **Repaso 2-5-10-17 100% interactivo:** Se corrigió la pantalla bloqueada en móvil. Ahora cada tarjeta de repaso tiene 3 modos activos: **🧩 Armar tocando palabras**, **🎙️ Hablar con micrófono** y **⌨️ Escribir** (con normalizador inteligente de contracciones y audio nativo inmediato).
+- **60 Ejercicios Interactivos Variados (5 por unidad en U1–U12):**
+  1. `spot_error`: Toca la palabra con error hispano y elige la corrección nativa.
+  2. `word_order`: Constructor de frases táctil + validación por voz.
+  3. `listen_decode`: Audio a velocidad real sin texto hasta responder (revela *Connected Speech*).
+  4. `mcq`: Selección contextual enfocada en inglés real.
+  5. `shadow_speak`: Shadowing evaluado palabra por palabra con micrófono.
+- **Aula Teórica Interactiva Cambridge CELTA con Docente Gemini (Voz Bilingüe):**
+  - 12 unidades y 24 subniveles (`.1` / `.2`) con **4 pizarras interactivas**: Contexto & Significado (`CCQs`), Estructura & Contraste L1 + `Lexical Chunks`, Pronunciación Real (`Connected Speech` + mic drill), y **Pregúntale al Docente Gemini en Vivo** (voz o texto).
+  - Funciona de inmediato con voz nativa del navegador y se potencia con **Gemini 2.5 Flash / TTS HD** pegando tu propia clave opcional en `localStorage` (nunca se sube al repositorio público).
+- **Cuaderno Automático de Resúmenes por Sesión (`📓 Mis Resúmenes`):** Guarda automáticamente el resumen ejecutivo de cada Clase Cambridge, Práctica Interactiva, Sesión En Vivo y bloque de TikTok Lab, descargable en Markdown (`.md`).
+- **Plan Maestro 6 Meses (24 Semanas):** Hoja de ruta visual con progreso por mes, metas orales y botón **Examen Oral del Mes**.
+- **📱 TikTok & Oído Real Lab:** 16 micro-reels interactivos con la **Regla de las 3 Reproducciones** (*Oído a ciegas → Decodificador de Connected Speech → Dueto con micrófono*) + directorio curado de 6 creadores reales de TikTok.
+- **Login vinculado de 1 sola vez** (`liz` / `mario` + registro), **Vista Familiar (solo lectura)**, **Analítica 14/28 días** y **Recordatorios 24/7** (`ntfy` + alarma `.ics`).
 
-## Cómo activar los recordatorios 24/7 en tu celular (1 minuto)
-1. Instala la app gratuita **ntfy** en Android (Play Store) o iPhone (App Store).
-2. Abre la app web de **Vantage English → 🔔 Recordatorios 24/7**, copia tu canal privado (o elige uno como `vantage-english-mario-2026`) y suscríbete a ese canal en la app **ntfy**.
-3. Pulsa **🚀 Enviar Push de Prueba ahora** para verificar que suena al instante en tu teléfono.
-4. En tu repositorio de GitHub ve a **Settings → Secrets and variables → Actions → New repository secret**:
-   - `NTFY_TOPIC` = tu canal privado de Mario (o compartido)
-   - `NTFY_TOPIC_LIZ` = (opcional) canal separado para Liz
-   - *(Opcional)* `TELEGRAM_BOT_TOKEN` y `TELEGRAM_CHAT_ID` si también quieres alertas en Telegram.
-5. Para probarlo al instante desde GitHub: pestaña **Actions → Vantage English — Recordatorios Diarios → Run workflow**.
-
-## Cómo editar desde tu PC y actualizar online
-Cada vez que hagas cambios en `C:\English project`:
+## Cómo actualizar desde tu PC
 ```powershell
 git add .
 git commit -m "Actualización Vantage English"
 git push
 ```
-GitHub Pages publicará los cambios automáticamente en ~30–60 segundos.
+GitHub Pages despliega automáticamente en ~20 segundos.

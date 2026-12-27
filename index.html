@@ -264,16 +264,22 @@
     <section id="tab-ruta" class="tab-view space-y-6 fade-in">
       <div id="ruta-hero-container"></div>
       <div id="ruta-daily-steps"></div>
+      <div id="ruta-six-month-roadmap"></div>
       <div id="ruta-time-engine"></div>
       <div class="space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
-            <h2 class="text-lg sm:text-xl font-extrabold text-[#0F172A]">Plan Certificado Harvard &amp; Stanford (MCER A1–C1)</h2>
-            <p class="text-xs sm:text-sm text-slate-500">12 unidades progresivas con recuperación activa, práctica mezclada y competencia comunicativa real.</p>
+            <h2 class="text-lg sm:text-xl font-extrabold text-[#0F172A]">Plan Cambridge CELTA · Harvard &amp; Stanford (MCER A1–C1)</h2>
+            <p class="text-xs sm:text-sm text-slate-500">12 unidades (24 subniveles) con Clase Teórica hablada por Docente Gemini, CCQs y 60 ejercicios 100% interactivos.</p>
           </div>
-          <button onclick="openMethodologyModal()" class="inline-flex items-center gap-1.5 self-start sm:self-auto px-3.5 py-2 rounded-full bg-blue-50 hover:bg-blue-100/80 border border-blue-200 text-xs font-bold text-[#2563EB] transition-colors">
-            <span>🎓</span><span>Base Académica Harvard &amp; Stanford</span>
-          </button>
+          <div class="flex flex-wrap items-center gap-2 self-start sm:self-auto">
+            <button onclick="openSummariesNotebookModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-emerald-50 hover:bg-emerald-100/80 border border-emerald-200 text-xs font-bold text-emerald-800 transition-colors">
+              <span>📓</span><span id="ruta-summaries-btn-label">Mis Resúmenes (0)</span>
+            </button>
+            <button onclick="openMethodologyModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-blue-50 hover:bg-blue-100/80 border border-blue-200 text-xs font-bold text-[#2563EB] transition-colors">
+              <span>🎓</span><span>Base Académica</span>
+            </button>
+          </div>
         </div>
         <div id="ruta-curriculum-map" class="space-y-4"></div>
       </div>
@@ -285,11 +291,15 @@
     <section id="tab-vivo" class="tab-view hidden space-y-6 fade-in">
       <!-- Segmented Sub-tabs -->
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div class="inline-flex bg-white p-1.5 rounded-2xl border border-slate-200 shadow-sm self-start">
-          <button onclick="switchVivoSubtab('live')" id="subtab-live" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all">
+        <div class="inline-flex flex-wrap bg-white p-1.5 rounded-2xl border border-slate-200 shadow-sm self-start gap-1">
+          <button onclick="switchVivoSubtab('live')" id="subtab-live" class="px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all">
             🎙️ Práctica en Vivo
           </button>
-          <button onclick="switchVivoSubtab('culture')" id="subtab-culture" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all">
+          <button onclick="switchVivoSubtab('tiktok')" id="subtab-tiktok" class="px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center gap-1.5">
+            <span>📱 TikTok &amp; Oído Real</span>
+            <span class="px-1.5 py-0.5 rounded-full bg-rose-500 text-white text-[9px] font-extrabold uppercase">Nuevo</span>
+          </button>
+          <button onclick="switchVivoSubtab('culture')" id="subtab-culture" class="px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all">
             🌎 Cultura Real
           </button>
         </div>
@@ -421,7 +431,43 @@
         </div>
       </div>
 
-      <!-- SUB-TAB B: CULTURA REAL -->
+      <!-- SUB-TAB B: TIKTOK & OÍDO REAL LAB -->
+      <div id="vivo-panel-tiktok" class="hidden space-y-6">
+        <div class="academy-card rounded-3xl p-5 sm:p-6 bg-gradient-to-br from-[#0F172A] via-[#1E293B] to-[#312E81] text-white border-0 shadow-xl">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div class="space-y-2 max-w-2xl">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-500/20 border border-rose-400/40 text-[11px] font-extrabold text-rose-200">
+                🔥 Regla de las 3 Reproducciones · Micro-Learning Divertido
+              </span>
+              <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight">📱 TikTok &amp; Oído Real Lab</h2>
+              <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                Entrena tu oído para entender el inglés rápido de la calle, oficinas y redes: <strong>1) Escucha a ciegas</strong> → <strong>2) Decodifica el Connected Speech</strong> → <strong>3) Haz Dueto con tu micrófono</strong>.
+              </p>
+            </div>
+            <button onclick="generateMoreTikTokReels()" id="btn-more-tiktok" class="self-start lg:self-center px-4 py-2.5 rounded-2xl bg-white text-[#0F172A] hover:bg-blue-50 text-xs font-extrabold shadow-md shrink-0 transition-colors">
+              ✨ Generar Nuevo Reel con Gemini
+            </button>
+          </div>
+          <div class="mt-4 flex flex-wrap gap-2 text-[11px] font-bold" id="tiktok-stats-bar"></div>
+        </div>
+
+        <div id="tiktok-filters" class="flex flex-wrap gap-2"></div>
+        <div id="tiktok-reels-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-5"></div>
+
+        <!-- Curated Real TikTok Creators -->
+        <div class="academy-card rounded-3xl p-5 sm:p-6 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
+            <div>
+              <span class="inline-flex px-2.5 py-0.5 rounded-full bg-rose-50 border border-rose-200 text-[10px] font-bold text-rose-700 uppercase">Práctica Externa Entretenida</span>
+              <h3 class="text-lg font-extrabold text-[#0F172A] mt-1">📲 Creadores Reales de TikTok Recomendados</h3>
+              <p class="text-xs text-slate-500">Guarda tus videos favoritos en una carpeta llamada "Connected Speech" y practica 5 minutos diarios.</p>
+            </div>
+          </div>
+          <div id="tiktok-creators-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+        </div>
+      </div>
+
+      <!-- SUB-TAB C: CULTURA REAL -->
       <div id="vivo-panel-culture" class="hidden space-y-5">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
@@ -558,6 +604,21 @@
             </button>
           </div>
         </div>
+      </div>
+
+      <!-- Session Summaries Notebook (Saved per Session) -->
+      <div id="session-summaries-section" class="academy-card rounded-3xl p-5 sm:p-6 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-3">
+          <div>
+            <span class="inline-flex px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-[10px] font-bold text-emerald-700 uppercase">Cuaderno Automático</span>
+            <h3 class="text-lg font-extrabold text-[#0F172A] mt-1">📓 Resúmenes Guardados por Sesión</h3>
+            <p class="text-xs text-slate-500">Cada clase Cambridge, práctica interactiva, sesión en vivo y reto TikTok guarda su resumen ejecutivo aquí.</p>
+          </div>
+          <button onclick="exportAllSummariesMarkdown()" class="self-start sm:self-auto px-3.5 py-2 rounded-xl bg-[#0F172A] hover:bg-slate-800 text-white text-xs font-bold shrink-0">
+            ⬇ Exportar Cuaderno (.md)
+          </button>
+        </div>
+        <div id="summaries-section-list" class="space-y-3"></div>
       </div>
 
       <!-- Unified 2-5-10-17 Error Bank -->
@@ -878,12 +939,66 @@
   </div>
 
   <!-- ========================================================= -->
+  <!-- CAMBRIDGE INTERACTIVE THEORY CLASSROOM (GEMINI TEACHER)   -->
+  <!-- ========================================================= -->
+  <div id="cambridge-class-modal" class="fixed inset-0 z-[72] hidden bg-[#F6F8FC] overflow-y-auto">
+    <div class="sticky top-0 z-20 bg-white/95 backdrop-blur-md border-b border-slate-200 px-4 sm:px-6 py-3">
+      <div class="max-w-4xl mx-auto flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <button onclick="closeCambridgeClass()" class="p-2 rounded-xl hover:bg-slate-100 text-slate-600 font-bold text-sm shrink-0">✕</button>
+          <div class="min-w-0">
+            <div id="cc-header-tag" class="text-[10px] font-extrabold uppercase tracking-wider text-[#2563EB]">Aula Cambridge CELTA · Docente con Voz</div>
+            <div id="cc-header-title" class="text-sm sm:text-base font-extrabold text-[#0F172A] truncate">Clase Teórica</div>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <span id="cc-engine-badge" class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-100 border border-slate-200 text-[10px] font-bold text-slate-600">
+            🔊 Voz Docente Activa
+          </span>
+          <button onclick="stopAllAudio()" title="Silenciar voz" class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">
+            ⏹ Silenciar
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-5">
+      <!-- Teacher Bar & Sublevel Switcher -->
+      <div id="cc-teacher-bar"></div>
+      <!-- Board Stepper -->
+      <div id="cc-board-stepper" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
+      <!-- Active Board Content -->
+      <div id="cc-board-content"></div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- SESSION SUMMARIES NOTEBOOK MODAL                          -->
+  <!-- ========================================================= -->
+  <div id="summaries-notebook-modal" class="fixed inset-0 z-[74] hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl max-w-3xl w-full p-6 space-y-5 shadow-2xl border border-slate-200 max-h-[90vh] overflow-y-auto fade-in">
+      <div class="flex items-start justify-between border-b border-slate-100 pb-3 gap-3">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-700">Tu Historial de Aprendizaje</span>
+          <h3 class="text-xl font-extrabold text-[#0F172A]">📓 Cuaderno de Resúmenes por Sesión</h3>
+          <p class="text-xs text-slate-500 mt-0.5">Repasa reglas clave, pronunciación real, chunks guardados y respuestas del Docente Gemini.</p>
+        </div>
+        <button onclick="closeSummariesNotebookModal()" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100">✕</button>
+      </div>
+      <div class="flex justify-end">
+        <button onclick="exportAllSummariesMarkdown()" class="px-4 py-2 rounded-xl bg-[#0F172A] hover:bg-slate-800 text-white text-xs font-bold">⬇ Descargar todo (.md)</button>
+      </div>
+      <div id="summaries-modal-list" class="space-y-3"></div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
   <!-- APPLICATION LOGIC + FIREBASE CLOUD SYNC                   -->
   <!-- ========================================================= -->
   <script type="module">
     import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js';
     import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js';
     import { getFirestore, doc, setDoc, getDoc, collection, onSnapshot } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js';
+    import { SIX_MONTH_ROADMAP, CAMBRIDGE_CURRICULUM_LEVELS, TIKTOK_REELS_DB, TIKTOK_CREATORS } from './cambridge-data.js';
 
     /* -----------------------------------------------------------
        1. CONSTANTS, ACCOUNTS & HELPERS
@@ -918,6 +1033,67 @@
     function getActiveAccount() {
       const all = getAllAccounts();
       return all[currentUsername] || { username: currentUsername || 'estudiante', displayName: 'Estudiante', familySubtitle: 'Miembro Vantage', initial: 'E', avatarBg: 'bg-[#2563EB]' };
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function escapeJsAttr(str) {
+      return String(str ?? '')
+        .replace(/\\/g, '\\\\')
+        .replace(/'/g, "\\'")
+        .replace(/"/g, '&quot;')
+        .replace(/\r?\n/g, ' ');
+    }
+
+    function normalizeEn(str) {
+      let s = String(str ?? '').toLowerCase().trim()
+        .replace(/[“”]/g, '"').replace(/[’‘`]/g, "'");
+      const contractions = [
+        [/\bi'm\b/g, 'i am'], [/\byou're\b/g, 'you are'], [/\bwe're\b/g, 'we are'], [/\bthey're\b/g, 'they are'],
+        [/\bhe's\b/g, 'he is'], [/\bshe's\b/g, 'she is'], [/\bit's\b/g, 'it is'], [/\bthat's\b/g, 'that is'],
+        [/\bthere's\b/g, 'there is'], [/\bwhat's\b/g, 'what is'], [/\bdon't\b/g, 'do not'], [/\bdoesn't\b/g, 'does not'],
+        [/\bdidn't\b/g, 'did not'], [/\bcan't\b/g, 'cannot'], [/\bcannot\b/g, 'can not'], [/\bwon't\b/g, 'will not'],
+        [/\bwouldn't\b/g, 'would not'], [/\bcouldn't\b/g, 'could not'], [/\bshouldn't\b/g, 'should not'],
+        [/\bhaven't\b/g, 'have not'], [/\bhasn't\b/g, 'has not'], [/\bhadn't\b/g, 'had not'], [/\blet's\b/g, 'let us'],
+        [/\bi've\b/g, 'i have'], [/\bwe've\b/g, 'we have'], [/\bi'll\b/g, 'i will'], [/\bwe'll\b/g, 'we will'],
+        [/\bi'd\b/g, 'i would'], [/\bwould've\b/g, 'would have'], [/\bcould've\b/g, 'could have'], [/\bshould've\b/g, 'should have'],
+        [/\bgonna\b/g, 'going to'], [/\bwanna\b/g, 'want to'], [/\bgotta\b/g, 'got to']
+      ];
+      contractions.forEach(([re, rep]) => { s = s.replace(re, rep); });
+      return s.replace(/[.,!?;:"()\-]/g, ' ').replace(/\s+/g, ' ').trim();
+    }
+
+    function isEnglishMatch(userInput, acceptedList) {
+      const normUser = normalizeEn(userInput);
+      if (!normUser) return false;
+      const list = Array.isArray(acceptedList) ? acceptedList : [acceptedList];
+      return list.some(a => normalizeEn(a) === normUser);
+    }
+
+    function computeSpeechMatch(spoken, target) {
+      const targetWords = String(target ?? '').split(/\s+/).filter(Boolean);
+      const normSpokenTokens = normalizeEn(spoken).split(' ').filter(Boolean);
+      const spokenSet = new Set(normSpokenTokens);
+      let hits = 0;
+      const htmlParts = targetWords.map(raw => {
+        const cleanRaw = normalizeEn(raw);
+        const words = cleanRaw.split(' ').filter(Boolean);
+        const matched = words.length > 0 && words.every(w => spokenSet.has(w));
+        if (matched) {
+          hits++;
+          return `<span class="px-1 rounded bg-emerald-100 text-emerald-800 font-bold">${escapeHtml(raw)}</span>`;
+        }
+        return `<span class="px-1 rounded bg-rose-100 text-rose-700 underline decoration-wavy">${escapeHtml(raw)}</span>`;
+      });
+      const pct = Math.round((hits / Math.max(1, targetWords.length)) * 100);
+      return { pct, htmlDiff: htmlParts.join(' '), hits, total: targetWords.length };
     }
 
     const TODAY_ISO = () => new Date().toISOString().slice(0, 10);
@@ -970,148 +1146,7 @@
       { id: 'p10', skill: 'writing', level: 'B1–C1', trap: 'none', type: 'writing', prompt: 'Producción Comunicativa (Evaluación 0–10):\nEscribe 2 o 3 frases en inglés explicando por qué quieres hablar inglés con fluidez y en qué situación real lo usarás primero.', placeholder: 'Ejemplo: I want to speak English fluently so I can lead international calls with confidence...', hint: 'Usa conectores como so, because, however.', exp: 'Evaluamos claridad, gramática y naturalidad.' }
     ];
 
-    const CURRICULUM_LEVELS = [
-      {
-        id: 'L1', title: 'Nivel 1 · Foundations', cefr: 'A1–A2',
-        units: [
-          {
-            id: 'u1', code: 'U1', title: 'Auxiliares y Rutinas Reales', mode: 'Interpersonal', trap: 'sujeto_omitido',
-            challenge: { q: '¿Cómo preguntas de forma natural si tu compañero vive cerca?', options: ['Are you live near here?', 'Do you live near here?', 'Live you near here?'], correct: 1, exp: 'Para verbos de acción en presente simple siempre usamos Do/Does.' },
-            concept: { rule: 'Do / Does para acciones · Nunca omitas el sujeto ("It is...")', wrong: 'I am agree / Is raining today.', right: 'I agree / It is raining today.', audio: 'Do you work remotely on Fridays? Yes, it is much quieter at home.' },
-            practice: [
-              { skill: 'grammar', type: 'mcq', prompt: '"_____ she speak Spanish fluently?"', options: ['Is', 'Does', 'Do'], correct: 1, hint1: 'Verbo de acción + she.', hint2: 'Auxiliar de 3ra persona.', exp: 'Does + sujeto + verbo base.' },
-              { skill: 'errorDetection', type: 'text', prompt: 'Corrige: "I am agree with you."', accepted: ['i agree with you', 'i agree with you.'], display: 'I agree with you.', hint1: 'Quita "am".', hint2: 'Sujeto + agree + with you.', exp: '"Agree" es verbo principal.' }
-            ],
-            production: 'Describe en 1 o 2 frases en inglés tu rutina habitual de la mañana.'
-          },
-          {
-            id: 'u2', code: 'U2', title: 'Narrando el Pasado sin Tropiezos', mode: 'Interpretivo', trap: 'auxiliares_pasado',
-            challenge: { q: 'Elige la pregunta correcta en pasado:', options: ['Did you went to the meeting?', 'Did you go to the meeting?', 'Went you to the meeting?'], correct: 1, exp: 'Con "Did", el verbo principal vuelve siempre a su forma base ("go").' },
-            concept: { rule: 'Did + verbo base · Past Continuous + Past Simple', wrong: 'Did you saw the email? / I talked when he was calling.', right: 'Did you see the email? / I was talking when he called.', audio: 'Did you see the update? I was reviewing the report when my manager called.' },
-            practice: [
-              { skill: 'grammar', type: 'mcq', prompt: '"She _____ dinner when the lights _____ out."', options: ['cooked / were going', 'was cooking / went', 'cooking / went'], correct: 1, hint1: 'Acción larga vs evento repentino.', hint2: 'was + -ing / pasado de go.', exp: 'Was cooking / went.' },
-              { skill: 'errorDetection', type: 'text', prompt: 'Corrige: "Did you went to the office?"', accepted: ['did you go to the office', 'did you go to the office?'], display: 'Did you go to the office?', hint1: 'Did ya marca el pasado.', hint2: 'Cambia went por go.', exp: 'Did + sujeto + verbo base.' }
-            ],
-            production: 'Cuenta en 1 o 2 frases en inglés algo inesperado que te pasó esta semana.'
-          },
-          {
-            id: 'u3', code: 'U3', title: 'Preposiciones y Colocaciones Clave', mode: 'Interpersonal', trap: 'preposiciones_calco',
-            challenge: { q: '¿Cómo dices "depende del clima" en inglés natural?', options: ['It depends of the weather.', 'It depends on the weather.', 'It depends in the weather.'], correct: 1, exp: 'En inglés siempre es "depend on".' },
-            concept: { rule: 'Colocaciones fijas (evita calcos del español)', wrong: 'Depend of / Married with / Make a question', right: 'Depend on / Married to / Ask a question', audio: 'It really depends on the timeline, so let\'s make a decision today.' },
-            practice: [
-              { skill: 'vocabulary', type: 'mcq', prompt: '"She is very good _____ explaining complex topics."', options: ['in', 'at', 'for'], correct: 1, hint1: 'Habilidad en algo.', hint2: 'Preposición de 2 letras.', exp: 'Good at + verbo-ing.' },
-              { skill: 'errorDetection', type: 'text', prompt: 'Corrige: "It depends of the budget."', accepted: ['it depends on the budget', 'it depends on the budget.'], display: 'It depends on the budget.', hint1: 'Cambia "of".', hint2: 'Depend + o_.', exp: 'Siempre es "depend on".' }
-            ],
-            production: 'Escribe 1 o 2 frases usando "depend on" o "good at" sobre tu trabajo.'
-          }
-        ]
-      },
-      {
-        id: 'L2', title: 'Nivel 2 · Practical Fluency', cefr: 'B1',
-        units: [
-          {
-            id: 'u4', code: 'U4', title: 'Experiencias y Duración (Present Perfect)', mode: 'Interpersonal', trap: 'present_perfect_duracion',
-            challenge: { q: '¿Cómo dices "Vivo aquí desde hace 3 años" en inglés?', options: ['I live here since 3 years.', 'I have lived here for 3 years.', 'I am living here since 3 years.'], correct: 1, exp: 'Para acciones que empezaron en el pasado y siguen hoy, usa Present Perfect + for/since.' },
-            concept: { rule: 'Present Perfect (aún vigente) + FOR (duración) / SINCE (inicio)', wrong: 'I work here since 2021.', right: 'I have worked here since 2021.', audio: 'I have worked here for three years, and I visited Seattle last summer.' },
-            practice: [
-              { skill: 'grammar', type: 'mcq', prompt: '"We have known each other _____ five years."', options: ['since', 'for', 'from'], correct: 1, hint1: 'Duración total.', hint2: '3 letras, empieza con F.', exp: '"For" para duraciones; "since" para puntos de inicio.' },
-              { skill: 'errorDetection', type: 'text', prompt: 'Corrige: "I have seen that movie yesterday."', accepted: ['i saw that movie yesterday', 'i saw that movie yesterday.'], display: 'I saw that movie yesterday.', hint1: '"Yesterday" cierra el tiempo.', hint2: 'Usa Past Simple de see.', exp: 'Con "yesterday" siempre va Past Simple ("saw").' }
-            ],
-            production: 'Cuenta en 2 frases algo que hayas hecho recientemente (Present Perfect) y cuándo empezaste (Past Simple).'
-          },
-          {
-            id: 'u5', code: 'U5', title: 'Modales y Tono Ejecutivo', mode: 'Presentacional', trap: 'orden_adjetivos',
-            challenge: { q: '¿Cómo suena más amable y profesional pedir un archivo?', options: ['Send me the file now.', 'Could you please send me the file when you have a moment?', 'You must send me the file.'], correct: 1, exp: '"Could you..." suaviza peticiones en contextos laborales.' },
-            concept: { rule: 'Suavizadores ejecutivos: Could, Would, Might', wrong: 'I want you to check this.', right: 'Would you mind taking a quick look at this?', audio: 'Could we reschedule our call for Thursday? That would work much better for me.' },
-            practice: [
-              { skill: 'vocabulary', type: 'mcq', prompt: '"You _____ want to double-check those numbers."', options: ['might', 'must to', 'can to'], correct: 0, hint1: 'Sugerencia diplomática.', hint2: 'Modal de posibilidad suave.', exp: '"You might want to..." es muy usado por nativos.' },
-              { skill: 'grammar', type: 'text', prompt: 'Completa: "Would you mind _____ (send) the link?"', accepted: ['sending', 'would you mind sending the link', 'would you mind sending the link?'], display: 'sending', hint1: 'Después de "mind" va gerundio.', hint2: 'send + ing.', exp: 'Would you mind + verbo-ing.' }
-            ],
-            production: 'Escribe un mensaje breve y cortés pidiendo mover una reunión.'
-          },
-          {
-            id: 'u6', code: 'U6', title: 'Phrasal Verbs Esenciales', mode: 'Interpersonal', trap: 'falsos_amigos',
-            challenge: { q: 'Si un colega dice "Let\'s figure it out", ¿qué propone?', options: ['Cancelarlo', 'Resolverlo juntos', 'Posponerlo'], correct: 1, exp: '"Figure out" significa encontrar la solución.' },
-            concept: { rule: 'Los nativos prefieren Phrasal Verbs sobre verbos latinos', wrong: 'We need to postpone the meeting and resolve the issue.', right: 'We need to put off the meeting and figure out the issue.', audio: 'Don\'t worry, we\'ll figure it out together and follow up tomorrow.' },
-            practice: [
-              { skill: 'vocabulary', type: 'mcq', prompt: '"We ran _____ of coffee in the office."', options: ['out', 'off', 'up'], correct: 0, hint1: 'Quedarse sin algo.', hint2: 'Run ___ of.', exp: '"Run out of" = quedarse sin.' },
-              { skill: 'vocabulary', type: 'text', prompt: 'Reemplaza "postpone" por un phrasal verb: "Let\'s _____ the call."', accepted: ['put off', "let's put off the call", "let's put off the call."], display: 'put off', hint1: 'Dos palabras, empieza con put.', hint2: 'put o__', exp: 'Put off = posponer.' }
-            ],
-            production: 'Usa "figure out" o "follow up" en una frase realista sobre tu día.'
-          }
-        ]
-      },
-      {
-        id: 'L3', title: 'Nivel 3 · Professional & Academic', cefr: 'B2',
-        units: [
-          {
-            id: 'u7', code: 'U7', title: 'Condicionales para Resolver Problemas', mode: 'Presentacional', trap: 'auxiliares_pasado',
-            challenge: { q: 'Hipótesis en el presente: "If I _____ you, I would negotiate."', options: ['am', 'were', 'would be'], correct: 1, exp: 'En el Second Conditional se usa "were" para hipótesis.' },
-            concept: { rule: '2nd Conditional (hipótesis) vs 3rd Conditional (pasado irreal)', wrong: 'If I would have time, I would go.', right: 'If I had time, I would go.', audio: 'If we had tested the feature earlier, we would have caught that bug.' },
-            practice: [
-              { skill: 'grammar', type: 'mcq', prompt: '"If we _____ the budget, we would expand the team."', options: ['have', 'had', 'would have'], correct: 1, hint1: 'Cláusula "if" nunca lleva would.', hint2: 'Pasado simple de have.', exp: 'If + Past Simple, would + base.' },
-              { skill: 'grammar', type: 'text', prompt: 'Completa (3rd): "If he had called, I _____ (help) him."', accepted: ['would have helped', "would've helped"], display: 'would have helped', hint1: 'would have + participio.', hint2: 'would have help__.', exp: 'Would have helped.' }
-            ],
-            production: 'Escribe una hipótesis profesional usando "If I had more time...".'
-          },
-          {
-            id: 'u8', code: 'U8', title: 'Voz Pasiva y Presentaciones', mode: 'Presentacional', trap: 'orden_adjetivos',
-            challenge: { q: 'Enfoque en el resultado: "The new app _____ by 10,000 users."', options: ['is using', 'is used', 'used'], correct: 1, exp: 'Voz pasiva: to be + participio pasado.' },
-            concept: { rule: 'Usa voz pasiva para sonar objetivo en reportes', wrong: 'The update released yesterday.', right: 'The update was released yesterday.', audio: 'The quarterly report has been approved and will be shared this afternoon.' },
-            practice: [
-              { skill: 'grammar', type: 'mcq', prompt: '"The server issue _____ resolved last night."', options: ['was', 'has', 'did'], correct: 0, hint1: 'Pasado simple pasivo.', hint2: 'Singular + pasado de to be.', exp: 'Was resolved.' },
-              { skill: 'grammar', type: 'text', prompt: 'Completa: "English _____ (speak) all over the world."', accepted: ['is spoken', 'english is spoken all over the world'], display: 'is spoken', hint1: 'is + participio de speak.', hint2: 'is spok__.', exp: 'Is spoken.' }
-            ],
-            production: 'Redacta 1 o 2 frases estilo reporte de avance usando voz pasiva.'
-          },
-          {
-            id: 'u9', code: 'U9', title: 'Conectores y Fluidez Natural', mode: 'Interpretivo', trap: 'falsos_amigos',
-            challenge: { q: 'Conector de contraste + sustantivo: "_____ the rain, we went out."', options: ['Although', 'Despite', 'However'], correct: 1, exp: '"Despite" va seguido de sustantivo o gerundio.' },
-            concept: { rule: 'Although + oración completa · Despite + sustantivo/gerundio', wrong: 'Despite it was late, we finished.', right: 'Although it was late, we finished. / Despite the delay, we finished.', audio: 'Although the deadline was tight, we delivered on time. Moreover, the client loved it.' },
-            practice: [
-              { skill: 'grammar', type: 'mcq', prompt: '"_____ being tired, she nailed the interview."', options: ['Although', 'Despite', 'But'], correct: 1, hint1: 'Seguido de verbo-ing.', hint2: 'Empieza con D.', exp: 'Despite + -ing.' },
-              { skill: 'vocabulary', type: 'text', prompt: 'Traduce "Sin embargo," para iniciar una oración:', accepted: ['however', 'however,'], display: 'However,', hint1: 'Conector formal de contraste.', hint2: 'How____.', exp: 'However, ...' }
-            ],
-            production: 'Conecta dos ideas contrastantes sobre tu semana usando "Although" o "Despite".'
-          }
-        ]
-      },
-      {
-        id: 'L4', title: 'Nivel 4 · Executive Nuance', cefr: 'C1',
-        units: [
-          {
-            id: 'u10', code: 'U10', title: 'Condicionales Mixtos e Hipótesis', mode: 'Presentacional', trap: 'auxiliares_pasado',
-            challenge: { q: 'Pasado que afecta el presente: "If I had studied medicine, I _____ a doctor now."', options: ['would have been', 'would be', 'am'], correct: 1, exp: 'Condicional mixto: If + Past Perfect, would + base (ahora).' },
-            concept: { rule: 'Conecta decisiones pasadas con consecuencias presentes', wrong: 'If I took that job, I would live in Madrid now.', right: 'If I had taken that job, I would be living in Madrid now.', audio: 'If we had invested earlier, we would be leading the market right now.' },
-            practice: [
-              { skill: 'grammar', type: 'mcq', prompt: '"If she hadn\'t missed the flight, she _____ here right now."', options: ['would be', 'would have been', 'will be'], correct: 0, hint1: 'Resultado en el presente.', hint2: 'would + verbo base.', exp: 'Would be.' },
-              { skill: 'grammar', type: 'text', prompt: 'Completa: "Had I known earlier, I _____ (tell) you."', accepted: ['would have told', "would've told"], display: 'would have told', hint1: 'Inversión formal.', hint2: 'would have + participio de tell.', exp: 'Would have told.' }
-            ],
-            production: 'Escribe una reflexión usando un condicional mixto sobre una decisión pasada.'
-          },
-          {
-            id: 'u11', code: 'U11', title: 'Énfasis, Inversión y Persuasión', mode: 'Presentacional', trap: 'orden_adjetivos',
-            challenge: { q: 'Énfasis ejecutivo: "Not only _____ on time, but we also beat the target."', options: ['we finished', 'did we finish', 'finished we'], correct: 1, exp: 'Tras "Not only" al inicio, invertimos auxiliar + sujeto.' },
-            concept: { rule: 'Inversión negativa para discursos de alto impacto', wrong: 'Never I have seen such great teamwork.', right: 'Never have I seen such great teamwork.', audio: 'Not only did the strategy cut costs, but it also boosted user retention.' },
-            practice: [
-              { skill: 'grammar', type: 'mcq', prompt: '"Rarely _____ such a clear explanation."', options: ['I hear', 'do I hear', 'I do hear'], correct: 1, hint1: 'Adverbio negativo al inicio -> inversión.', hint2: 'do + sujeto + verbo.', exp: 'Rarely do I hear...' },
-              { skill: 'grammar', type: 'text', prompt: 'Ordena con énfasis: "Not only ___ (did / it / work), it saved hours."', accepted: ['did it work'], display: 'did it work', hint1: 'Auxiliar + sujeto + verbo.', hint2: 'did it...', exp: 'Not only did it work...' }
-            ],
-            production: 'Escribe una frase persuasiva usando "Not only..." o "What matters most is...".'
-          },
-          {
-            id: 'u12', code: 'U12', title: 'Pragmática, Humor y Registro Nativo', mode: 'Interpersonal', trap: 'pronunciacion_ritmo',
-            challenge: { q: 'Si un británico dice "That\'s quite an interesting idea", en oficina suele significar:', options: ['Le encantó', 'Tiene dudas o no le convence del todo', 'Quiere implementarla ya'], correct: 1, exp: 'El "understatement" británico suaviza el desacuerdo.' },
-            concept: { rule: 'Leer entre líneas: tono diplomático US vs UK', wrong: 'Your idea is bad.', right: 'I see where you\'re coming from, though I wonder if we could explore another angle.', audio: 'I see where you\'re coming from, though we might want to weigh the risks first.' },
-            practice: [
-              { skill: 'vocabulary', type: 'mcq', prompt: 'Para discrepar con elegancia en una reunión:', options: ['You are wrong.', 'Fair point, though another way to look at it is...', 'No way.'], correct: 1, hint1: 'Valida primero, luego ofrece alternativa.', hint2: 'Fair point...', exp: '"Fair point, though..." es oro puro en reuniones.' },
-              { skill: 'vocabulary', type: 'text', prompt: 'Completa la frase diplomática: "I see where you\'re _____ from."', accepted: ['coming'], display: 'coming', hint1: 'Entiendo tu punto de vista.', hint2: 'Gerundio de come.', exp: 'I see where you\'re coming from.' }
-            ],
-            production: 'Responde diplomáticamente a un colega que propone lanzar un producto sin probarlo.'
-          }
-        ]
-      }
-    ];
+    const CURRICULUM_LEVELS = CAMBRIDGE_CURRICULUM_LEVELS;
     const ALL_UNITS = CURRICULUM_LEVELS.flatMap(l => l.units.map(u => ({ ...u, levelTitle: l.title, cefr: l.cefr })));
 
     const INITIAL_CULTURE_CARDS = [
@@ -1219,7 +1254,11 @@
         savedCultureIds: [],
         customCultureCards: [],
         cultureFilter: 'Todos',
-        srsFilter: 'all'
+        srsFilter: 'all',
+        sessionSummaries: [],
+        completedTikTokIds: [],
+        customTikTokReels: [],
+        tiktokFilter: 'Todos'
       };
     }
 
@@ -1472,6 +1511,10 @@
               if (remote && remote.updatedAt && remote.updatedAt > (state.updatedAt || 0)) {
                 isApplyingRemote = true;
                 state = { ...createDefaultState(), ...remote };
+                if (!Array.isArray(state.sessionSummaries)) state.sessionSummaries = [];
+                if (!Array.isArray(state.completedTikTokIds)) state.completedTikTokIds = [];
+                if (!Array.isArray(state.customTikTokReels)) state.customTikTokReels = [];
+                if (!state.tiktokFilter) state.tiktokFilter = 'Todos';
                 try { localStorage.setItem(getUserLocalKey(), JSON.stringify(state)); } catch (e) {}
                 renderAll();
                 isApplyingRemote = false;
@@ -1515,6 +1558,10 @@
         loaded = familyProfiles[username];
       }
       state = loaded ? { ...createDefaultState(), ...loaded } : createDefaultState();
+      if (!Array.isArray(state.sessionSummaries)) state.sessionSummaries = [];
+      if (!Array.isArray(state.completedTikTokIds)) state.completedTikTokIds = [];
+      if (!Array.isArray(state.customTikTokReels)) state.customTikTokReels = [];
+      if (!state.tiktokFilter) state.tiktokFilter = 'Todos';
       state.account = getActiveAccount();
       familyProfiles[username] = state;
       try { localStorage.setItem(getUserLocalKey(username), JSON.stringify(state)); } catch (e) {}
@@ -1984,15 +2031,65 @@
     async function runVantageEngine(prompt, systemInstruction, jsonSchema = null) {
       const apiKey = getEngineApiKey();
       if (!apiKey) throw new Error('Offline mode');
-      const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+      const models = ['gemini-2.5-flash', 'gemini-2.0-flash'];
       const payload = { contents: [{ role: 'user', parts: [{ text: prompt }] }] };
       if (systemInstruction) payload.systemInstruction = { parts: [{ text: systemInstruction }] };
       if (jsonSchema) payload.generationConfig = { responseMimeType: "application/json", responseSchema: jsonSchema };
-      const data = await fetchWithBackoff(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
-      const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-      if (!text) throw new Error('Empty');
-      return jsonSchema ? JSON.parse(text) : text;
+
+      let lastErr = new Error('Engine error');
+      for (const model of models) {
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
+        try {
+          const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+          if (res.status === 404 || res.status === 400) {
+            lastErr = new Error(`Model ${model} HTTP ${res.status}`);
+            continue;
+          }
+          if (!res.ok) {
+            const data = await fetchWithBackoff(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) }, 1);
+            const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+            if (!text) throw new Error('Empty');
+            return jsonSchema ? JSON.parse(text) : text;
+          }
+          const data = await res.json();
+          const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (!text) throw new Error('Empty');
+          return jsonSchema ? JSON.parse(text) : text;
+        } catch (err) {
+          lastErr = err;
+        }
+      }
+      throw lastErr;
     }
+
+    window.playTeacherVoice = function(textEs, textEn = '', accent = 'US') {
+      stopAllAudio();
+      if (!('speechSynthesis' in window)) {
+        if (textEn) playNativeAudio(textEn, accent, 1.0);
+        return;
+      }
+      const cleanEs = String(textEs || '').replace(/[*_`#]/g, '').trim();
+      if (!cleanEs) {
+        if (textEn) playNativeAudio(textEn, accent, 1.0);
+        return;
+      }
+      const u = new SpeechSynthesisUtterance(cleanEs);
+      const voices = window.speechSynthesis.getVoices() || [];
+      const esVoice = voices.find(v => /^(es-MX|es-US|es-419)$/i.test(v.lang))
+        || voices.find(v => /^es/i.test(v.lang));
+      if (esVoice) u.voice = esVoice;
+      u.lang = esVoice?.lang || 'es-MX';
+      u.rate = 1.02;
+      u.onend = () => {
+        if (textEn && String(textEn).trim()) {
+          setTimeout(() => playNativeAudio(textEn, accent, 0.96), 250);
+        }
+      };
+      u.onerror = () => {
+        if (textEn && String(textEn).trim()) playNativeAudio(textEn, accent, 0.96);
+      };
+      window.speechSynthesis.speak(u);
+    };
 
     let activeAudio = null;
     window.stopAllAudio = function() {
@@ -2464,6 +2561,53 @@
           </div>`;
       }
 
+      // Update Summaries Counter Badge
+      const sumCount = (state.sessionSummaries || []).length;
+      const sumBtnLbl = document.getElementById('ruta-summaries-btn-label');
+      if (sumBtnLbl) sumBtnLbl.textContent = `Mis Resúmenes (${sumCount})`;
+
+      // 6-Month Fluency Roadmap Panel
+      const roadmapEl = document.getElementById('ruta-six-month-roadmap');
+      if (roadmapEl) {
+        roadmapEl.innerHTML = `
+          <div class="academy-card rounded-3xl p-5 sm:p-6 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
+              <div>
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-indigo-50 border border-indigo-200 text-[10px] font-extrabold text-indigo-700 uppercase">Hoja de Ruta Empresarial · 24 Semanas</span>
+                <h2 class="text-lg font-extrabold text-[#0F172A] mt-1">Plan Maestro 6 Meses hacia Fluidez Oral Real</h2>
+                <p class="text-xs text-slate-500">2 unidades Cambridge por mes + práctica diaria con TikTok Lab y Tutor en Vivo.</p>
+              </div>
+              <button onclick="switchTab('vivo');switchVivoSubtab('tiktok');" class="self-start sm:self-center px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-xs font-bold text-rose-700 shrink-0">
+                📱 Ir a TikTok Lab
+              </button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              ${SIX_MONTH_ROADMAP.map(rm => {
+                const doneCount = rm.unitIds.filter(id => state.curriculum.completedUnits.includes(id)).length;
+                const pct = Math.round((doneCount / rm.unitIds.length) * 100);
+                const isDone = pct === 100;
+                return `
+                  <div class="p-4 rounded-2xl border ${isDone ? 'border-emerald-200 bg-emerald-50/40' : 'border-slate-200 bg-slate-50/60'} flex flex-col justify-between gap-3">
+                    <div class="space-y-1.5">
+                      <div class="flex items-center justify-between text-[10px] font-extrabold uppercase">
+                        <span class="px-2 py-0.5 rounded-md bg-white border border-slate-200 text-[#0F172A]">Mes ${rm.month} · ${rm.weeks}</span>
+                        <span class="${isDone ? 'text-emerald-700' : 'text-[#2563EB]'}">${rm.cefr} · ${pct}%</span>
+                      </div>
+                      <h3 class="text-sm font-extrabold text-[#0F172A] leading-snug">${escapeHtml(rm.title)}</h3>
+                      <p class="text-[11px] text-slate-600 leading-snug"><strong>🗣️ Meta oral:</strong> ${escapeHtml(rm.speakingGoal)}</p>
+                      <div class="h-2 bg-white rounded-full overflow-hidden border border-slate-200/70">
+                        <div class="h-full ${isDone ? 'bg-emerald-500' : 'bg-[#2563EB]'} rounded-full transition-all" style="width:${pct}%"></div>
+                      </div>
+                    </div>
+                    <button onclick="launchMonthOralExam(${rm.month})" class="w-full py-2 rounded-xl bg-white hover:bg-[#0F172A] hover:text-white border border-slate-200 text-[11px] font-bold text-[#0F172A] transition-colors">
+                      🎙️ Examen Oral del Mes ${rm.month}
+                    </button>
+                  </div>`;
+              }).join('')}
+            </div>
+          </div>`;
+      }
+
       // Adaptive Daily Time Engine
       const srsPct = Math.round((plan.srsMin / plan.target) * 100);
       const lesPct = Math.round((plan.lessonMin / plan.target) * 100);
@@ -2518,34 +2662,46 @@
             </div>` : ''}
         </div>`;
 
-      // 12-Unit Roadmap
+      // 12-Unit Roadmap (Cambridge CELTA + Dual Theory/Practice Actions + Sublevels)
       document.getElementById('ruta-curriculum-map').innerHTML = CURRICULUM_LEVELS.map(lvl => `
         <div class="academy-card rounded-3xl p-5 space-y-4">
           <div class="flex items-center justify-between border-b border-slate-100 pb-3">
             <div class="flex items-center gap-2.5">
               <span class="px-2.5 py-1 rounded-lg bg-slate-900 text-white text-xs font-bold">${lvl.cefr}</span>
-              <h3 class="text-base font-extrabold text-[#0F172A]">${lvl.title}</h3>
+              <h3 class="text-base font-extrabold text-[#0F172A]">${escapeHtml(lvl.title)}</h3>
             </div>
             <span class="text-xs font-semibold text-slate-500">
               ${lvl.units.filter(u => state.curriculum.completedUnits.includes(u.id)).length} / ${lvl.units.length} completadas
             </span>
           </div>
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
             ${lvl.units.map(u => {
               const done = state.curriculum.completedUnits.includes(u.id);
               const isCur = state.curriculum.currentUnitId === u.id;
               return `
                 <div class="p-4 rounded-2xl border ${isCur ? 'border-[#2563EB] bg-blue-50/30 ring-1 ring-blue-200' : done ? 'border-emerald-200 bg-emerald-50/20' : 'border-slate-200 bg-white'} flex flex-col justify-between gap-3 academy-card-hover">
-                  <div class="space-y-1.5">
+                  <div class="space-y-2">
                     <div class="flex items-center justify-between gap-2">
-                      <span class="text-[11px] font-extrabold uppercase tracking-wider ${isCur ? 'text-[#2563EB]' : 'text-slate-400'}">${u.code} · ${u.mode}</span>
+                      <span class="text-[11px] font-extrabold uppercase tracking-wider ${isCur ? 'text-[#2563EB]' : 'text-slate-400'}">${u.code} · Mes ${u.month || 1} · ${u.mode}</span>
                       ${done ? '<span class="text-xs font-bold text-emerald-600">✓ Dominada</span>' : isCur ? '<span class="px-2 py-0.5 rounded-full bg-blue-100 text-[#2563EB] text-[10px] font-bold">Actual</span>' : ''}
                     </div>
-                    <h4 class="text-sm font-bold text-[#0F172A] leading-snug">${u.title}</h4>
+                    <h4 class="text-sm font-extrabold text-[#0F172A] leading-snug">${escapeHtml(u.title)}</h4>
+                    ${u.sublevels ? `
+                      <div class="space-y-1 pt-0.5">
+                        ${u.sublevels.map((sl, sIdx) => `
+                          <button type="button" onclick="openCambridgeClass('${u.id}', ${sIdx})" class="w-full text-left px-2.5 py-1.5 rounded-lg bg-slate-50 hover:bg-blue-50 border border-slate-200/80 text-[10px] font-semibold text-slate-600 hover:text-[#2563EB] truncate transition-colors">
+                            📘 ${sl.code}: ${escapeHtml(sl.title)}
+                          </button>`).join('')}
+                      </div>` : ''}
                   </div>
-                  <button onclick="launchUnitDirectly('${u.id}')" class="w-full py-2 rounded-xl text-xs font-bold transition-colors ${isCur ? 'bg-[#2563EB] hover:bg-blue-700 text-white' : 'bg-slate-100 hover:bg-slate-200 text-slate-700'}">
-                    ${done ? 'Repasar Unidad' : isCur ? 'Estudiar Ahora' : 'Abrir Unidad'}
-                  </button>
+                  <div class="grid grid-cols-1 gap-1.5">
+                    <button onclick="openCambridgeClass('${u.id}', 0)" class="w-full py-2 rounded-xl text-xs font-bold bg-[#0F172A] hover:bg-slate-800 text-white transition-colors">
+                      👨‍🏫 Clase Teórica (Cambridge)
+                    </button>
+                    <button onclick="launchUnitDirectly('${u.id}')" class="w-full py-2 rounded-xl text-xs font-bold transition-colors ${isCur ? 'bg-[#2563EB] hover:bg-blue-700 text-white' : 'bg-blue-50 hover:bg-blue-100 text-[#2563EB] border border-blue-200/70'}">
+                      ⚡ ${done ? 'Repasar Práctica Interactiva' : 'Práctica Interactiva (5 retos)'}
+                    </button>
+                  </div>
                 </div>`;
             }).join('')}
           </div>
@@ -2580,8 +2736,83 @@
 
     /* -----------------------------------------------------------
        11. FULL-FOCUS PLAYER (PLACEMENT / UNIFIED / CUSTOM)
+       100% Interactive: SRS Word Builder + Voice + Text,
+       spot_error, word_order, listen_decode, mcq, shadow_speak
     ----------------------------------------------------------- */
-    let player = { mode: null, startTime: 0, timerId: null, steps: [], idx: 0, hintLevel: 0, answered: false, feedback: null, placementAnswers: {}, correctCount: 0, totalGraded: 0 };
+    let player = {
+      mode: null, startTime: 0, timerId: null, steps: [], idx: 0,
+      hintLevel: 0, answered: false, feedback: null, placementAnswers: {},
+      correctCount: 0, totalGraded: 0, srsState: null, pracState: null,
+      mistakesSaved: [], lastSummary: null
+    };
+
+    function shuffleArr(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function buildSmartDistractors(target, mistake = '', trap = '') {
+      const normTargetWords = new Set(normalizeEn(target).split(' ').filter(Boolean));
+      const pool = [];
+      const fromMistake = String(mistake || '').replace(/[.,!?;:"()]/g, '').split(/\s+/).filter(Boolean);
+      fromMistake.forEach(w => {
+        if (!normTargetWords.has(normalizeEn(w)) && !pool.some(x => x.toLowerCase() === w.toLowerCase())) {
+          pool.push(w);
+        }
+      });
+      const trapMap = {
+        preposiciones_calco: ['of', 'in', 'with'],
+        sujeto_omitido: ['am', 'are', 'is'],
+        auxiliares_pasado: ['went', 'did', 'saw'],
+        present_perfect_duracion: ['since', 'for', 'from'],
+        falsos_amigos: ['actually', 'make', 'do']
+      };
+      (trapMap[trap] || ['of', 'am', 'went', 'in', 'to']).forEach(w => {
+        if (!normTargetWords.has(normalizeEn(w)) && !pool.some(x => x.toLowerCase() === w.toLowerCase())) {
+          pool.push(w);
+        }
+      });
+      return pool.slice(0, 2);
+    }
+
+    function ensureSrsState(item) {
+      if (player.srsState && player.srsState.idx === player.idx) return player.srsState;
+      const targetWords = String(item.correctAnswer || '').replace(/[.,!?;:"]/g, '').split(/\s+/).filter(Boolean);
+      const distractors = buildSmartDistractors(item.correctAnswer, item.userMistake, item.l1TrapTag);
+      const bank = shuffleArr([...targetWords, ...distractors].map((w, i) => ({ id: i, text: w })));
+      player.srsState = {
+        idx: player.idx,
+        mode: 'build', // 'build' | 'voice' | 'type'
+        bank,
+        selectedIds: [],
+        typedVal: '',
+        voiceTranscript: '',
+        voicePct: null
+      };
+      return player.srsState;
+    }
+
+    function ensurePracState(p) {
+      if (player.pracState && player.pracState.idx === player.idx) return player.pracState;
+      if (p.type === 'word_order') {
+        const cleanWords = String(p.targetEn || '').replace(/[.,!?;:"]/g, '').split(/\s+/).filter(Boolean);
+        const bank = shuffleArr([...cleanWords, ...(p.distractors || [])].map((w, i) => ({ id: i, text: w })));
+        player.pracState = { idx: player.idx, bank, selectedIds: [], voiceTranscript: '' };
+      } else if (p.type === 'spot_error') {
+        player.pracState = { idx: player.idx, pickedWrongIdx: null, pickedFix: null, showFixStep: false };
+      } else if (p.type === 'shadow_speak') {
+        player.pracState = { idx: player.idx, transcript: '', pct: null, htmlDiff: '' };
+      } else if (p.type === 'listen_decode') {
+        player.pracState = { idx: player.idx, revealed: false, plays: 0 };
+      } else {
+        player.pracState = { idx: player.idx };
+      }
+      return player.pracState;
+    }
 
     function openPlayer(phaseTag, title) {
       document.getElementById('player-phase-tag').textContent = phaseTag;
@@ -2611,12 +2842,17 @@
       renderPlayerStep();
     };
 
-    window.launchUnifiedSession = function(srsOnly = false, specificUnitId = null) {
+    window.launchUnifiedSession = function(srsOnly = false, specificUnitId = null, includeTheory = false) {
       const steps = [];
       getDueErrorBank().slice(0, 5).forEach(item => steps.push({ kind: 'srs', item }));
       if (!srsOnly) {
         const unit = ALL_UNITS.find(u => u.id === (specificUnitId || state.curriculum.currentUnitId)) || ALL_UNITS[0];
-        steps.push({ kind: 'challenge', unit }, { kind: 'concept', unit });
+        steps.push({ kind: 'challenge', unit });
+        if (includeTheory && unit.cambridgeTheory) {
+          steps.push({ kind: 'cambridge_class', unit });
+        } else {
+          steps.push({ kind: 'concept', unit });
+        }
         unit.practice.forEach(p => steps.push({ kind: 'practice', unit, p }));
         steps.push({ kind: 'production', unit }, { kind: 'wrapup', unit });
       } else if (steps.length === 0) {
@@ -2624,8 +2860,13 @@
       } else {
         steps.push({ kind: 'wrapup', unit: null });
       }
-      player = { mode: 'unified', startTime: Date.now(), timerId: null, steps, idx: 0, hintLevel: 0, answered: false, feedback: null, placementAnswers: {}, correctCount: 0, totalGraded: 0 };
-      openPlayer('Sesión Unificada Vantage', srsOnly ? 'Repaso Activo 2-5-10-17' : 'Tu Sesión de Hoy');
+      player = {
+        mode: 'unified', startTime: Date.now(), timerId: null, steps, idx: 0,
+        hintLevel: 0, answered: false, feedback: null, placementAnswers: {},
+        correctCount: 0, totalGraded: 0, srsState: null, pracState: null,
+        mistakesSaved: [], lastSummary: null
+      };
+      openPlayer('Sesión Unificada Vantage · Cambridge', srsOnly ? 'Repaso Interactivo 2-5-10-17' : 'Tu Sesión Interactiva de Hoy');
       renderPlayerStep();
     };
 
@@ -2678,107 +2919,314 @@
       if (step.kind === 'srs') {
         const it = step.item;
         const meta = SRS_STAGE_META[it.stage] || SRS_STAGE_META[2];
+        const ss = ensureSrsState(it);
+        const targetEsc = escapeJsAttr(it.correctAnswer || '');
+        const selectedChips = ss.selectedIds.map(id => ss.bank.find(b => b.id === id)).filter(Boolean);
+        const modeBtnClass = (m) => ss.mode === m
+          ? 'flex-1 py-2 px-2 rounded-xl text-[11px] font-extrabold bg-white text-[#2563EB] shadow-sm transition-all'
+          : 'flex-1 py-2 px-2 rounded-xl text-[11px] font-bold text-slate-500 hover:text-[#0F172A] transition-all';
+
+        let inputArea = '';
+        if (ss.mode === 'build') {
+          inputArea = `
+            <div class="space-y-3">
+              <div class="flex items-center justify-between text-[11px] font-bold text-slate-500">
+                <span>🧩 Toca las palabras en orden para escribir la frase correcta:</span>
+                <button type="button" onclick="clearSrsTokens()" class="text-[#2563EB] hover:underline">↺ Limpiar</button>
+              </div>
+              <div class="min-h-[60px] p-3 rounded-2xl bg-slate-50 border-2 border-dashed border-slate-300 flex flex-wrap gap-2 items-center">
+                ${selectedChips.length
+                  ? selectedChips.map(ch => `<button type="button" onclick="removeSrsToken(${ch.id})" class="px-3.5 py-2 rounded-xl bg-[#2563EB] text-white text-sm font-bold shadow-sm active:scale-95 transition-transform">${escapeHtml(ch.text)}</button>`).join('')
+                  : '<span class="text-xs text-slate-400 italic">Tu frase corregida aparecerá aquí...</span>'}
+              </div>
+              <div class="flex flex-wrap gap-2 pt-1">
+                ${ss.bank.map(ch => {
+                  const used = ss.selectedIds.includes(ch.id);
+                  return `<button type="button" ${used ? 'disabled' : ''} onclick="pickSrsToken(${ch.id})" class="px-3.5 py-2.5 rounded-xl border-2 text-sm font-bold transition-all active:scale-95 ${used ? 'bg-slate-100 border-slate-100 text-slate-300 cursor-default' : 'bg-white border-slate-200 hover:border-[#2563EB] text-[#0F172A] shadow-sm'}">${escapeHtml(ch.text)}</button>`;
+                }).join('')}
+              </div>
+            </div>`;
+        } else if (ss.mode === 'voice') {
+          inputArea = `
+            <div class="p-5 rounded-2xl bg-blue-50/60 border border-blue-200 text-center space-y-3">
+              <p class="text-xs font-semibold text-slate-600">Dilo en voz alta en inglés (con la corrección aplicada):</p>
+              <button type="button" onclick="recordSrsVoice()" id="btn-srs-mic" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-[#2563EB] hover:bg-blue-700 text-white text-sm font-extrabold shadow-md active:scale-95">
+                🎙️ Hablar la frase correcta
+              </button>
+              ${ss.voiceTranscript ? `<div class="p-3 rounded-xl bg-white border border-blue-200 text-xs text-slate-700"><strong>Escuché:</strong> "${escapeHtml(ss.voiceTranscript)}" ${ss.voicePct !== null ? `<span class="ml-1 font-extrabold ${ss.voicePct >= 70 ? 'text-emerald-600' : 'text-amber-600'}">(${ss.voicePct}%)</span>` : ''}</div>` : ''}
+            </div>`;
+        } else {
+          inputArea = `
+            <div class="space-y-2">
+              <label class="text-xs font-bold text-slate-600">⌨️ Escribe la oración corregida en inglés:</label>
+              <input id="srs-type-input" type="text" autocomplete="off" value="${escapeHtml(ss.typedVal || '')}" oninput="if(player.srsState) player.srsState.typedVal=this.value" onkeydown="if(event.key==='Enter') checkSrsInteractive()" placeholder="Ej: ${escapeHtml(it.correctAnswer)}" class="w-full bg-white border-2 border-slate-300 focus:border-[#2563EB] rounded-2xl px-4 py-3.5 text-sm font-medium text-[#0F172A] focus:outline-none" />
+            </div>`;
+        }
+
         body.innerHTML = `
-          <div class="academy-card rounded-3xl p-6 sm:p-8 space-y-6 fade-in">
-            <div class="flex items-center justify-between">
+          <div class="academy-card rounded-3xl p-5 sm:p-8 space-y-5 fade-in">
+            <div class="flex flex-wrap items-center justify-between gap-2">
               <span class="px-3 py-1 rounded-full border text-xs font-bold ${meta.badge}">Repaso 2-5-10-17 · ${meta.label}</span>
               <span class="text-xs font-semibold text-slate-400">Reinicios: ${it.resetCount || 0}</span>
             </div>
-            <h2 class="text-xl font-extrabold text-[#0F172A]">${it.prompt}</h2>
-            ${player.hintLevel >= 1 ? `<div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-200 text-xs text-amber-800"><strong>Pista Mínima:</strong> ${it.explanationEs}</div>` : ''}
+            <div class="space-y-1.5">
+              <h2 class="text-lg sm:text-xl font-extrabold text-[#0F172A] leading-snug">${escapeHtml(it.prompt)}</h2>
+              ${it.userMistake ? `<div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-rose-50 border border-rose-200 text-xs font-semibold text-rose-700"><span>✕ Error típico:</span><span>"${escapeHtml(it.userMistake)}"</span></div>` : ''}
+            </div>
+            ${player.hintLevel >= 1 ? `<div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-200 text-xs text-amber-800"><strong>💡 Pista Mínima:</strong> ${escapeHtml(it.explanationEs)}</div>` : ''}
             ${player.answered ? `
-              <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-sm text-emerald-900">
-                <div class="text-xs font-bold uppercase text-emerald-700 mb-1">Respuesta Correcta</div>
-                <div class="font-bold">${it.correctAnswer}</div>
-                <div class="text-xs text-emerald-800 mt-1">${it.explanationEs}</div>
+              <div class="p-4 sm:p-5 rounded-2xl border space-y-2.5 ${player.feedback?.ok ? 'bg-emerald-50 border-emerald-200 text-emerald-900' : 'bg-rose-50 border-rose-200 text-rose-900'}">
+                <div class="font-extrabold text-sm">${player.feedback?.ok ? '✓ ¡Corregido con éxito! Avanza en el ciclo 2-5-10-17' : '✕ Atención a esta interferencia — vuelve a Día 2'}</div>
+                ${player.feedback?.userText ? `<div class="text-xs opacity-85"><strong>Tu respuesta:</strong> "${escapeHtml(player.feedback.userText)}"</div>` : ''}
+                <div class="p-3 rounded-xl bg-white/80 border border-current/15 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <div>
+                    <div class="text-[10px] font-bold uppercase opacity-70">Inglés nativo correcto</div>
+                    <div class="font-extrabold text-sm text-[#0F172A]">${escapeHtml(it.correctAnswer)}</div>
+                  </div>
+                  <button type="button" onclick="playNativeAudio('${targetEsc}', 'US', 0.96)" class="self-start sm:self-center px-3 py-1.5 rounded-lg bg-[#2563EB] text-white text-xs font-bold shrink-0">🔊 Escuchar</button>
+                </div>
+                <div class="text-xs">${escapeHtml(it.explanationEs)}</div>
               </div>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
-                <button onclick="gradeSRSStep('${it.id}', true)" class="py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold">✓ Lo recordé (Subir intervalo)</button>
-                <button onclick="gradeSRSStep('${it.id}', false)" class="py-3 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-bold">✕ Fallé (Volver a Día 2)</button>
+              <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5 pt-1">
+                <button type="button" onclick="playNativeAudio('${targetEsc}', 'US', 0.8)" class="py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">🐢 Repetir lento (0.8x)</button>
+                <button type="button" onclick="gradeSRSStep('${it.id}', ${!!player.feedback?.ok})" class="py-3 px-6 rounded-2xl bg-[#0F172A] hover:bg-slate-800 text-white text-sm font-bold">Continuar →</button>
               </div>
             ` : `
-              <div class="flex items-center justify-between pt-2">
-                <button onclick="player.hintLevel=1;renderPlayerStep()" ${player.hintLevel >= 1 ? 'disabled' : ''} class="px-4 py-2.5 rounded-xl bg-amber-50 border border-amber-200 text-xs font-bold text-amber-800 disabled:opacity-40">💡 Pista Mínima</button>
-                <button onclick="player.answered=true;renderPlayerStep()" class="px-6 py-3 rounded-2xl bg-[#2563EB] text-white text-sm font-bold">Comprobar</button>
+              <div class="grid grid-cols-3 gap-1 bg-slate-100 p-1 rounded-2xl border border-slate-200/80">
+                <button type="button" onclick="setSrsMode('build')" class="${modeBtnClass('build')}">🧩 Armar</button>
+                <button type="button" onclick="setSrsMode('voice')" class="${modeBtnClass('voice')}">🎙️ Hablar</button>
+                <button type="button" onclick="setSrsMode('type')" class="${modeBtnClass('type')}">⌨️ Escribir</button>
+              </div>
+              ${inputArea}
+              <div class="flex flex-wrap items-center justify-between gap-2.5 pt-2">
+                <button type="button" onclick="player.hintLevel=1;renderPlayerStep()" ${player.hintLevel >= 1 ? 'disabled' : ''} class="px-4 py-2.5 rounded-xl bg-amber-50 border border-amber-200 text-xs font-bold text-amber-800 disabled:opacity-40">💡 Pista</button>
+                <div class="flex items-center gap-2">
+                  <button type="button" onclick="revealSrsAnswer()" class="px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-600">No la sé</button>
+                  <button type="button" onclick="checkSrsInteractive()" class="px-6 py-3 rounded-2xl bg-[#2563EB] hover:bg-blue-700 text-white text-sm font-bold shadow-md shadow-blue-600/20">Comprobar ✓</button>
+                </div>
               </div>
             `}
+          </div>`;
+      } else if (step.kind === 'cambridge_class') {
+        const u = step.unit;
+        const th = u.cambridgeTheory;
+        body.innerHTML = `
+          <div class="academy-card rounded-3xl p-6 sm:p-8 space-y-5 fade-in">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="inline-flex px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-xs font-bold text-[#2563EB]">Fase 2 · Clase Teórica Cambridge (MFP + CCQs)</span>
+              <span class="text-xs font-bold text-slate-500">${u.code} · MCER ${u.cefr}</span>
+            </div>
+            <h2 class="text-xl font-extrabold text-[#0F172A]">${escapeHtml(u.title)}</h2>
+            <p class="text-sm text-slate-600 leading-relaxed">${escapeHtml(th.meaningEs)}</p>
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+              <div class="text-[11px] font-bold uppercase text-[#2563EB]">Fórmula Cambridge</div>
+              <div class="text-sm font-extrabold text-[#0F172A]">${escapeHtml(th.formFormula)}</div>
+              <div class="text-xs text-emerald-700 font-semibold">🎧 ${escapeHtml(th.pronunciation.connectedSpeechTitle)}</div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <button type="button" onclick="playTeacherVoice('${escapeJsAttr(th.teacherScriptEs)}', '${escapeJsAttr(th.contextAudioEn)}', 'US')" class="py-3 px-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold">
+                👨‍🏫 Escuchar al Docente Explicar
+              </button>
+              <button type="button" onclick="openCambridgeClass('${u.id}', 0)" class="py-3 px-4 rounded-2xl bg-[#0F172A] hover:bg-slate-800 text-white text-xs sm:text-sm font-bold">
+                🏫 Abrir Aula Interactiva (Preguntar al Docente)
+              </button>
+            </div>
+            <div class="flex justify-end pt-1">
+              <button type="button" onclick="nextPlayerStep()" class="px-6 py-3 rounded-2xl bg-[#2563EB] hover:bg-blue-700 text-white text-sm font-bold">Ir a los 5 Ejercicios Interactivos →</button>
+            </div>
           </div>`;
       } else if (step.kind === 'challenge') {
         const c = step.unit.challenge;
         body.innerHTML = `
           <div class="academy-card rounded-3xl p-6 sm:p-8 space-y-6 fade-in">
-            <span class="inline-flex px-3 py-1 rounded-full bg-purple-50 border border-purple-200 text-xs font-bold text-purple-700">Fase 1 · Reto Activo (Harvard)</span>
-            <h2 class="text-xl font-extrabold text-[#0F172A]">${c.q}</h2>
+            <div class="flex items-center justify-between gap-2">
+              <span class="inline-flex px-3 py-1 rounded-full bg-purple-50 border border-purple-200 text-xs font-bold text-purple-700">Fase 1 · Reto Diagnóstico (Cambridge Test-1)</span>
+              <span class="text-xs font-bold text-slate-400">${step.unit.code}</span>
+            </div>
+            <h2 class="text-xl font-extrabold text-[#0F172A]">${escapeHtml(c.q)}</h2>
             <div class="space-y-2.5">
               ${c.options.map((o, i) => `
-                <button onclick="answerChallenge(${i})" ${player.answered ? 'disabled' : ''} class="w-full text-left p-4 rounded-2xl border text-sm font-semibold ${player.answered ? (i === c.correct ? 'bg-emerald-50 border-emerald-400 text-emerald-900' : 'bg-slate-50 border-slate-200 text-slate-400') : 'bg-white border-slate-200 hover:border-[#2563EB]'}">${o}</button>`).join('')}
+                <button onclick="answerChallenge(${i})" ${player.answered ? 'disabled' : ''} class="w-full text-left p-4 rounded-2xl border-2 text-sm font-semibold transition-all ${player.answered ? (i === c.correct ? 'bg-emerald-50 border-emerald-400 text-emerald-900' : 'bg-slate-50 border-slate-200 text-slate-400') : 'bg-white border-slate-200 hover:border-[#2563EB]'}">${escapeHtml(o)}</button>`).join('')}
             </div>
             ${player.answered ? `
-              <div class="p-4 rounded-2xl bg-blue-50 border border-blue-200 text-xs sm:text-sm text-blue-900">${c.exp}</div>
-              <div class="flex justify-end"><button onclick="nextPlayerStep()" class="px-6 py-3 rounded-2xl bg-[#2563EB] text-white text-sm font-bold">Ver Micro-Concepto →</button></div>
+              <div class="p-4 rounded-2xl bg-blue-50 border border-blue-200 text-xs sm:text-sm text-blue-900">${escapeHtml(c.exp)}</div>
+              <div class="flex justify-end"><button onclick="nextPlayerStep()" class="px-6 py-3 rounded-2xl bg-[#2563EB] text-white text-sm font-bold">Ir a la Teoría Cambridge →</button></div>
             ` : ''}
           </div>`;
       } else if (step.kind === 'concept') {
         const co = step.unit.concept;
+        const audioEsc = escapeJsAttr(co.audio || '');
         body.innerHTML = `
           <div class="academy-card rounded-3xl p-6 sm:p-8 space-y-6 fade-in">
-            <span class="inline-flex px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-xs font-bold text-[#2563EB]">Fase 2 · Micro-Concepto con Audio</span>
-            <h2 class="text-xl font-extrabold text-[#0F172A]">${co.rule}</h2>
+            <span class="inline-flex px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-xs font-bold text-[#2563EB]">Fase 2 · Micro-Concepto Cambridge con Audio</span>
+            <h2 class="text-xl font-extrabold text-[#0F172A]">${escapeHtml(co.rule)}</h2>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div class="p-4 rounded-2xl bg-rose-50 border border-rose-200"><div class="text-xs font-bold text-rose-700 uppercase mb-1">✕ Evita</div><div class="text-sm font-semibold text-rose-900">${co.wrong}</div></div>
-              <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200"><div class="text-xs font-bold text-emerald-700 uppercase mb-1">✓ Nativo</div><div class="text-sm font-semibold text-emerald-900">${co.right}</div></div>
+              <div class="p-4 rounded-2xl bg-rose-50 border border-rose-200"><div class="text-xs font-bold text-rose-700 uppercase mb-1">✕ Evita</div><div class="text-sm font-semibold text-rose-900">${escapeHtml(co.wrong)}</div></div>
+              <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200"><div class="text-xs font-bold text-emerald-700 uppercase mb-1">✓ Nativo</div><div class="text-sm font-semibold text-emerald-900">${escapeHtml(co.right)}</div></div>
             </div>
             <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div class="text-sm font-medium text-[#0F172A]">"${co.audio}"</div>
+              <div class="text-sm font-medium text-[#0F172A]">"${escapeHtml(co.audio)}"</div>
               <div class="flex gap-2 shrink-0">
-                <button onclick="playNativeAudio('${co.audio.replace(/'/g, "\\'")}', 'US', 1.0)" class="px-3.5 py-2 rounded-xl bg-[#2563EB] text-white text-xs font-bold">🔊 1.0x</button>
-                <button onclick="playNativeAudio('${co.audio.replace(/'/g, "\\'")}', 'US', 0.8)" class="px-3.5 py-2 rounded-xl bg-white border border-slate-300 text-slate-700 text-xs font-bold">🐢 0.8x</button>
+                <button onclick="playNativeAudio('${audioEsc}', 'US', 1.0)" class="px-3.5 py-2 rounded-xl bg-[#2563EB] text-white text-xs font-bold">🔊 1.0x</button>
+                <button onclick="playNativeAudio('${audioEsc}', 'US', 0.8)" class="px-3.5 py-2 rounded-xl bg-white border border-slate-300 text-slate-700 text-xs font-bold">🐢 0.8x</button>
               </div>
             </div>
-            <div class="flex justify-end"><button onclick="nextPlayerStep()" class="px-6 py-3 rounded-2xl bg-[#2563EB] text-white text-sm font-bold">Ir a Práctica Mezclada →</button></div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <button onclick="openCambridgeClass('${step.unit.id}', 0)" class="px-4 py-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold">👨‍🏫 Abrir Clase Completa con Docente</button>
+              <button onclick="nextPlayerStep()" class="px-6 py-3 rounded-2xl bg-[#2563EB] text-white text-sm font-bold">Ir a Práctica Interactiva →</button>
+            </div>
           </div>`;
       } else if (step.kind === 'practice') {
         const p = step.p;
+        const ps = ensurePracState(p);
+        let badgeLabel = 'Fase 3 · Práctica Interactiva';
+        let interactiveBody = '';
+
+        if (p.type === 'spot_error') {
+          badgeLabel = '🕵️ Toca el Error (Calco Español → Inglés)';
+          interactiveBody = `
+            <div class="space-y-4">
+              <div class="text-xs font-semibold text-slate-500">Paso 1: Toca la palabra incorrecta en la oración:</div>
+              <div class="flex flex-wrap gap-2">
+                ${p.tokens.map((tok, i) => {
+                  const isPicked = ps.pickedWrongIdx === i;
+                  const isRightSpot = i === p.wrongIndex;
+                  let cls = 'bg-white border-slate-200 hover:border-[#2563EB] text-[#0F172A]';
+                  if (player.answered && isRightSpot) cls = 'bg-emerald-100 border-emerald-500 text-emerald-900';
+                  else if (ps.showFixStep && isRightSpot) cls = 'bg-amber-100 border-amber-500 text-amber-900 ring-2 ring-amber-200';
+                  else if (isPicked && !isRightSpot) cls = 'bg-rose-50 border-rose-400 text-rose-800';
+                  return `<button type="button" ${player.answered ? 'disabled' : ''} onclick="pickSpotErrorToken(${i})" class="px-4 py-2.5 rounded-xl border-2 text-sm sm:text-base font-bold transition-all active:scale-95 ${cls}">${escapeHtml(tok)}</button>`;
+                }).join('')}
+              </div>
+              ${ps.showFixStep && !player.answered ? `
+                <div class="p-4 rounded-2xl bg-amber-50/70 border border-amber-200 space-y-2.5 fade-in">
+                  <div class="text-xs font-bold text-amber-900">Paso 2: ¡Bien visto! Ahora elige cómo se dice en inglés real:</div>
+                  <div class="flex flex-wrap gap-2">
+                    ${p.choices.map((ch, ci) => `<button type="button" onclick="pickSpotErrorFix(${ci})" class="px-4 py-2.5 rounded-xl bg-white border-2 border-amber-300 hover:border-[#2563EB] text-sm font-bold text-[#0F172A]">${escapeHtml(ch)}</button>`).join('')}
+                  </div>
+                </div>` : ''}
+            </div>`;
+        } else if (p.type === 'word_order') {
+          badgeLabel = '🧩 Constructor de Oraciones + Voz';
+          const selectedChips = ps.selectedIds.map(id => ps.bank.find(b => b.id === id)).filter(Boolean);
+          interactiveBody = `
+            <div class="space-y-3">
+              <div class="flex items-center justify-between text-xs text-slate-500 font-semibold">
+                <span>Toca las fichas en el orden correcto:</span>
+                <button type="button" onclick="clearPracTokens()" class="text-[#2563EB] font-bold hover:underline">↺ Limpiar</button>
+              </div>
+              <div class="min-h-[60px] p-3 rounded-2xl bg-slate-50 border-2 border-dashed border-slate-300 flex flex-wrap gap-2 items-center">
+                ${selectedChips.length
+                  ? selectedChips.map(ch => `<button type="button" ${player.answered ? 'disabled' : ''} onclick="removePracToken(${ch.id})" class="px-3.5 py-2 rounded-xl bg-[#2563EB] text-white text-sm font-bold">${escapeHtml(ch.text)}</button>`).join('')
+                  : '<span class="text-xs text-slate-400 italic">Toca palabras abajo...</span>'}
+              </div>
+              <div class="flex flex-wrap gap-2">
+                ${ps.bank.map(ch => {
+                  const used = ps.selectedIds.includes(ch.id);
+                  return `<button type="button" ${used || player.answered ? 'disabled' : ''} onclick="pickPracToken(${ch.id})" class="px-3.5 py-2.5 rounded-xl border-2 text-sm font-bold transition-all active:scale-95 ${used ? 'bg-slate-100 border-slate-100 text-slate-300' : 'bg-white border-slate-200 hover:border-[#2563EB] text-[#0F172A] shadow-sm'}">${escapeHtml(ch.text)}</button>`;
+                }).join('')}
+              </div>
+              ${!player.answered ? `
+                <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
+                  <button type="button" onclick="recordWordOrderVoice()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700">🎙️ O dilo con tu voz</button>
+                  <button type="button" onclick="checkWordOrderPractice()" class="px-6 py-3 rounded-2xl bg-[#2563EB] hover:bg-blue-700 text-white text-sm font-bold">Comprobar ✓</button>
+                </div>` : ''}
+            </div>`;
+        } else if (p.type === 'listen_decode') {
+          badgeLabel = '🎧 Decodificador de Audio Nativo';
+          const audioEsc = escapeJsAttr(p.audioEn || '');
+          interactiveBody = `
+            <div class="space-y-4">
+              <div class="p-4 rounded-2xl bg-gradient-to-r from-blue-50 to-indigo-50 border border-blue-200 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex flex-wrap gap-2">
+                  <button type="button" onclick="playNativeAudio('${audioEsc}', 'US', 1.05)" class="px-4 py-2.5 rounded-xl bg-[#2563EB] hover:bg-blue-700 text-white text-xs font-extrabold shadow-sm">🔊 Velocidad Real (1.05x)</button>
+                  <button type="button" onclick="playNativeAudio('${audioEsc}', 'US', 0.78)" class="px-4 py-2.5 rounded-xl bg-white border border-blue-200 hover:bg-blue-50 text-[#2563EB] text-xs font-bold">🐢 Lento (0.78x)</button>
+                </div>
+                <span class="text-[11px] font-semibold text-indigo-700">Sin texto hasta responder</span>
+              </div>
+              <div class="space-y-2.5">
+                ${p.options.map((o, i) => `
+                  <button type="button" onclick="answerPracticeMCQ(${i})" ${player.answered ? 'disabled' : ''} class="w-full text-left p-4 rounded-2xl border-2 text-sm font-semibold transition-all ${player.answered ? (i === p.correct ? 'bg-emerald-50 border-emerald-400 text-emerald-900' : 'bg-slate-50 border-slate-200 text-slate-400') : 'bg-white border-slate-200 hover:border-[#2563EB]'}">${escapeHtml(o)}</button>`).join('')}
+              </div>
+              ${player.answered ? `<div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 text-xs space-y-1"><div><strong>Transcripción real:</strong> "${escapeHtml(p.audioEn)}"</div><div class="text-indigo-700 font-semibold">💡 ${escapeHtml(p.fastHint || '')}</div></div>` : ''}
+            </div>`;
+        } else if (p.type === 'shadow_speak') {
+          badgeLabel = '🎙️ Shadowing Evaluado por Voz';
+          const targetEsc = escapeJsAttr(p.targetEn || '');
+          interactiveBody = `
+            <div class="space-y-4">
+              <div class="p-4 rounded-2xl bg-slate-50 border-l-4 border-[#2563EB] space-y-1.5">
+                <div class="text-base sm:text-lg font-extrabold text-[#0F172A]">"${escapeHtml(p.targetEn)}"</div>
+                <div class="text-xs text-slate-500">🇪🇸 ${escapeHtml(p.translationEs || '')}</div>
+                <div class="text-xs text-emerald-700 font-semibold">⚡ ${escapeHtml(p.connectedTipEs || '')}</div>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" onclick="playNativeAudio('${targetEsc}', 'US', 1.0)" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">🔊 Escuchar Modelo</button>
+                <button type="button" onclick="playNativeAudio('${targetEsc}', 'US', 0.78)" class="px-4 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-700 text-xs font-bold">🐢 Lento</button>
+                <button type="button" id="btn-shadow-mic" onclick="recordShadowPractice()" class="px-5 py-2.5 rounded-xl bg-[#2563EB] hover:bg-blue-700 text-white text-xs font-extrabold shadow-sm">🎙️ Hablar y Medir</button>
+              </div>
+              ${ps.pct !== null ? `
+                <div class="p-4 rounded-2xl border ${ps.pct >= 65 ? 'bg-emerald-50 border-emerald-200' : 'bg-amber-50 border-amber-200'} space-y-2">
+                  <div class="flex items-center justify-between text-xs font-extrabold">
+                    <span>${ps.pct >= 65 ? '🔥 ¡Excelente pronunciación!' : '💪 Buen intento, ¡puedes repetirlo!'}</span>
+                    <span class="text-base">${ps.pct}%</span>
+                  </div>
+                  <div class="text-sm leading-relaxed">${ps.htmlDiff}</div>
+                  <div class="text-[11px] text-slate-600">Escuché: "${escapeHtml(ps.transcript)}"</div>
+                </div>` : ''}
+              ${!player.answered ? `
+                <div class="flex justify-end">
+                  <button type="button" onclick="completeShadowFallback()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700">✅ Ya lo repetí en voz alta →</button>
+                </div>` : ''}
+            </div>`;
+        } else if (p.type === 'mcq') {
+          interactiveBody = `
+            <div class="space-y-2.5">
+              ${p.options.map((o, i) => `
+                <button type="button" onclick="answerPracticeMCQ(${i})" ${player.answered ? 'disabled' : ''} class="w-full text-left p-4 rounded-2xl border-2 text-sm font-semibold transition-all ${player.answered ? (i === p.correct ? 'bg-emerald-50 border-emerald-400 text-emerald-900' : 'bg-slate-50 border-slate-200 text-slate-400') : 'bg-white border-slate-200 hover:border-[#2563EB]'}">${escapeHtml(o)}</button>`).join('')}
+            </div>`;
+        } else {
+          interactiveBody = `<input id="prac-txt" type="text" ${player.answered ? 'disabled' : ''} onkeydown="if(event.key==='Enter') answerPracticeText()" placeholder="Escribe tu respuesta en inglés..." class="w-full bg-white border-2 border-slate-300 focus:border-[#2563EB] rounded-2xl px-4 py-3.5 text-sm text-[#0F172A] focus:outline-none" />`;
+        }
+
         body.innerHTML = `
-          <div class="academy-card rounded-3xl p-6 sm:p-8 space-y-6 fade-in">
-            <span class="inline-flex px-3 py-1 rounded-full bg-indigo-50 border border-indigo-200 text-xs font-bold text-indigo-700">Fase 3 · Práctica Mezclada</span>
-            <h2 class="text-xl font-extrabold text-[#0F172A]">${p.prompt}</h2>
-            ${player.hintLevel >= 1 ? `<div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-800"><strong>Pista:</strong> ${p.hint1}</div>` : ''}
-            ${p.type === 'mcq' ? `<div class="space-y-2.5">${p.options.map((o, i) => `
-              <button onclick="answerPracticeMCQ(${i})" ${player.answered ? 'disabled' : ''} class="w-full text-left p-4 rounded-2xl border text-sm font-semibold ${player.answered ? (i === p.correct ? 'bg-emerald-50 border-emerald-400 text-emerald-900' : 'bg-slate-50 border-slate-200 text-slate-400') : 'bg-white border-slate-200 hover:border-[#2563EB]'}">${o}</button>`).join('')}</div>`
-            : `<input id="prac-txt" type="text" ${player.answered ? 'disabled' : ''} onkeydown="if(event.key==='Enter') answerPracticeText()" placeholder="Escribe tu respuesta en inglés..." class="w-full bg-white border border-slate-300 focus:border-[#2563EB] rounded-2xl px-4 py-3.5 text-sm text-[#0F172A] focus:outline-none" />`}
+          <div class="academy-card rounded-3xl p-5 sm:p-8 space-y-5 fade-in">
+            <span class="inline-flex px-3 py-1 rounded-full bg-indigo-50 border border-indigo-200 text-xs font-bold text-indigo-700">${badgeLabel}</span>
+            <h2 class="text-lg sm:text-xl font-extrabold text-[#0F172A] leading-snug">${escapeHtml(p.prompt || p.promptEs || 'Repite en voz alta imitando el ritmo nativo:')}</h2>
+            ${player.hintLevel >= 1 ? `<div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-800"><strong>💡 Pista:</strong> ${escapeHtml(p.hint1 || '')}</div>` : ''}
+            ${interactiveBody}
             ${player.answered ? `
               <div class="p-4 rounded-2xl border text-sm ${player.feedback.ok ? 'bg-emerald-50 border-emerald-200 text-emerald-900' : 'bg-rose-50 border-rose-200 text-rose-900'}">
                 <div class="font-bold mb-1">${player.feedback.title}</div>
-                <p class="text-xs sm:text-sm">${player.feedback.text}</p>
+                <p class="text-xs sm:text-sm">${escapeHtml(player.feedback.text || '')}</p>
               </div>
-              <div class="flex justify-end"><button onclick="nextPlayerStep()" class="px-6 py-3 rounded-2xl bg-[#2563EB] text-white text-sm font-bold">Continuar →</button></div>
+              <div class="flex justify-end"><button type="button" onclick="nextPlayerStep()" class="px-6 py-3 rounded-2xl bg-[#2563EB] hover:bg-blue-700 text-white text-sm font-bold">Continuar →</button></div>
             ` : `
-              <div class="flex items-center justify-between pt-2">
-                <button onclick="player.hintLevel=1;renderPlayerStep()" ${player.hintLevel >= 1 ? 'disabled' : ''} class="px-4 py-2.5 rounded-xl bg-amber-50 border border-amber-200 text-xs font-bold text-amber-800 disabled:opacity-40">💡 Pista Mínima</button>
-                ${p.type === 'text' ? `<button onclick="answerPracticeText()" class="px-6 py-3 rounded-2xl bg-[#2563EB] text-white text-sm font-bold">Comprobar</button>` : ''}
+              <div class="flex items-center justify-between pt-1">
+                <button type="button" onclick="player.hintLevel=1;renderPlayerStep()" ${player.hintLevel >= 1 ? 'disabled' : ''} class="px-4 py-2.5 rounded-xl bg-amber-50 border border-amber-200 text-xs font-bold text-amber-800 disabled:opacity-40">💡 Pista Mínima</button>
+                ${p.type === 'text' ? `<button type="button" onclick="answerPracticeText()" class="px-6 py-3 rounded-2xl bg-[#2563EB] text-white text-sm font-bold">Comprobar</button>` : ''}
               </div>
             `}
           </div>`;
       } else if (step.kind === 'production') {
         body.innerHTML = `
           <div class="academy-card rounded-3xl p-6 sm:p-8 space-y-6 fade-in">
-            <span class="inline-flex px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-xs font-bold text-emerald-700">Fase 4 · Producción Comunicativa</span>
-            <h2 class="text-xl font-extrabold text-[#0F172A]">${step.unit ? step.unit.production : step.prompt}</h2>
-            <textarea id="prod-input" rows="3" ${player.answered ? 'disabled' : ''} placeholder="Escribe o dicta tu respuesta en inglés..." class="w-full bg-white border border-slate-300 focus:border-[#2563EB] rounded-2xl p-4 text-sm text-[#0F172A] focus:outline-none resize-none"></textarea>
+            <span class="inline-flex px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-xs font-bold text-emerald-700">Fase 4 · Producción Comunicativa (Cambridge Test-2)</span>
+            <h2 class="text-xl font-extrabold text-[#0F172A]">${escapeHtml(step.unit ? step.unit.production : step.prompt)}</h2>
+            <textarea id="prod-input" rows="3" ${player.answered ? 'disabled' : ''} placeholder="Escribe o dicta tu respuesta en inglés..." class="w-full bg-white border-2 border-slate-300 focus:border-[#2563EB] rounded-2xl p-4 text-sm text-[#0F172A] focus:outline-none resize-none"></textarea>
             ${player.answered ? `
               <div class="p-4 rounded-2xl bg-blue-50 border border-blue-200 space-y-2 text-sm">
                 <div class="flex items-center justify-between font-bold text-[#0F172A]">
                   <span>✨ Evaluador Académico</span>
                   <span class="px-2.5 py-0.5 rounded-lg bg-[#2563EB] text-white text-xs">${player.feedback.score}/10</span>
                 </div>
-                <p class="text-xs sm:text-sm text-slate-700">${player.feedback.text}</p>
+                <p class="text-xs sm:text-sm text-slate-700">${escapeHtml(player.feedback.text || '')}</p>
                 <div class="pt-2 border-t border-blue-200/70 flex items-center justify-between gap-2">
-                  <span class="text-xs font-semibold text-emerald-800">Versión nativa: "${player.feedback.native}"</span>
-                  <button onclick="playNativeAudio('${(player.feedback.native || '').replace(/'/g, "\\'")}', 'US', 1.0)" class="px-3 py-1.5 rounded-lg bg-white border border-blue-200 text-xs font-bold text-[#2563EB] shrink-0">🔊 Escuchar</button>
+                  <span class="text-xs font-semibold text-emerald-800">Versión nativa: "${escapeHtml(player.feedback.native || '')}"</span>
+                  <button onclick="playNativeAudio('${escapeJsAttr(player.feedback.native || '')}', 'US', 1.0)" class="px-3 py-1.5 rounded-lg bg-white border border-blue-200 text-xs font-bold text-[#2563EB] shrink-0">🔊 Escuchar</button>
                 </div>
               </div>
-              <div class="flex justify-end"><button onclick="nextPlayerStep()" class="px-6 py-3 rounded-2xl bg-[#2563EB] text-white text-sm font-bold">Finalizar Sesión →</button></div>
+              <div class="flex justify-end"><button onclick="nextPlayerStep()" class="px-6 py-3 rounded-2xl bg-[#2563EB] text-white text-sm font-bold">Finalizar y Ver Resumen →</button></div>
             ` : `
               <div class="flex items-center justify-between gap-2">
                 <button onclick="dictateToField('prod-input')" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700">🎙️ Dictar por voz</button>
@@ -2789,17 +3237,46 @@
       } else if (step.kind === 'wrapup') {
         const mins = Math.max(1, Math.round((Date.now() - player.startTime) / 60000));
         const xpEarned = 40 + player.correctCount * 10;
+        const accPct = player.totalGraded > 0 ? Math.round((player.correctCount / player.totalGraded) * 100) : 100;
+        if (!player.lastSummary) {
+          const u = step.unit;
+          player.lastSummary = saveSessionSummary({
+            type: u ? 'Práctica Interactiva Cambridge' : 'Repaso Activo 2-5-10-17',
+            cefr: u ? u.cefr : state.profile.cefrLevel,
+            unitCode: u ? u.code : 'SRS',
+            unitTitle: u ? u.title : 'Repaso de Errores 2-5-10-17',
+            sublevel: u ? `${u.code}.1–.2` : 'Ciclo 2-5-10-17',
+            durationMin: mins,
+            accuracyPct: accPct,
+            keyRuleEs: u?.cambridgeTheory?.meaningEs || 'Refuerzo espaciado para eliminar calcos del español y automatizar inglés real.',
+            connectedSpeechTip: u?.cambridgeTheory?.pronunciation?.connectedSpeechTitle || 'Escucha y repite en voz alta cada corrección.',
+            chunks: u?.cambridgeTheory?.lexicalChunks?.slice(0, 3).map(c => c.en) || [],
+            mistakesSaved: player.mistakesSaved || [],
+            nextActionEs: u ? `Practica 5 min en TikTok Lab o conversa con Alex/Claire sobre "${u.title}".` : 'Avanza a tu siguiente Unidad Cambridge en Mi Ruta.'
+          });
+        }
+        const sum = player.lastSummary;
         body.innerHTML = `
-          <div class="academy-card rounded-3xl p-8 text-center space-y-5 fade-in">
+          <div class="academy-card rounded-3xl p-6 sm:p-8 text-center space-y-5 fade-in">
             <div class="w-16 h-16 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-3xl mx-auto">🎉</div>
             <h2 class="text-2xl font-extrabold text-[#0F172A]">¡Sesión Completada!</h2>
-            <p class="text-sm text-slate-500 max-w-md mx-auto">Tus métricas de hoy ya se guardaron en tu historial diario y están disponibles para tu Tutor Nativo en Vivo.</p>
-            <div class="grid grid-cols-3 gap-3 max-w-md mx-auto pt-2">
-              <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200"><div class="text-xs text-slate-500">Tiempo</div><div class="text-lg font-extrabold text-[#0F172A]">${mins} min</div></div>
-              <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200"><div class="text-xs text-slate-500">XP Ganados</div><div class="text-lg font-extrabold text-[#2563EB]">+${xpEarned}</div></div>
-              <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200"><div class="text-xs text-slate-500">Racha</div><div class="text-lg font-extrabold text-amber-600">🔥 ${state.curriculum.streak}d</div></div>
+            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-xs font-bold text-emerald-700">
+              📓 Resumen guardado automáticamente en tu Cuaderno
             </div>
-            <button onclick="finishUnifiedSession(${xpEarned}, '${step.unit ? step.unit.id : ''}')" class="px-8 py-3.5 rounded-2xl bg-[#0F172A] hover:bg-slate-800 text-white font-bold text-sm">Volver a Mi Ruta</button>
+            <div class="grid grid-cols-3 gap-3 max-w-md mx-auto">
+              <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200"><div class="text-xs text-slate-500">Tiempo</div><div class="text-lg font-extrabold text-[#0F172A]">${mins} min</div></div>
+              <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200"><div class="text-xs text-slate-500">Precisión</div><div class="text-lg font-extrabold text-[#2563EB]">${accPct}%</div></div>
+              <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200"><div class="text-xs text-slate-500">XP</div><div class="text-lg font-extrabold text-amber-600">+${xpEarned}</div></div>
+            </div>
+            <div class="text-left p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5 text-xs">
+              <div class="font-extrabold text-[#0F172A]">📌 Idea clave: ${escapeHtml(sum.unitCode)} — ${escapeHtml(sum.unitTitle)}</div>
+              <p class="text-slate-600">${escapeHtml(sum.keyRuleEs)}</p>
+              ${sum.chunks?.length ? `<div class="pt-1 text-emerald-800 font-semibold">Chunks: ${sum.chunks.map(c => `"${escapeHtml(c)}"`).join(' · ')}</div>` : ''}
+            </div>
+            <div class="flex flex-wrap justify-center gap-2.5">
+              <button onclick="downloadSummaryMarkdown('${sum.id}')" class="px-5 py-3 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 font-bold text-xs sm:text-sm">⬇ Descargar Resumen (.md)</button>
+              <button onclick="finishUnifiedSession(${xpEarned}, '${step.unit ? step.unit.id : ''}')" class="px-8 py-3 rounded-2xl bg-[#0F172A] hover:bg-slate-800 text-white font-bold text-sm">Volver a Mi Ruta</button>
+            </div>
           </div>`;
       }
     }
@@ -2813,9 +3290,9 @@
         ok = parseInt(sel.value, 10) === q.correct;
         score = ok ? 1 : 0;
       } else if (q.type === 'text') {
-        const val = (document.getElementById('pl-txt')?.value || '').trim().toLowerCase();
+        const val = (document.getElementById('pl-txt')?.value || '').trim();
         if (!val) return showToast('Escribe tu respuesta.', 'warning');
-        ok = q.accepted.includes(val);
+        ok = isEnglishMatch(val, q.accepted);
         score = ok ? 1 : 0;
       } else {
         const val = (document.getElementById('pl-writing')?.value || '').trim();
@@ -2906,16 +3383,230 @@
       renderPlayerStep();
     };
 
-    window.answerPracticeText = function() {
+    window.setSrsMode = function(mode) {
+      if (!player.srsState) return;
+      player.srsState.mode = mode;
+      renderPlayerStep();
+    };
+    window.pickSrsToken = function(id) {
+      if (!player.srsState || player.answered) return;
+      if (!player.srsState.selectedIds.includes(id)) {
+        player.srsState.selectedIds.push(id);
+        renderPlayerStep();
+      }
+    };
+    window.removeSrsToken = function(id) {
+      if (!player.srsState || player.answered) return;
+      player.srsState.selectedIds = player.srsState.selectedIds.filter(x => x !== id);
+      renderPlayerStep();
+    };
+    window.clearSrsTokens = function() {
+      if (!player.srsState || player.answered) return;
+      player.srsState.selectedIds = [];
+      renderPlayerStep();
+    };
+    window.recordSrsVoice = function() {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) return showToast('Tu navegador no soporta micrófono aquí. Usa Armar o Escribir.', 'warning');
+      const it = player.steps[player.idx]?.item;
+      if (!it) return;
+      const btn = document.getElementById('btn-srs-mic');
+      if (btn) btn.textContent = '🔴 Escuchando... habla ahora';
+      const rec = new SR();
+      rec.lang = 'en-US';
+      rec.onresult = (e) => {
+        const spoken = e.results[0][0].transcript || '';
+        const ss = ensureSrsState(it);
+        ss.voiceTranscript = spoken;
+        const m = computeSpeechMatch(spoken, it.correctAnswer);
+        ss.voicePct = m.pct;
+        renderPlayerStep();
+      };
+      rec.onerror = () => { showToast('No se detectó audio. Reintenta.', 'warning'); renderPlayerStep(); };
+      rec.onend = () => { const b = document.getElementById('btn-srs-mic'); if (b) b.textContent = '🎙️ Hablar la frase correcta'; };
+      rec.start();
+    };
+    window.checkSrsInteractive = function() {
       const step = player.steps[player.idx];
-      const p = step.p;
-      const val = (document.getElementById('prac-txt')?.value || '').trim().toLowerCase();
-      if (!val) return showToast('Escribe tu respuesta.', 'warning');
-      const ok = p.accepted.includes(val);
+      const it = step?.item;
+      if (!it) return;
+      const ss = ensureSrsState(it);
+      let userText = '';
+      if (ss.mode === 'build') {
+        userText = ss.selectedIds.map(id => ss.bank.find(b => b.id === id)?.text).filter(Boolean).join(' ').trim();
+        if (!userText) return showToast('Toca las palabras para armar la frase corregida.', 'warning');
+      } else if (ss.mode === 'voice') {
+        userText = (ss.voiceTranscript || '').trim();
+        if (!userText) return showToast('Primero toca el micrófono y di la frase.', 'warning');
+      } else {
+        userText = (document.getElementById('srs-type-input')?.value || ss.typedVal || '').trim();
+        if (!userText) return showToast('Escribe la frase corregida primero.', 'warning');
+      }
+      const matchExact = isEnglishMatch(userText, [it.correctAnswer]);
+      const speechPct = computeSpeechMatch(userText, it.correctAnswer).pct;
+      const ok = ss.mode === 'voice' ? (matchExact || speechPct >= 75) : matchExact;
+      player.answered = true;
+      player.feedback = { ok, userText };
+      if (!ok && Array.isArray(player.mistakesSaved)) player.mistakesSaved.push(it.correctAnswer);
+      playNativeAudio(it.correctAnswer, 'US', 0.96);
+      renderPlayerStep();
+    };
+    window.revealSrsAnswer = function() {
+      const it = player.steps[player.idx]?.item;
+      if (!it) return;
+      player.answered = true;
+      player.feedback = { ok: false, userText: '(Mostrada para repaso)' };
+      if (Array.isArray(player.mistakesSaved)) player.mistakesSaved.push(it.correctAnswer);
+      playNativeAudio(it.correctAnswer, 'US', 0.96);
+      renderPlayerStep();
+    };
+
+    window.pickSpotErrorToken = function(idx) {
+      const p = player.steps[player.idx]?.p;
+      if (!p || player.answered) return;
+      const ps = ensurePracState(p);
+      ps.pickedWrongIdx = idx;
+      if (idx === p.wrongIndex) {
+        ps.showFixStep = true;
+        showToast('¡Ojo clínico! Ahora elige la forma correcta.', 'success');
+      } else {
+        showToast('Esa palabra está bien. Busca el calco del español.', 'warning');
+      }
+      renderPlayerStep();
+    };
+    window.pickSpotErrorFix = function(choiceIdx) {
+      const step = player.steps[player.idx];
+      const p = step?.p;
+      if (!p || player.answered) return;
+      const chosen = p.choices[choiceIdx];
+      const ok = chosen === p.correctChoice;
       player.answered = true;
       player.totalGraded++;
       if (ok) player.correctCount++;
-      else addErrorToBank({ prompt: p.prompt, userMistake: val, correctAnswer: p.display, category: SKILL_LABELS[p.skill] || 'Lección', l1TrapTag: step.unit?.trap || 'preposiciones_calco', explanationEs: p.exp });
+      else {
+        addErrorToBank({ prompt: p.prompt, userMistake: p.tokens.join(' '), correctAnswer: p.tokens.map((t, i) => i === p.wrongIndex ? p.correctChoice : t).join(' ').replace('(quitar "am") ', '').replace('(quitar "am")', ''), category: SKILL_LABELS[p.skill] || 'Detección', l1TrapTag: step.unit?.trap || 'preposiciones_calco', explanationEs: p.exp });
+        if (Array.isArray(player.mistakesSaved)) player.mistakesSaved.push(p.tokens.join(' '));
+      }
+      recordDailyMetrics({ exTotal: 1, exCorrect: ok ? 1 : 0, skill: p.skill || 'errorDetection', skillOk: ok, l1Trap: !ok ? (step.unit?.trap || 'none') : null });
+      player.feedback = { ok, title: ok ? '✓ ¡Exacto! Error corregido.' : '✕ Guardado en Día 2 (2-5-10-17)', text: p.exp };
+      renderPlayerStep();
+    };
+    window.pickPracToken = function(id) {
+      if (!player.pracState || player.answered) return;
+      if (!player.pracState.selectedIds.includes(id)) {
+        player.pracState.selectedIds.push(id);
+        renderPlayerStep();
+      }
+    };
+    window.removePracToken = function(id) {
+      if (!player.pracState || player.answered) return;
+      player.pracState.selectedIds = player.pracState.selectedIds.filter(x => x !== id);
+      renderPlayerStep();
+    };
+    window.clearPracTokens = function() {
+      if (!player.pracState || player.answered) return;
+      player.pracState.selectedIds = [];
+      renderPlayerStep();
+    };
+    window.recordWordOrderVoice = function() {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) return showToast('Tu navegador no soporta micrófono aquí.', 'warning');
+      const step = player.steps[player.idx];
+      const p = step?.p;
+      if (!p) return;
+      showToast('Escuchando... dilo en inglés.', 'info');
+      const rec = new SR();
+      rec.lang = 'en-US';
+      rec.onresult = (e) => {
+        const spoken = e.results[0][0].transcript || '';
+        const pct = computeSpeechMatch(spoken, p.targetEn).pct;
+        const ok = isEnglishMatch(spoken, [p.targetEn]) || pct >= 75;
+        player.answered = true;
+        player.totalGraded++;
+        if (ok) player.correctCount++;
+        recordDailyMetrics({ exTotal: 1, exCorrect: ok ? 1 : 0, skill: 'speaking', skillOk: ok });
+        player.feedback = { ok, title: ok ? `✓ ¡Excelente por voz! (${pct}%)` : `✕ Escuché: "${spoken}" (${pct}%)`, text: `${p.exp} (Objetivo: "${p.targetEn}")` };
+        playNativeAudio(p.targetEn, 'US', 0.96);
+        renderPlayerStep();
+      };
+      rec.onerror = () => showToast('No pude captar audio. Intenta tocando las fichas.', 'warning');
+      rec.start();
+    };
+    window.checkWordOrderPractice = function() {
+      const step = player.steps[player.idx];
+      const p = step?.p;
+      if (!p) return;
+      const ps = ensurePracState(p);
+      const built = ps.selectedIds.map(id => ps.bank.find(b => b.id === id)?.text).filter(Boolean).join(' ').trim();
+      if (!built) return showToast('Arma la frase tocando las palabras.', 'warning');
+      const ok = isEnglishMatch(built, [p.targetEn]);
+      player.answered = true;
+      player.totalGraded++;
+      if (ok) player.correctCount++;
+      else {
+        addErrorToBank({ prompt: p.promptEs, userMistake: built, correctAnswer: p.targetEn, category: SKILL_LABELS[p.skill] || 'Gramática', l1TrapTag: step.unit?.trap || 'orden_adjetivos', explanationEs: p.exp });
+        if (Array.isArray(player.mistakesSaved)) player.mistakesSaved.push(p.targetEn);
+      }
+      recordDailyMetrics({ exTotal: 1, exCorrect: ok ? 1 : 0, skill: p.skill || 'grammar', skillOk: ok, l1Trap: !ok ? (step.unit?.trap || 'none') : null });
+      player.feedback = { ok, title: ok ? '✓ ¡Frase perfecta!' : '✕ Guardado en Día 2 (2-5-10-17)', text: `${p.exp} (Modelo: "${p.targetEn}")` };
+      playNativeAudio(p.targetEn, 'US', 0.96);
+      renderPlayerStep();
+    };
+    window.recordShadowPractice = function() {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) return showToast('Tu navegador no soporta micrófono aquí. Usa el botón "Ya lo repetí".', 'warning');
+      const step = player.steps[player.idx];
+      const p = step?.p;
+      if (!p) return;
+      const btn = document.getElementById('btn-shadow-mic');
+      if (btn) btn.textContent = '🔴 Escuchando... habla ahora';
+      const rec = new SR();
+      rec.lang = 'en-US';
+      rec.onresult = (e) => {
+        const spoken = e.results[0][0].transcript || '';
+        const res = computeSpeechMatch(spoken, p.targetEn);
+        const ps = ensurePracState(p);
+        ps.transcript = spoken;
+        ps.pct = res.pct;
+        ps.htmlDiff = res.htmlDiff;
+        const ok = res.pct >= 65;
+        recordDailyMetrics({ exTotal: 1, exCorrect: ok ? 1 : 0, liveTurns: 1, speakAcc: res.pct, speakNat: Math.min(100, res.pct + 4), skill: 'speaking', skillOk: ok });
+        if (ok && !player.answered) {
+          player.answered = true;
+          player.totalGraded++;
+          player.correctCount++;
+          player.feedback = { ok: true, title: `🔥 ¡Excelente Shadowing! (${res.pct}%)`, text: p.connectedTipEs || 'Sigue manteniendo ese ritmo natural.' };
+        }
+        renderPlayerStep();
+      };
+      rec.onerror = () => { showToast('No se detectó audio. Intenta de nuevo.', 'warning'); renderPlayerStep(); };
+      rec.onend = () => { const b = document.getElementById('btn-shadow-mic'); if (b) b.textContent = '🎙️ Hablar y Medir'; };
+      rec.start();
+    };
+    window.completeShadowFallback = function() {
+      const p = player.steps[player.idx]?.p;
+      if (!p) return;
+      player.answered = true;
+      player.totalGraded++;
+      player.correctCount++;
+      recordDailyMetrics({ exTotal: 1, exCorrect: 1, liveTurns: 1, speakAcc: 78, speakNat: 76, skill: 'speaking', skillOk: true });
+      player.feedback = { ok: true, title: '✓ ¡Shadowing completado!', text: p.connectedTipEs || 'Hablar en voz alta es lo que más acelera tu fluidez.' };
+      renderPlayerStep();
+    };
+
+    window.answerPracticeText = function() {
+      const step = player.steps[player.idx];
+      const p = step.p;
+      const val = (document.getElementById('prac-txt')?.value || '').trim();
+      if (!val) return showToast('Escribe tu respuesta.', 'warning');
+      const ok = isEnglishMatch(val, p.accepted);
+      player.answered = true;
+      player.totalGraded++;
+      if (ok) player.correctCount++;
+      else {
+        addErrorToBank({ prompt: p.prompt, userMistake: val, correctAnswer: p.display, category: SKILL_LABELS[p.skill] || 'Lección', l1TrapTag: step.unit?.trap || 'preposiciones_calco', explanationEs: p.exp });
+        if (Array.isArray(player.mistakesSaved)) player.mistakesSaved.push(p.display);
+      }
       recordDailyMetrics({ exTotal: 1, exCorrect: ok ? 1 : 0, skill: p.skill || 'errorDetection', skillOk: ok, l1Trap: !ok ? (step.unit?.trap || 'none') : null });
       player.feedback = { ok, title: ok ? '✓ ¡Exacto!' : '✕ Guardado en Día 2 (2-5-10-17)', text: `${p.exp} (Referencia: ${p.display})` };
       renderPlayerStep();
@@ -2949,6 +3640,7 @@
 
     window.nextPlayerStep = function() {
       player.idx++; player.hintLevel = 0; player.answered = false; player.feedback = null;
+      player.srsState = null; player.pracState = null;
       renderPlayerStep();
     };
 
@@ -2975,9 +3667,521 @@
     };
 
     /* -----------------------------------------------------------
-       12. SECTION 2: EN VIVO & CULTURA
+       11B. CAMBRIDGE INTERACTIVE CLASSROOM (GEMINI TEACHER) + SUMMARIES
+    ----------------------------------------------------------- */
+    let ccState = { unitId: 'u1', subIdx: 0, board: 0, ccqAnswers: {}, shadowRes: null, teacherChat: [], startTime: 0 };
+
+    function saveSessionSummary(obj) {
+      if (!Array.isArray(state.sessionSummaries)) state.sessionSummaries = [];
+      const now = new Date();
+      const summary = {
+        id: 'sum-' + Date.now() + '-' + Math.random().toString(36).slice(2, 5),
+        date: TODAY_ISO(),
+        time: now.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' }),
+        type: obj.type || 'Sesión Vantage',
+        cefr: obj.cefr || state.profile.cefrLevel,
+        unitCode: obj.unitCode || '',
+        unitTitle: obj.unitTitle || '',
+        sublevel: obj.sublevel || '',
+        durationMin: obj.durationMin || 5,
+        accuracyPct: obj.accuracyPct ?? null,
+        keyRuleEs: obj.keyRuleEs || '',
+        connectedSpeechTip: obj.connectedSpeechTip || '',
+        chunks: Array.isArray(obj.chunks) ? obj.chunks : [],
+        teacherQuestions: Array.isArray(obj.teacherQuestions) ? obj.teacherQuestions : [],
+        mistakesSaved: Array.isArray(obj.mistakesSaved) ? obj.mistakesSaved : [],
+        nextActionEs: obj.nextActionEs || 'Continúa con tu siguiente paso diario en Vantage English.'
+      };
+      state.sessionSummaries.unshift(summary);
+      if (state.sessionSummaries.length > 60) state.sessionSummaries.pop();
+      saveState();
+      return summary;
+    }
+
+    function formatSummaryMarkdown(s) {
+      return [
+        `# ${s.type} — ${s.unitCode ? s.unitCode + ' · ' : ''}${s.unitTitle}`,
+        `- **Fecha:** ${s.date} ${s.time}`,
+        `- **Nivel MCER:** ${s.cefr}${s.sublevel ? ` (${s.sublevel})` : ''}`,
+        `- **Duración:** ${s.durationMin} min${s.accuracyPct !== null ? ` · **Precisión:** ${s.accuracyPct}%` : ''}`,
+        '',
+        '## Idea Clave (Cambridge MFP)',
+        s.keyRuleEs || '—',
+        '',
+        '## Pronunciación & Connected Speech',
+        s.connectedSpeechTip || '—',
+        '',
+        '## Chunks Léxicos para Hablar',
+        ...(s.chunks?.length ? s.chunks.map(c => `- ${c}`) : ['- (Sin chunks registrados)']),
+        '',
+        ...(s.teacherQuestions?.length ? ['## Dudas Resueltas con el Docente Gemini', ...s.teacherQuestions.map(q => `- ${q}`), ''] : []),
+        ...(s.mistakesSaved?.length ? ['## Puntos Guardados al 2-5-10-17', ...s.mistakesSaved.map(m => `- ${m}`), ''] : []),
+        '## Siguiente Paso Recomendado',
+        s.nextActionEs || 'Sigue tu rutina de 3 pasos diarios.'
+      ].join('\n');
+    }
+
+    window.downloadSummaryMarkdown = function(sumId) {
+      const s = (state.sessionSummaries || []).find(x => x.id === sumId);
+      if (!s) return showToast('Resumen no encontrado.', 'warning');
+      const blob = new Blob([formatSummaryMarkdown(s)], { type: 'text/markdown;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `vantage-resumen-${s.date}-${(s.unitCode || 'sesion').toLowerCase()}.md`;
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      showToast('Resumen descargado en Markdown (.md).', 'success');
+    };
+
+    window.exportAllSummariesMarkdown = function() {
+      const list = state.sessionSummaries || [];
+      if (!list.length) return showToast('Aún no tienes resúmenes guardados. Completa una clase o sesión.', 'info');
+      const content = `# Cuaderno de Resúmenes — Vantage English (${getActiveAccount().displayName})\n\n` + list.map(formatSummaryMarkdown).join('\n\n---\n\n');
+      const blob = new Blob([content], { type: 'text/markdown;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `vantage-cuaderno-resumenes-${TODAY_ISO()}.md`;
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      showToast('Cuaderno completo descargado.', 'success');
+    };
+
+    function renderSummariesListInto(containerId, limit = 20) {
+      const el = document.getElementById(containerId);
+      if (!el) return;
+      const list = (state.sessionSummaries || []).slice(0, limit);
+      if (!list.length) {
+        el.innerHTML = `<div class="p-6 rounded-2xl bg-slate-50 border border-dashed border-slate-200 text-center text-xs text-slate-500">Aún no hay resúmenes guardados. Termina una <strong>Clase Teórica Cambridge</strong>, una <strong>Práctica Interactiva</strong> o una <strong>Sesión En Vivo</strong> y aparecerá aquí automáticamente.</div>`;
+        return;
+      }
+      el.innerHTML = list.map(s => `
+        <details class="p-4 rounded-2xl bg-slate-50 border border-slate-200/90 space-y-2">
+          <summary class="cursor-pointer flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2 py-0.5 rounded-md bg-white border border-slate-200 text-[10px] font-extrabold text-[#2563EB]">${escapeHtml(s.unitCode || s.cefr)}</span>
+              <span class="text-xs sm:text-sm font-extrabold text-[#0F172A]">${escapeHtml(s.unitTitle || s.type)}</span>
+              <span class="text-[10px] font-semibold text-slate-500">· ${escapeHtml(s.type)}</span>
+            </div>
+            <div class="text-[10px] font-bold text-slate-500">${s.date} ${s.time} · ${s.durationMin}m${s.accuracyPct !== null ? ` · <span class="text-emerald-700">${s.accuracyPct}%</span>` : ''}</div>
+          </summary>
+          <div class="pt-2.5 border-t border-slate-200/80 space-y-2 text-xs text-slate-700">
+            <p><strong>📌 Regla clave:</strong> ${escapeHtml(s.keyRuleEs)}</p>
+            ${s.connectedSpeechTip ? `<p><strong>🎧 Pronunciación:</strong> ${escapeHtml(s.connectedSpeechTip)}</p>` : ''}
+            ${s.chunks?.length ? `<div><strong>💬 Chunks:</strong> ${s.chunks.map(c => `<span class="inline-block mr-1 mb-1 px-2 py-0.5 rounded-md bg-emerald-50 border border-emerald-200 text-emerald-800 font-semibold">${escapeHtml(c)}</span>`).join('')}</div>` : ''}
+            ${s.teacherQuestions?.length ? `<div><strong>👨‍🏫 Dudas con el Docente:</strong><ul class="list-disc pl-4 mt-1 space-y-0.5">${s.teacherQuestions.map(q => `<li>${escapeHtml(q)}</li>`).join('')}</ul></div>` : ''}
+            <p class="text-blue-800"><strong>→ Siguiente paso:</strong> ${escapeHtml(s.nextActionEs)}</p>
+            <div class="flex justify-end pt-1">
+              <button type="button" onclick="downloadSummaryMarkdown('${s.id}')" class="px-3 py-1.5 rounded-lg bg-white border border-slate-300 hover:bg-slate-100 text-[11px] font-bold text-[#0F172A]">⬇ Descargar .md</button>
+            </div>
+          </div>
+        </details>`).join('');
+    }
+
+    window.openSummariesNotebookModal = function() {
+      renderSummariesListInto('summaries-modal-list', 40);
+      const m = document.getElementById('summaries-notebook-modal');
+      if (m) { m.classList.remove('hidden'); m.classList.add('flex'); }
+    };
+    window.closeSummariesNotebookModal = function() {
+      const m = document.getElementById('summaries-notebook-modal');
+      if (m) { m.classList.add('hidden'); m.classList.remove('flex'); }
+    };
+
+    window.launchMonthOralExam = function(monthNum) {
+      const rm = SIX_MONTH_ROADMAP.find(m => m.month === monthNum);
+      if (!rm) return;
+      state.vivoSubtab = 'live';
+      state.live.scenario = 'free';
+      saveState();
+      switchTab('vivo');
+      sendLiveTurn(`Let's do my Month ${rm.month} (${rm.cefr}) Oral Certification Check! ${rm.oralCheckpointPrompt} Please greet me in character and ask me your first question.`);
+    };
+
+    window.openCambridgeClass = function(unitId, subIdx = 0) {
+      const u = ALL_UNITS.find(x => x.id === unitId) || ALL_UNITS[0];
+      ccState = {
+        unitId: u.id,
+        subIdx: Number(subIdx) || 0,
+        board: 0,
+        ccqAnswers: {},
+        shadowRes: null,
+        teacherChat: [{
+          role: 'teacher',
+          textEs: `¡Hola, ${getActiveAccount().displayName}! Soy tu Docente Cambridge para ${u.code}: "${u.title}". Pregúntame cualquier duda por voz o texto y te la explico en español con ejemplos nativos en voz alta.`,
+          textEn: u.cambridgeTheory?.lexicalChunks?.[0]?.en || ''
+        }],
+        startTime: Date.now()
+      };
+      const m = document.getElementById('cambridge-class-modal');
+      if (m) m.classList.remove('hidden');
+      renderCambridgeClass();
+    };
+
+    window.closeCambridgeClass = function() {
+      stopAllAudio();
+      const m = document.getElementById('cambridge-class-modal');
+      if (m) m.classList.add('hidden');
+    };
+
+    window.switchClassBoard = function(boardIdx) {
+      ccState.board = boardIdx;
+      renderCambridgeClass();
+    };
+
+    window.switchClassSublevel = function(sIdx) {
+      ccState.subIdx = sIdx;
+      renderCambridgeClass();
+    };
+
+    window.saveInlineGeminiKey = function() {
+      const inp = document.getElementById('cc-gemini-key-inp');
+      const val = (inp?.value || '').trim();
+      if (!val) return showToast('Pega tu Gemini API Key primero.', 'warning');
+      try { localStorage.setItem(STANDALONE_KEY_STORAGE, val); } catch (e) {}
+      showToast('🟢 Gemini API Key guardada solo en tu navegador. Docente HD activo.', 'success');
+      renderCambridgeClass();
+    };
+
+    window.answerCCQ = function(qIdx, optIdx) {
+      const u = ALL_UNITS.find(x => x.id === ccState.unitId) || ALL_UNITS[0];
+      const ccq = u.cambridgeTheory?.ccqs?.[qIdx];
+      if (!ccq) return;
+      const ok = optIdx === ccq.correct;
+      ccState.ccqAnswers[qIdx] = { picked: optIdx, ok };
+      playTeacherVoice((ok ? '¡Correcto! ' : 'Casi. ') + ccq.feedbackEs, '');
+      renderCambridgeClass();
+    };
+
+    window.saveChunkToSRS = function(unitId, chunkIdx) {
+      const u = ALL_UNITS.find(x => x.id === unitId);
+      const ch = u?.cambridgeTheory?.lexicalChunks?.[chunkIdx];
+      if (!ch) return;
+      const ok = addErrorToBank({
+        prompt: `¿Cómo dices de forma natural: "${ch.es}"?`,
+        userMistake: '',
+        correctAnswer: ch.en,
+        category: `${u.code} Chunk`,
+        l1TrapTag: u.trap || 'orden_adjetivos',
+        explanationEs: `Bloque léxico de ${u.code}. Pronunciación: ${ch.phoneticHint || ''}`
+      });
+      showToast(ok ? 'Chunk guardado en tu Banco 2-5-10-17.' : 'Este chunk ya está en tu banco.', ok ? 'success' : 'info');
+    };
+
+    window.recordClassPronunciation = function() {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) return showToast('Tu navegador no soporta micrófono aquí.', 'warning');
+      const u = ALL_UNITS.find(x => x.id === ccState.unitId) || ALL_UNITS[0];
+      const target = u.cambridgeTheory?.pronunciation?.drillSentenceEn || '';
+      const btn = document.getElementById('cc-mic-drill-btn');
+      if (btn) btn.textContent = '🔴 Escuchando...';
+      const rec = new SR();
+      rec.lang = 'en-US';
+      rec.onresult = (e) => {
+        const spoken = e.results[0][0].transcript || '';
+        ccState.shadowRes = { transcript: spoken, ...computeSpeechMatch(spoken, target) };
+        recordDailyMetrics({ minutes: 1, liveTurns: 1, speakAcc: ccState.shadowRes.pct, speakNat: ccState.shadowRes.pct, skill: 'speaking', skillOk: ccState.shadowRes.pct >= 65 });
+        renderCambridgeClass();
+      };
+      rec.onerror = () => { showToast('No se detectó audio. Intenta de nuevo.', 'warning'); renderCambridgeClass(); };
+      rec.onend = () => { const b = document.getElementById('cc-mic-drill-btn'); if (b) b.textContent = '🎙️ Repetir con el Docente'; };
+      rec.start();
+    };
+
+    window.askTeacherQuick = function(q) {
+      const inp = document.getElementById('cc-teacher-input');
+      if (inp) inp.value = q;
+      askCambridgeTeacher();
+    };
+
+    window.askTeacherVoice = function() {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) return showToast('Tu navegador no soporta micrófono aquí. Escribe tu pregunta.', 'warning');
+      showToast('Escuchando tu pregunta en español o inglés...', 'info');
+      const rec = new SR();
+      rec.lang = 'es-MX';
+      rec.onresult = (e) => {
+        const txt = e.results[0][0].transcript || '';
+        const inp = document.getElementById('cc-teacher-input');
+        if (inp) inp.value = txt;
+        askCambridgeTeacher();
+      };
+      rec.onerror = () => showToast('No pude escucharte. Intenta de nuevo.', 'warning');
+      rec.start();
+    };
+
+    window.askCambridgeTeacher = async function(ev) {
+      if (ev) ev.preventDefault();
+      const inp = document.getElementById('cc-teacher-input');
+      const q = (inp?.value || '').trim();
+      if (!q) return;
+      if (inp) inp.value = '';
+      const u = ALL_UNITS.find(x => x.id === ccState.unitId) || ALL_UNITS[0];
+      const th = u.cambridgeTheory;
+      ccState.teacherChat.push({ role: 'user', textEs: q });
+      ccState.teacherChat.push({ role: 'teacher', textEs: 'Pensando explicación Cambridge...', textEn: '', loading: true });
+      renderCambridgeClass();
+
+      let replyEs = '';
+      let replyEn = th.lexicalChunks?.[0]?.en || '';
+      try {
+        const res = await runVantageEngine(
+          `El alumno (nivel ${u.cefr}, unidad ${u.code}: "${u.title}", subnivel ${u.sublevels?.[ccState.subIdx]?.code || u.code}) pregunta: "${q}".\nContexto de la clase: ${th.meaningEs}\nFórmula: ${th.formFormula}`,
+          'Eres un Docente Senior Cambridge CELTA especializado en hispanohablantes. Responde en máximo 4 líneas muy claras y cálidas en español (replyEs) y añade 1 ejemplo natural en inglés listo para leer en voz alta (replyEn). Devuelve JSON.',
+          { type: 'OBJECT', properties: { replyEs: { type: 'STRING' }, replyEn: { type: 'STRING' } }, required: ['replyEs', 'replyEn'] }
+        );
+        replyEs = res.replyEs;
+        replyEn = res.replyEn;
+      } catch (e) {
+        const low = q.toLowerCase();
+        if (low.includes('fácil') || low.includes('facil') || low.includes('simple')) {
+          replyEs = `En simple: ${th.meaningEs.split('.')[0]}. Recuerda la fórmula: ${th.formFormula}. Compara: evita "${th.l1Contrast.wrong}" y di siempre "${th.l1Contrast.right}".`;
+          replyEn = th.lexicalChunks?.[0]?.en || '';
+        } else if (low.includes('trabajo') || low.includes('ejemplo')) {
+          replyEs = `Aquí tienes ejemplos reales listos para reuniones o mensajes: ${th.lexicalChunks.map(c => `"${c.en}" (${c.es})`).join(' · ')}.`;
+          replyEn = th.lexicalChunks?.[1]?.en || th.lexicalChunks?.[0]?.en || '';
+        } else {
+          replyEs = `Buena pregunta sobre ${u.code}. ${th.l1Contrast.whyEs} Tip hablado: ${th.pronunciation.ipaOrTipEs} (Para respuestas 100% personalizadas con Gemini, conecta tu API Key opcional arriba).`;
+          replyEn = th.pronunciation.drillSentenceEn || '';
+        }
+      }
+
+      ccState.teacherChat.pop();
+      ccState.teacherChat.push({ role: 'teacher', textEs: replyEs, textEn: replyEn });
+      renderCambridgeClass();
+      playTeacherVoice(replyEs, replyEn, 'US');
+    };
+
+    window.finishCambridgeClassAndPractice = function() {
+      const u = ALL_UNITS.find(x => x.id === ccState.unitId) || ALL_UNITS[0];
+      const th = u.cambridgeTheory;
+      const mins = Math.max(2, Math.round((Date.now() - ccState.startTime) / 60000));
+      const userQs = ccState.teacherChat.filter(m => m.role === 'user').map(m => m.textEs);
+      recordDailyMetrics({ minutes: mins, note: `Clase Teórica Cambridge ${u.code} completada` });
+      state.curriculum.xp += 30;
+      const sum = saveSessionSummary({
+        type: 'Clase Teórica Cambridge (MFP)',
+        cefr: u.cefr,
+        unitCode: u.code,
+        unitTitle: u.title,
+        sublevel: u.sublevels?.[ccState.subIdx]?.code || u.code,
+        durationMin: mins,
+        accuracyPct: null,
+        keyRuleEs: th.meaningEs,
+        connectedSpeechTip: th.pronunciation.connectedSpeechTitle + ' — ' + th.pronunciation.spokenFastEn,
+        chunks: th.lexicalChunks.map(c => `${c.en} (${c.es})`),
+        teacherQuestions: userQs,
+        nextActionEs: `Realiza los 5 ejercicios interactivos de ${u.code} para fijar lo aprendido.`
+      });
+      closeCambridgeClass();
+      showToast(`📓 Resumen de ${u.code} guardado (+30 XP). ¡Vamos a practicar!`, 'success');
+      launchUnifiedSession(false, u.id, false);
+    };
+
+    function renderCambridgeClass() {
+      const u = ALL_UNITS.find(x => x.id === ccState.unitId) || ALL_UNITS[0];
+      const th = u.cambridgeTheory;
+      const hasKey = !!getEngineApiKey();
+      const sub = u.sublevels?.[ccState.subIdx] || { code: u.code, title: u.title };
+
+      document.getElementById('cc-header-tag').textContent = `Aula Cambridge CELTA · ${u.code} · MCER ${u.cefr}`;
+      document.getElementById('cc-header-title').textContent = `${sub.code}: ${sub.title}`;
+      const engBadge = document.getElementById('cc-engine-badge');
+      if (engBadge) {
+        engBadge.textContent = hasKey ? '🟢 Gemini Voz HD Activa' : '🟡 Modo Offline + Voz Navegador';
+        engBadge.className = hasKey
+          ? 'hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-[10px] font-bold text-emerald-700'
+          : 'hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-50 border border-amber-200 text-[10px] font-bold text-amber-800';
+      }
+
+      document.getElementById('cc-teacher-bar').innerHTML = `
+        <div class="academy-card rounded-3xl p-4 sm:p-5 bg-gradient-to-r from-blue-50/70 via-white to-emerald-50/50 space-y-3">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#2563EB] to-[#0F172A] text-white flex items-center justify-center text-2xl shrink-0 shadow-md">👨‍🏫</div>
+              <div>
+                <div class="text-sm font-extrabold text-[#0F172A]">Docente Cambridge · Clase Interactiva con Voz</div>
+                <div class="text-xs text-slate-500">Metodología CELTA: Meaning (CCQs) → Form &amp; Lexical Chunks → Pronunciation → Dudas en Vivo</div>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              ${(u.sublevels || []).map((sl, idx) => `
+                <button type="button" onclick="switchClassSublevel(${idx})" class="px-3 py-1.5 rounded-xl text-[11px] font-bold border ${ccState.subIdx === idx ? 'bg-[#2563EB] text-white border-[#2563EB]' : 'bg-white text-slate-600 border-slate-200'}">${sl.code}</button>`).join('')}
+            </div>
+          </div>
+          ${!hasKey ? `
+            <div class="flex flex-col sm:flex-row gap-2 pt-2 border-t border-slate-200/70 items-stretch sm:items-center">
+              <span class="text-[11px] font-semibold text-amber-800 shrink-0">🔑 Opcional — Conecta Gemini aquí (solo local):</span>
+              <input id="cc-gemini-key-inp" type="password" placeholder="AIza... (se guarda solo en tu navegador)" class="flex-1 bg-white border border-amber-200 rounded-xl px-3 py-1.5 text-xs text-[#0F172A]" />
+              <button type="button" onclick="saveInlineGeminiKey()" class="px-3.5 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold shrink-0">Activar Docente Gemini</button>
+            </div>` : ''}
+        </div>`;
+
+      const boards = [
+        '1. Significado & CCQs',
+        '2. Estructura & Chunks',
+        '3. Pronunciación Real',
+        '4. Pregunta al Docente'
+      ];
+      document.getElementById('cc-board-stepper').innerHTML = boards.map((lbl, idx) => `
+        <button type="button" onclick="switchClassBoard(${idx})" class="py-2.5 px-3 rounded-2xl text-xs font-extrabold border transition-all ${ccState.board === idx ? 'bg-[#0F172A] text-white border-[#0F172A] shadow-sm' : 'bg-white text-slate-600 border-slate-200 hover:border-[#2563EB]'}">${lbl}</button>`).join('');
+
+      const content = document.getElementById('cc-board-content');
+      if (ccState.board === 0) {
+        content.innerHTML = `
+          <div class="academy-card rounded-3xl p-5 sm:p-7 space-y-5 fade-in">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-lg font-extrabold text-[#0F172A]">Pizarra 1 · Contexto Real y Significado (Meaning)</h3>
+              <button type="button" onclick="playTeacherVoice('${escapeJsAttr(th.teacherScriptEs)}', '${escapeJsAttr(th.contextAudioEn)}', 'US')" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm">
+                🔊 Que el Docente me explique esta pizarra
+              </button>
+            </div>
+            <div class="p-4 rounded-2xl bg-slate-900 text-white space-y-2">
+              <div class="text-[10px] font-bold uppercase tracking-wider text-blue-300">Diálogo Real (Cambridge Lead-In)</div>
+              <div class="text-sm sm:text-base font-medium whitespace-pre-line leading-relaxed">${escapeHtml(th.contextLeadIn)}</div>
+              <button type="button" onclick="playNativeAudio('${escapeJsAttr(th.contextAudioEn)}', 'US', 0.96)" class="px-3 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-xs font-bold">🔊 Escuchar diálogo nativo</button>
+            </div>
+            <div class="p-4 rounded-2xl bg-blue-50/70 border border-blue-200 text-sm text-[#0F172A] leading-relaxed">
+              <strong class="block text-[#2563EB] text-xs uppercase mb-1">Explicación del Docente:</strong>
+              ${escapeHtml(th.meaningEs)}
+            </div>
+            <div class="space-y-3 pt-1">
+              <div class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Concept Checking Questions (CCQs Interactivas)</div>
+              ${th.ccqs.map((ccq, qi) => {
+                const ans = ccState.ccqAnswers[qi];
+                return `
+                  <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5">
+                    <div class="text-sm font-bold text-[#0F172A]">${qi + 1}. ${escapeHtml(ccq.questionEs)}</div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                      ${ccq.options.map((op, oi) => {
+                        let cls = 'bg-white border-slate-200 hover:border-[#2563EB] text-[#0F172A]';
+                        if (ans && ans.picked === oi) cls = ans.ok ? 'bg-emerald-100 border-emerald-500 text-emerald-900' : 'bg-rose-100 border-rose-500 text-rose-900';
+                        else if (ans && oi === ccq.correct) cls = 'bg-emerald-50 border-emerald-300 text-emerald-800';
+                        return `<button type="button" onclick="answerCCQ(${qi}, ${oi})" class="text-left p-3 rounded-xl border-2 text-xs font-bold transition-all ${cls}">${escapeHtml(op)}</button>`;
+                      }).join('')}
+                    </div>
+                    ${ans ? `<div class="text-xs font-semibold ${ans.ok ? 'text-emerald-700' : 'text-rose-700'}">${ans.ok ? '✅ ' : '💡 '}${escapeHtml(ccq.feedbackEs)}</div>` : ''}
+                  </div>`;
+              }).join('')}
+            </div>
+            <div class="flex justify-end"><button type="button" onclick="switchClassBoard(1)" class="px-6 py-3 rounded-2xl bg-[#2563EB] text-white text-sm font-bold">Siguiente: Estructura &amp; Chunks →</button></div>
+          </div>`;
+      } else if (ccState.board === 1) {
+        content.innerHTML = `
+          <div class="academy-card rounded-3xl p-5 sm:p-7 space-y-5 fade-in">
+            <h3 class="text-lg font-extrabold text-[#0F172A]">Pizarra 2 · Estructura (Form) y Bloques Léxicos</h3>
+            <div class="p-4 rounded-2xl bg-indigo-50 border border-indigo-200 text-center">
+              <div class="text-[10px] font-bold uppercase text-indigo-600 mb-1">Fórmula Visual Cambridge</div>
+              <div class="text-base sm:text-lg font-extrabold text-[#0F172A]">${escapeHtml(th.formFormula)}</div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="p-4 rounded-2xl bg-rose-50 border border-rose-200 space-y-1">
+                <div class="text-xs font-bold text-rose-700 uppercase">✕ Evita el calco hispano</div>
+                <div class="text-sm font-bold text-rose-900">${escapeHtml(th.l1Contrast.wrong)}</div>
+              </div>
+              <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 space-y-1">
+                <div class="text-xs font-bold text-emerald-700 uppercase">✓ Inglés real nativo</div>
+                <div class="text-sm font-bold text-emerald-900">${escapeHtml(th.l1Contrast.right)}</div>
+              </div>
+            </div>
+            <p class="text-xs text-slate-600"><strong>¿Por qué?</strong> ${escapeHtml(th.l1Contrast.whyEs)}</p>
+            <div class="space-y-2.5">
+              <div class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Lexical Chunks para memorizar como 1 sola pieza</div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                ${th.lexicalChunks.map((ch, ci) => `
+                  <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+                    <div class="flex items-start justify-between gap-2">
+                      <div>
+                        <div class="text-sm font-extrabold text-[#0F172A]">"${escapeHtml(ch.en)}"</div>
+                        <div class="text-xs text-emerald-700 font-semibold">${escapeHtml(ch.es)}</div>
+                        <div class="text-[11px] font-mono text-slate-500 mt-0.5">${escapeHtml(ch.phoneticHint || '')}</div>
+                      </div>
+                      <button type="button" onclick="playNativeAudio('${escapeJsAttr(ch.en)}', 'US', 0.96)" class="px-2.5 py-1.5 rounded-lg bg-[#2563EB] text-white text-xs font-bold shrink-0">🔊</button>
+                    </div>
+                    <button type="button" onclick="saveChunkToSRS('${u.id}', ${ci})" class="text-[11px] font-bold text-[#2563EB] hover:underline">+ Guardar a mi Repaso 2-5-10-17</button>
+                  </div>`).join('')}
+              </div>
+            </div>
+            <div class="flex justify-between">
+              <button type="button" onclick="switchClassBoard(0)" class="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">← Volver</button>
+              <button type="button" onclick="switchClassBoard(2)" class="px-6 py-3 rounded-2xl bg-[#2563EB] text-white text-sm font-bold">Siguiente: Pronunciación Real →</button>
+            </div>
+          </div>`;
+      } else if (ccState.board === 2) {
+        const pr = th.pronunciation;
+        content.innerHTML = `
+          <div class="academy-card rounded-3xl p-5 sm:p-7 space-y-5 fade-in">
+            <h3 class="text-lg font-extrabold text-[#0F172A]">Pizarra 3 · Pronunciación Real &amp; Connected Speech</h3>
+            <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200">
+              <div class="text-xs font-extrabold text-amber-800 uppercase mb-1">Truco de oído nativo</div>
+              <div class="text-base font-extrabold text-[#0F172A]">${escapeHtml(pr.connectedSpeechTitle)}</div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                <div class="text-[10px] font-bold uppercase text-slate-400">Cómo se escribe</div>
+                <div class="text-base font-bold text-[#0F172A] mt-1">"${escapeHtml(pr.writtenEn)}"</div>
+              </div>
+              <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200">
+                <div class="text-[10px] font-bold uppercase text-emerald-700">Cómo suena realmente</div>
+                <div class="text-base font-extrabold text-emerald-900 mt-1">${escapeHtml(pr.spokenFastEn)}</div>
+              </div>
+            </div>
+            <p class="text-sm text-slate-600">${escapeHtml(pr.ipaOrTipEs)}</p>
+            <div class="p-4 rounded-2xl bg-slate-900 text-white space-y-3">
+              <div class="text-[10px] font-bold uppercase text-blue-300">Drilling Oral (Repite en voz alta)</div>
+              <div class="text-base font-bold">"${escapeHtml(pr.drillSentenceEn)}"</div>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" onclick="playNativeAudio('${escapeJsAttr(pr.drillSentenceEn)}', 'US', 1.0)" class="px-4 py-2 rounded-xl bg-[#2563EB] text-white text-xs font-bold">🔊 Escuchar 1.0x</button>
+                <button type="button" onclick="playNativeAudio('${escapeJsAttr(pr.drillSentenceEn)}', 'US', 0.78)" class="px-4 py-2 rounded-xl bg-white/15 text-white text-xs font-bold">🐢 Lento 0.78x</button>
+                <button type="button" id="cc-mic-drill-btn" onclick="recordClassPronunciation()" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-extrabold">🎙️ Repetir con el Docente</button>
+              </div>
+            </div>
+            ${ccState.shadowRes ? `
+              <div class="p-4 rounded-2xl border ${ccState.shadowRes.pct >= 65 ? 'bg-emerald-50 border-emerald-200' : 'bg-amber-50 border-amber-200'} space-y-1.5">
+                <div class="flex justify-between font-extrabold text-xs"><span>Tu pronunciación</span><span>${ccState.shadowRes.pct}%</span></div>
+                <div class="text-sm">${ccState.shadowRes.htmlDiff}</div>
+                <div class="text-[11px] text-slate-600">Escuché: "${escapeHtml(ccState.shadowRes.transcript)}"</div>
+              </div>` : ''}
+            <div class="flex justify-between">
+              <button type="button" onclick="switchClassBoard(1)" class="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">← Volver</button>
+              <button type="button" onclick="switchClassBoard(3)" class="px-6 py-3 rounded-2xl bg-[#2563EB] text-white text-sm font-bold">Siguiente: Preguntar al Docente →</button>
+            </div>
+          </div>`;
+      } else {
+        content.innerHTML = `
+          <div class="academy-card rounded-3xl p-5 sm:p-7 space-y-4 fade-in">
+            <h3 class="text-lg font-extrabold text-[#0F172A]">Pizarra 4 · Pregúntale al Docente Gemini en Vivo</h3>
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" onclick="askTeacherQuick('Explícamelo aún más fácil con una analogía')" class="px-3 py-1.5 rounded-full bg-blue-50 border border-blue-200 text-[11px] font-bold text-[#2563EB]">💡 Explícamelo más fácil</button>
+              <button type="button" onclick="askTeacherQuick('Dame 3 ejemplos para mi trabajo')" class="px-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-[11px] font-bold text-emerald-700">💼 3 ejemplos de trabajo</button>
+              <button type="button" onclick="askTeacherQuick('Hazme una pregunta oral para ver si entendí')" class="px-3 py-1.5 rounded-full bg-amber-50 border border-amber-200 text-[11px] font-bold text-amber-800">🎯 Reto rápido oral</button>
+            </div>
+            <div class="max-h-72 overflow-y-auto space-y-3 p-3 rounded-2xl bg-slate-50 border border-slate-200">
+              ${ccState.teacherChat.map(msg => `
+                <div class="flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}">
+                  <div class="max-w-[88%] rounded-2xl px-4 py-2.5 text-xs sm:text-sm ${msg.role === 'user' ? 'bg-[#2563EB] text-white' : 'bg-white border border-slate-200 text-[#0F172A]'} space-y-1.5">
+                    <div>${escapeHtml(msg.textEs)}</div>
+                    ${msg.textEn ? `<div class="pt-1.5 border-t border-slate-100 flex items-center justify-between gap-2 text-emerald-800 font-bold text-xs"><span>"${escapeHtml(msg.textEn)}"</span><button type="button" onclick="playNativeAudio('${escapeJsAttr(msg.textEn)}', 'US', 0.96)" class="px-2 py-1 rounded bg-emerald-50 border border-emerald-200 text-[10px] shrink-0">🔊</button></div>` : ''}
+                  </div>
+                </div>`).join('')}
+            </div>
+            <form onsubmit="askCambridgeTeacher(event)" class="flex gap-2">
+              <button type="button" onclick="askTeacherVoice()" title="Preguntar hablando" class="px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-bold shrink-0">🎙️</button>
+              <input id="cc-teacher-input" type="text" placeholder="Escribe cualquier duda en español o inglés..." class="flex-1 bg-slate-50 border border-slate-200 focus:bg-white focus:border-[#2563EB] rounded-xl px-3.5 py-2.5 text-sm text-[#0F172A] focus:outline-none" />
+              <button type="submit" class="px-5 py-2.5 rounded-xl bg-[#2563EB] hover:bg-blue-700 text-white text-xs sm:text-sm font-bold shrink-0">Preguntar</button>
+            </form>
+            <div class="pt-3 border-t border-slate-100 flex flex-col sm:flex-row justify-between gap-2.5">
+              <button type="button" onclick="switchClassBoard(2)" class="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">← Volver</button>
+              <button type="button" onclick="finishCambridgeClassAndPractice()" class="px-6 py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-extrabold shadow-md">
+                ✅ Terminar Clase, Guardar Resumen e Ir a Ejercicios →
+              </button>
+            </div>
+          </div>`;
+      }
+    }
+
+    /* -----------------------------------------------------------
+       12. SECTION 2: EN VIVO, TIKTOK LAB & CULTURA
     ----------------------------------------------------------- */
     let liveRec = null, isMicOn = false;
+    let tiktokCardState = {};
 
     window.switchVivoSubtab = function(sub) {
       state.vivoSubtab = sub;
@@ -2986,11 +4190,23 @@
     };
 
     function renderVivoTab() {
-      const isLive = state.vivoSubtab !== 'culture';
-      document.getElementById('vivo-panel-live').classList.toggle('hidden', !isLive);
-      document.getElementById('vivo-panel-culture').classList.toggle('hidden', isLive);
-      document.getElementById('subtab-live').className = isLive ? 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-[#2563EB] text-white shadow-sm' : 'px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:text-[#0F172A]';
-      document.getElementById('subtab-culture').className = !isLive ? 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-[#2563EB] text-white shadow-sm' : 'px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:text-[#0F172A]';
+      const sub = state.vivoSubtab === 'culture' ? 'culture' : (state.vivoSubtab === 'tiktok' ? 'tiktok' : 'live');
+      const isLive = sub === 'live';
+      const isTikTok = sub === 'tiktok';
+      const isCulture = sub === 'culture';
+
+      document.getElementById('vivo-panel-live')?.classList.toggle('hidden', !isLive);
+      document.getElementById('vivo-panel-tiktok')?.classList.toggle('hidden', !isTikTok);
+      document.getElementById('vivo-panel-culture')?.classList.toggle('hidden', !isCulture);
+
+      const actCls = 'px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-[#2563EB] text-white shadow-sm flex items-center gap-1.5';
+      const offCls = 'px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:text-[#0F172A] flex items-center gap-1.5';
+      const btnLive = document.getElementById('subtab-live');
+      const btnTik = document.getElementById('subtab-tiktok');
+      const btnCul = document.getElementById('subtab-culture');
+      if (btnLive) btnLive.className = isLive ? actCls : offCls;
+      if (btnTik) btnTik.className = isTikTok ? actCls : offCls;
+      if (btnCul) btnCul.className = isCulture ? actCls : offCls;
 
       if (isLive) {
         renderTutorTelemetryPanel();
@@ -3012,10 +4228,223 @@
 
         if (!state.live.messages.length) seedPersonalizedTutorGreeting();
         renderLiveFeed();
+      } else if (isTikTok) {
+        renderTikTokSection();
       } else {
         renderCultureSection();
       }
     }
+
+    function getAllTikTokReels() {
+      return [...(state.customTikTokReels || []), ...TIKTOK_REELS_DB];
+    }
+
+    function renderTikTokSection() {
+      const all = getAllTikTokReels();
+      const doneIds = state.completedTikTokIds || [];
+      const statsEl = document.getElementById('tiktok-stats-bar');
+      if (statsEl) {
+        statsEl.innerHTML = `
+          <span class="px-3 py-1 rounded-full bg-white/10 border border-white/15">✅ ${doneIds.length} / ${all.length} reels dominados</span>
+          <span class="px-3 py-1 rounded-full bg-white/10 border border-white/15">🎧 1. Oído a ciegas → 2. Decodificador → 3. Dueto con micrófono</span>`;
+      }
+
+      const cats = ['Todos', 'Connected Speech', 'Stop Saying X', 'Dueto Roleplay', 'Slang & Trabajo'];
+      const filEl = document.getElementById('tiktok-filters');
+      if (filEl) {
+        filEl.innerHTML = cats.map(c => `
+          <button type="button" onclick="state.tiktokFilter='${c}';renderTikTokSection();" class="px-3.5 py-1.5 rounded-full text-xs font-bold border transition-colors ${(state.tiktokFilter || 'Todos') === c ? 'bg-[#0F172A] text-white border-[#0F172A]' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'}">${c}</button>`).join('');
+      }
+
+      const filtered = all.filter(r => (state.tiktokFilter || 'Todos') === 'Todos' || r.category === state.tiktokFilter);
+      const gridEl = document.getElementById('tiktok-reels-grid');
+      if (gridEl) {
+        gridEl.innerHTML = filtered.map(r => {
+          const rs = tiktokCardState[r.id] || { blindPicked: null, decoded: false, duetPct: null, duetText: '' };
+          const done = doneIds.includes(r.id);
+          return `
+            <div class="academy-card rounded-3xl overflow-hidden flex flex-col justify-between ${done ? 'border-emerald-300 ring-1 ring-emerald-200' : ''}">
+              <div class="p-4 sm:p-5 bg-gradient-to-r from-[#0F172A] to-[#1E293B] text-white space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="px-2.5 py-0.5 rounded-full bg-rose-500/25 border border-rose-400/40 text-[10px] font-bold text-rose-200">${escapeHtml(r.category)}</span>
+                  <span class="text-[10px] font-bold ${done ? 'text-emerald-300' : 'text-slate-300'}">${done ? '✅ Dominado' : escapeHtml(r.creatorStyle)}</span>
+                </div>
+                <h3 class="text-base font-extrabold leading-snug">${escapeHtml(r.hookTitle)}</h3>
+              </div>
+
+              <div class="p-4 sm:p-5 space-y-4">
+                <!-- Paso 1: Oído a Ciegas -->
+                <div class="space-y-2">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="text-[11px] font-extrabold text-[#2563EB] uppercase">1️⃣ Oído a Ciegas</span>
+                    <div class="flex gap-1.5">
+                      <button type="button" onclick="playNativeAudio('${escapeJsAttr(r.audioEn)}', 'US', 1.05)" class="px-3 py-1 rounded-lg bg-[#2563EB] text-white text-[11px] font-bold">🔊 Rápido</button>
+                      <button type="button" onclick="playNativeAudio('${escapeJsAttr(r.audioEn)}', 'US', 0.78)" class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-[11px] font-bold">🐢 Lento</button>
+                    </div>
+                  </div>
+                  <div class="grid grid-cols-1 gap-1.5">
+                    ${r.blindOptions.map((opt, oi) => {
+                      const picked = rs.blindPicked !== null;
+                      let cls = 'bg-slate-50 border-slate-200 hover:border-[#2563EB] text-[#0F172A]';
+                      if (picked && oi === r.blindCorrect) cls = 'bg-emerald-50 border-emerald-400 text-emerald-900';
+                      else if (picked && oi === rs.blindPicked) cls = 'bg-rose-50 border-rose-400 text-rose-900';
+                      return `<button type="button" onclick="answerTikTokBlind('${r.id}', ${oi})" class="text-left px-3 py-2 rounded-xl border text-xs font-semibold transition-all">${escapeHtml(opt)}</button>`;
+                    }).join('')}
+                  </div>
+                </div>
+
+                <!-- Paso 2: Decodificador -->
+                ${rs.decoded ? `
+                  <div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-200 space-y-1.5 text-xs fade-in">
+                    <div class="text-[10px] font-extrabold uppercase text-amber-700">2️⃣ Decodificador de Connected Speech</div>
+                    <div><strong>Escrito:</strong> "${escapeHtml(r.writtenFormalEn)}"</div>
+                    <div class="text-emerald-800 font-extrabold"><strong>Suena así:</strong> ${escapeHtml(r.soundsLikeEn)}</div>
+                    <div class="text-slate-600">🇪🇸 ${escapeHtml(r.meaningEs)}</div>
+                    <div class="text-indigo-800 font-semibold pt-0.5">💡 ${escapeHtml(r.funTipEs)}</div>
+                  </div>` : `
+                  <button type="button" onclick="revealTikTokDecoder('${r.id}')" class="w-full py-2 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-xs font-bold text-amber-800">
+                    👀 Revelar 2️⃣ Decodificador (Cómo suena realmente)
+                  </button>`}
+
+                <!-- Paso 3: Dueto con Micrófono -->
+                <div class="p-3.5 rounded-2xl bg-blue-50/60 border border-blue-200 space-y-2 text-xs">
+                  <div class="text-[10px] font-extrabold uppercase text-[#2563EB]">3️⃣ Dueto con Micrófono</div>
+                  <div><strong>A (Creador):</strong> "${escapeHtml(r.duetPromptEn)}"</div>
+                  <div class="text-emerald-800"><strong>B (Tú respondes):</strong> "${escapeHtml(r.duetReplyEn)}"</div>
+                  <div class="flex flex-wrap gap-2 pt-1">
+                    <button type="button" onclick="playNativeAudio('${escapeJsAttr(r.duetPromptEn)}', 'US', 1.0)" class="px-3 py-1.5 rounded-lg bg-white border border-blue-200 text-[#2563EB] font-bold">🔊 Oír línea A</button>
+                    <button type="button" onclick="startTikTokDuet('${r.id}')" class="px-3.5 py-1.5 rounded-lg bg-[#2563EB] hover:bg-blue-700 text-white font-extrabold">🎙️ Grabar línea B</button>
+                    <button type="button" onclick="saveTikTokToSRS('${r.id}')" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold">+ Guardar Chunk</button>
+                  </div>
+                  ${rs.duetPct !== null ? `<div class="pt-1 font-bold ${rs.duetPct >= 65 ? 'text-emerald-700' : 'text-amber-700'}">Resultado dueto: ${rs.duetPct}% · "${escapeHtml(rs.duetText)}"</div>` : ''}
+                </div>
+              </div>
+            </div>`;
+        }).join('');
+      }
+
+      const creatorsEl = document.getElementById('tiktok-creators-grid');
+      if (creatorsEl) {
+        creatorsEl.innerHTML = TIKTOK_CREATORS.map(c => `
+          <a href="${c.url}" target="_blank" rel="noopener noreferrer" class="p-4 rounded-2xl bg-slate-50 hover:bg-rose-50/60 border border-slate-200 hover:border-rose-300 transition-all space-y-1.5 block">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-extrabold text-rose-600">${escapeHtml(c.handle)}</span>
+              <span class="text-[10px] font-bold text-slate-400">Abrir ↗</span>
+            </div>
+            <div class="text-sm font-extrabold text-[#0F172A]">${escapeHtml(c.name)}</div>
+            <div class="text-[11px] font-bold text-[#2563EB]">${escapeHtml(c.specialty)}</div>
+            <div class="text-[11px] text-slate-600 leading-snug">${escapeHtml(c.tip)}</div>
+          </a>`).join('');
+      }
+    }
+
+    window.answerTikTokBlind = function(id, idx) {
+      const r = getAllTikTokReels().find(x => x.id === id);
+      if (!r) return;
+      const ok = idx === r.blindCorrect;
+      tiktokCardState[id] = { ...(tiktokCardState[id] || {}), blindPicked: idx, decoded: true };
+      recordDailyMetrics({ minutes: 1, exTotal: 1, exCorrect: ok ? 1 : 0, skill: 'reading', skillOk: ok });
+      playNativeAudio(r.audioEn, 'US', 0.92);
+      showToast(ok ? '🎧 ¡Oído afilado! Ahora intenta el Dueto.' : 'Casi — mira cómo suena realmente abajo.', ok ? 'success' : 'info');
+      renderTikTokSection();
+    };
+
+    window.revealTikTokDecoder = function(id) {
+      tiktokCardState[id] = { ...(tiktokCardState[id] || { blindPicked: null, duetPct: null, duetText: '' }), decoded: true };
+      renderTikTokSection();
+    };
+
+    window.startTikTokDuet = function(id) {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      const r = getAllTikTokReels().find(x => x.id === id);
+      if (!r) return;
+      if (!SR) {
+        tiktokCardState[id] = { ...(tiktokCardState[id] || {}), decoded: true, duetPct: 80, duetText: '(Práctica oral completada)' };
+        if (!state.completedTikTokIds.includes(id)) state.completedTikTokIds.push(id);
+        recordDailyMetrics({ minutes: 1, liveTurns: 1, speakAcc: 80, speakNat: 80, skill: 'speaking', skillOk: true });
+        showToast('Tu navegador no soporta micrófono aquí; práctica marcada.', 'info');
+        renderTikTokSection();
+        return;
+      }
+      showToast('🎙️ Di la línea B en inglés ahora...', 'info');
+      const rec = new SR();
+      rec.lang = 'en-US';
+      rec.onresult = (e) => {
+        const spoken = e.results[0][0].transcript || '';
+        const res = computeSpeechMatch(spoken, r.duetReplyEn);
+        tiktokCardState[id] = { ...(tiktokCardState[id] || {}), decoded: true, duetPct: res.pct, duetText: spoken };
+        recordDailyMetrics({ minutes: 1, liveTurns: 1, speakAcc: res.pct, speakNat: Math.min(100, res.pct + 5), skill: 'speaking', skillOk: res.pct >= 65 });
+        if (res.pct >= 60 && !state.completedTikTokIds.includes(id)) {
+          state.completedTikTokIds.push(id);
+          state.curriculum.xp += 15;
+          if (state.completedTikTokIds.length % 3 === 0) {
+            saveSessionSummary({
+              type: 'TikTok & Oído Real Lab',
+              cefr: state.profile.cefrLevel,
+              unitCode: 'REEL',
+              unitTitle: `${state.completedTikTokIds.length} Reels Dominados`,
+              durationMin: 6,
+              accuracyPct: res.pct,
+              keyRuleEs: r.funTipEs,
+              connectedSpeechTip: r.soundsLikeEn,
+              chunks: [r.duetReplyEn],
+              nextActionEs: 'Aplica este chunk en tu próxima conversación En Vivo.'
+            });
+            showToast('🔥 ¡3 Reels más dominados! Resumen guardado (+15 XP).', 'success');
+          } else {
+            showToast(`🔥 ¡Dueto logrado (${res.pct}%)! +15 XP`, 'success');
+          }
+        }
+        saveState();
+        renderTikTokSection();
+      };
+      rec.onerror = () => showToast('No se detectó audio. Intenta de nuevo.', 'warning');
+      rec.start();
+    };
+
+    window.saveTikTokToSRS = function(id) {
+      const r = getAllTikTokReels().find(x => x.id === id);
+      if (!r) return;
+      const ok = addErrorToBank({
+        prompt: `¿Cómo respondes naturalmente a: "${r.duetPromptEn}"?`,
+        userMistake: '',
+        correctAnswer: r.duetReplyEn,
+        category: `TikTok · ${r.category}`,
+        l1TrapTag: 'pronunciacion_ritmo',
+        explanationEs: `${r.soundsLikeEn} — ${r.funTipEs}`
+      });
+      showToast(ok ? 'Chunk guardado en tu Repaso 2-5-10-17.' : 'Ya está en tu banco.', ok ? 'success' : 'info');
+    };
+
+    window.generateMoreTikTokReels = async function() {
+      const btn = document.getElementById('btn-more-tiktok');
+      if (btn) { btn.disabled = true; btn.textContent = '✨ Generando Reel...'; }
+      try {
+        const r = await runVantageEngine(
+          `Crea 1 micro-lección divertida estilo TikTok para hispanohablantes nivel ${state.profile.cefrLevel} enfocada en Connected Speech o Stop Saying X.`,
+          'Devuelve JSON con: category, hookTitle, creatorStyle, audioEn, writtenFormalEn, soundsLikeEn, meaningEs, blindOptions (array de 3 en español), blindCorrect (0), duetPromptEn, duetReplyEn, funTipEs.',
+          {
+            type: 'OBJECT',
+            properties: {
+              category: { type: 'STRING' }, hookTitle: { type: 'STRING' }, creatorStyle: { type: 'STRING' },
+              audioEn: { type: 'STRING' }, writtenFormalEn: { type: 'STRING' }, soundsLikeEn: { type: 'STRING' },
+              meaningEs: { type: 'STRING' }, blindOptions: { type: 'ARRAY', items: { type: 'STRING' } },
+              blindCorrect: { type: 'NUMBER' }, duetPromptEn: { type: 'STRING' }, duetReplyEn: { type: 'STRING' },
+              funTipEs: { type: 'STRING' }
+            },
+            required: ['category', 'hookTitle', 'audioEn', 'soundsLikeEn', 'meaningEs', 'blindOptions', 'duetPromptEn', 'duetReplyEn', 'funTipEs']
+          }
+        );
+        state.customTikTokReels.unshift({ ...r, id: 'tt-c-' + Date.now(), blindCorrect: 0 });
+        saveState();
+        renderTikTokSection();
+        showToast('🔥 ¡Nuevo Reel interactivo creado!', 'success');
+      } catch (e) {
+        showToast('Conecta tu Gemini API Key en el Aula Cambridge para generar Reels nuevos ilimitados.', 'info');
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = '✨ Generar Nuevo Reel con Gemini'; }
+      }
+    };
 
     function renderTutorTelemetryPanel() {
       const tel = buildTutorTelemetryContext();
@@ -3389,6 +4818,19 @@ INSTRUCCIONES:
       if (state.liveSessions.length > 15) state.liveSessions.pop();
       recordDailyMetrics({ minutes: mins, note: `Reporte Oral (${tutorName}): ${avgAcc}% precisión, ${avgNat}% naturalidad` });
       state.curriculum.xp += 35;
+      saveSessionSummary({
+        type: 'Sesión Oral En Vivo',
+        cefr: state.profile.cefrLevel,
+        unitCode: 'LIVE',
+        unitTitle: `${tutorName} · ${scLabel}`,
+        durationMin: mins,
+        accuracyPct: avgAcc,
+        keyRuleEs: takeawayEs,
+        connectedSpeechTip: `Fluidez/Naturalidad promedio: ${avgNat}%.`,
+        chunks: state.live.messages.filter(m => m.role === 'coach' && m.coaching?.naturalVersionEn).slice(-3).map(m => m.coaching.naturalVersionEn),
+        mistakesSaved: uniqueTraps.map(t => L1_TRAP_LABELS[t]?.split('(')[0] || t),
+        nextActionEs: 'Repasa mañana en tu ciclo 2-5-10-17 los puntos detectados.'
+      });
       saveState();
 
       document.getElementById('scorecard-modal-content').innerHTML = `
@@ -3567,6 +5009,7 @@ INSTRUCCIONES:
           <div class="text-xs text-slate-500 leading-snug">${t.desc}</div>
         </button>`).join('');
 
+      renderSummariesListInto('summaries-section-list', 15);
       renderSRSBank();
     }
 
@@ -3666,6 +5109,7 @@ INSTRUCCIONES:
     window.deleteSRSItem = function(id) {
       state.errorBank = state.errorBank.filter(x => x.id !== id);
       saveState();
+      renderSummariesListInto('summaries-section-list', 15);
       renderSRSBank();
     };
 

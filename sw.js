@@ -1,7 +1,8 @@
-const CACHE_NAME = 'vantage-english-academy-v2.0.0';
+const CACHE_NAME = 'vantage-english-academy-v3.0.0';
 const CORE_ASSETS = [
   './',
   './index.html',
+  './cambridge-data.js',
   './manifest.json',
   './icon.svg'
 ];
