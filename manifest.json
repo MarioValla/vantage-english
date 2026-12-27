@@ -1,13 +1,13 @@
 {
-  "name": "Vantage English — Entrenador Diario",
+  "name": "Vantage English — Academia Ejecutiva de Inglés",
   "short_name": "Vantage English",
-  "description": "Plataforma PWA interactiva de inglés con rachas, misiones diarias, flashcards SRS, shadowing y recordatorios estilo Duolingo para Mario y Liz.",
+  "description": "Academia Ejecutiva de Inglés (Harvard & Stanford · MCER A1–C1) con acceso vinculado, repaso 2-5-10-17, Tutor en Vivo y recordatorios diarios 24/7.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait-primary",
-  "background_color": "#0b1120",
-  "theme_color": "#10b981",
+  "background_color": "#F6F8FC",
+  "theme_color": "#1D4ED8",
   "lang": "es",
   "categories": ["education", "productivity"],
   "icons": [
@@ -20,22 +20,22 @@
   ],
   "shortcuts": [
     {
-      "name": "Práctica rápida (5 min)",
-      "short_name": "Practicar",
-      "description": "Inicia tu lección diaria y protege tu racha",
-      "url": "./#practice"
+      "name": "Mi Ruta de Hoy",
+      "short_name": "Mi Ruta",
+      "description": "Abre tu sesión diaria en Vantage English",
+      "url": "./#ruta"
     },
     {
-      "name": "Flashcards SRS",
-      "short_name": "Flashcards",
-      "description": "Repasa vocabulario con repetición espaciada",
-      "url": "./#flashcards"
+      "name": "Práctica En Vivo",
+      "short_name": "En Vivo",
+      "description": "Conversa con Alex o Claire",
+      "url": "./#vivo"
     },
     {
-      "name": "Recordatorios",
+      "name": "Recordatorios 24/7",
       "short_name": "Recordatorios",
-      "description": "Configura alertas diarias estilo Duolingo",
-      "url": "./#reminders"
+      "description": "Configura tus alertas diarias estilo Duolingo",
+      "url": "./#recordatorios"
     }
   ]
 }

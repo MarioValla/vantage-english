@@ -1,4 +1,4 @@
-const CACHE_NAME = 'vantage-english-v1.0.0';
+const CACHE_NAME = 'vantage-english-academy-v2.0.0';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -29,7 +29,6 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
   const url = new URL(event.request.url);
-  // Only cache same-origin requests
   if (url.origin !== self.location.origin) return;
 
   event.respondWith(
@@ -52,7 +51,7 @@ self.addEventListener('notificationclick', (event) => {
       for (const client of clients) {
         if ('focus' in client) return client.focus();
       }
-      if (self.clients.openWindow) return self.clients.openWindow('./#practice');
+      if (self.clients.openWindow) return self.clients.openWindow('./');
     })
   );
 });

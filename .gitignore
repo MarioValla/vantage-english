@@ -10,6 +10,9 @@
 Thumbs.db
 desktop.ini
 
+# Archivo fuente original de respaldo local (produccion usa index.html)
+vantage_english.html
+
 # Editores / temporales
 .vscode/
 .idea/
