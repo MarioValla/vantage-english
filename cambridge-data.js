@@ -14,62 +14,62 @@ export const SIX_MONTH_ROADMAP = [
   {
     month: 1,
     weeks: 'Sem 1–4',
-    cefr: 'A1–A2',
-    title: 'Desbloqueo Oral y Cero Traducción Literal',
-    speakingGoal: 'Presentarte, hablar de tu rutina, contar qué hiciste ayer y pedir favores sin traducir del español.',
+    cefr: 'Etapa 1',
+    title: 'Desbloqueo Oral para Viajes y Rutina',
+    speakingGoal: 'Presentarte, hablar de tu día, contar qué hiciste ayer y pedir favores sin traducir del español.',
     listeningGoal: 'Reconocer preguntas rápidas con Do/Does/Did y uniones básicas ("whaddya", "didja").',
     unitIds: ['u1', 'u2'],
-    oralCheckpointPrompt: 'Roleplay Mes 1: Conoces a un colega nuevo en Zoom. Preséntate, pregúntale por su rutina y cuéntale 2 cosas que hiciste ayer.'
+    oralCheckpointPrompt: 'Roleplay Mes 1: Llegas a tu hotel y conoces a un viajero nuevo. Preséntate, pregunta por recomendaciones locales y cuenta 2 cosas que hiciste ayer.'
   },
   {
     month: 2,
     weeks: 'Sem 5–8',
-    cefr: 'A2–B1',
-    title: 'Preposiciones Reales y Experiencias de Vida',
-    speakingGoal: 'Eliminar calcos ("depend of", "I work here since") y hablar de proyectos vigentes y pasados.',
+    cefr: 'Etapa 2',
+    title: 'Preposiciones Reales y Experiencias de Viaje',
+    speakingGoal: 'Eliminar calcos ("depend of", "I live here since") y hablar de lugares que conoces y planes.',
     listeningGoal: 'Entender "for/since" en habla rápida y contracciones "I\'ve / we\'ve / didn\'t".',
     unitIds: ['u3', 'u4'],
-    oralCheckpointPrompt: 'Roleplay Mes 2: Cuenta cuánto tiempo llevas en tu trabajo o ciudad, qué habilidades tienes ("good at") y de qué depende un proyecto actual.'
+    oralCheckpointPrompt: 'Roleplay Mes 2: Cuenta cuánto tiempo llevas viviendo en tu ciudad, qué lugares has visitado y qué planeas hacer en tu próximo viaje.'
   },
   {
     month: 3,
     weeks: 'Sem 9–12',
-    cefr: 'B1',
-    title: 'Sonido Ejecutivo y Phrasal Verbs Diarios',
-    speakingGoal: 'Reemplazar inglés robótico por tono amable (Could/Would/Might) y 12 phrasal verbs esenciales.',
+    cefr: 'Etapa 3',
+    title: 'Cortesía Natural y Frases de Calle',
+    speakingGoal: 'Sonar natural en restaurantes, tiendas y aeropuertos usando Could/Would/Might y phrasal verbs diarios.',
     listeningGoal: 'Captar reducciones nativas como "gonna", "wanna", "couldja" y "put it off".',
     unitIds: ['u5', 'u6'],
-    oralCheckpointPrompt: 'Roleplay Mes 3: Pide reprogramar una reunión con tacto y explica que necesitas resolver ("figure out") un bloqueo y dar seguimiento ("follow up").'
+    oralCheckpointPrompt: 'Roleplay Mes 3: Pide cambiar una reserva en un restaurante u hotel con amabilidad y explica cómo resolver un pequeño imprevisto de viaje.'
   },
   {
     month: 4,
     weeks: 'Sem 13–16',
-    cefr: 'B2',
-    title: 'Resolución de Problemas y Reportes Claros',
-    speakingGoal: 'Plantear hipótesis ("If I were/had"), defender soluciones y presentar avances con voz pasiva.',
-    listeningGoal: 'Seguir una actualización de proyecto de 60 segundos a velocidad nativa.',
+    cefr: 'Etapa 4',
+    title: 'Imprevistos, Historias y Conversación Fluida',
+    speakingGoal: 'Plantear hipótesis ("If I were/had"), explicar problemas de viaje y contar anécdotas con claridad.',
+    listeningGoal: 'Seguir una historia o explicación cotidiana de 60 segundos a velocidad nativa.',
     unitIds: ['u7', 'u8'],
-    oralCheckpointPrompt: 'Roleplay Mes 4: Explica un problema ocurrido esta semana, qué fue resuelto ("was resolved") y qué harías distinto si tuvieras más tiempo.'
+    oralCheckpointPrompt: 'Roleplay Mes 4: Cuenta un imprevisto que ocurrió durante un viaje (un vuelo retrasado o maleta perdida), cómo se resolvió y qué harías distinto.'
   },
   {
     month: 5,
     weeks: 'Sem 17–20',
-    cefr: 'B2+',
-    title: 'Fluidez de Argumento y Conectores Naturales',
-    speakingGoal: 'Conectar ideas contrastantes ("Although", "Despite", "However") y narrar decisiones pasadas con impacto presente.',
-    listeningGoal: 'Distinguir matices de contraste, énfasis y entonación en debates y podcasts cortos.',
+    cefr: 'Etapa 5',
+    title: 'Opiniones, Cultura y Conectores Naturales',
+    speakingGoal: 'Conectar ideas contrastantes ("Although", "Despite", "However") y debatir temas de viajes y cultura.',
+    listeningGoal: 'Distinguir matices de contraste, énfasis y entonación en charlas, vlogs y podcasts cortos.',
     unitIds: ['u9', 'u10'],
-    oralCheckpointPrompt: 'Roleplay Mes 5: Compara dos opciones para un proyecto usando "Although" y "Despite", y reflexiona con un condicional mixto sobre una decisión pasada.'
+    oralCheckpointPrompt: 'Roleplay Mes 5: Compara dos destinos de viaje usando "Although" y "Despite", y comenta qué cambiarías de una decisión pasada.'
   },
   {
     month: 6,
     weeks: 'Sem 21–24',
-    cefr: 'B2–C1',
-    title: 'Persuasión, Humor y Diplomacia Nativa',
-    speakingGoal: 'Discrepar con elegancia, usar énfasis ("Not only...") y sostener conversaciones reales de 10+ minutos.',
-    listeningGoal: 'Leer entre líneas (understatement británico vs entusiasmo estadounidense) sin subtítulos.',
+    cefr: 'Etapa 6',
+    title: 'Fluidez Natural, Humor y Conversación Libre',
+    speakingGoal: 'Opinar con soltura, captar bromas y sostener conversaciones reales de 10+ minutos en cualquier país.',
+    listeningGoal: 'Entender el humor británico y el entusiasmo estadounidense sin depender de subtítulos.',
     unitIds: ['u11', 'u12'],
-    oralCheckpointPrompt: 'Roleplay Final Mes 6 (Certificación Oral): Discrepa diplomáticamente con un director que quiere lanzar sin pruebas y propón una estrategia persuasiva usando "Not only did...".'
+    oralCheckpointPrompt: 'Roleplay Final Mes 6: Planea un viaje de una semana con un amigo extranjero, defiende tus lugares favoritos y acuerden el itinerario.'
   }
 ];
 

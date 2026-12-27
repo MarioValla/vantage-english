@@ -1,7 +1,7 @@
 {
-  "name": "Vantage English — Academia Ejecutiva de Inglés",
+  "name": "Vantage English — Inglés para Viajes y Conversación",
   "short_name": "Vantage English",
-  "description": "Academia Ejecutiva de Inglés (Harvard & Stanford · MCER A1–C1) con acceso vinculado, repaso 2-5-10-17, Tutor en Vivo y recordatorios diarios 24/7.",
+  "description": "Inglés para Viajes y Conversación General con estándar automático de Duolingo, repaso 2-5-10-17, Tutor en Vivo y recordatorios diarios 24/7.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

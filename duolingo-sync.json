@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T18:43:38Z",
+  "updatedAt": "2026-12-27T18:59:36Z",
   "source": "Duolingo Public API (2017-06-30)",
   "users": {
     "mario": {
@@ -25,26 +25,29 @@
           "xp": 45119
         }
       ],
+      "duolingoScore": 78,
+      "generalStageLabel": "Intermedio Fluido",
+      "learningTrack": "Viajes y Conversación General",
       "inferredCefr": "B1",
-      "cefrLabel": "B1 Ejecutivo (Base A1–A2 dominada)",
+      "cefrLabel": "Nivel 78 · Intermedio Fluido",
       "recommendedStartUnit": "u4",
       "convalidatedUnits": [
         "u1",
-        "u2"
+        "u2",
+        "u3"
       ],
       "masteredTopicsEs": [
-        "Vocabulario base A1–A2 de rutina, familia, compras y viajes",
-        "Lectura y traducción escrita de oraciones simples en presente y pasado",
-        "Disciplina diaria demostrada (racha activa de alto impacto)"
+        "Vocabulario cotidiano, rutina, compras y viajes básicos",
+        "Lectura y armado de oraciones comunes en presente y pasado"
       ],
       "focusGapsEs": [
-        "Producción oral espontánea sin traducir del español (U4 Present Perfect, U5 Modales ejecutivos)",
-        "Phrasal verbs reales de oficina y vida diaria (U6: figure out, follow up, put off)",
-        "Oído rápido / Connected Speech (TikTok Lab: gonna, didja, would've, lemme)",
-        "Eliminar calcos L1 frecuentes (depend on, I agree, for vs since)"
+        "Conversación fluida en viajes (aeropuerto, hotel, restaurante, imprevistos)",
+        "Hablar sin traducir del español y evitar calcos comunes",
+        "Oído rápido / Connected Speech (gonna, wanna, didja, lemme)",
+        "Phrasal verbs de calle y vida diaria"
       ],
-      "coachSummaryEs": "En Duolingo ya superaste 45,119 XP de inglés con 237 días de racha (meta: trabajo). NO repetiremos vocabulario básico A1: enfocaremos tus sesiones en HABLAR fluido, entender inglés rápido real y sonar profesional en español + inglés.",
-      "syncedAt": "2026-12-27T18:43:38Z"
+      "coachSummaryEs": "Estándar Duolingo Nivel 78 (Intermedio Fluido) · 45,119 XP · 237 días de racha.",
+      "syncedAt": "2026-12-27T18:59:36Z"
     },
     "liz": {
       "id": 982536116,
@@ -76,25 +79,28 @@
           "xp": 2825
         }
       ],
+      "duolingoScore": 66,
+      "generalStageLabel": "Conversación Intermedia",
+      "learningTrack": "Viajes y Conversación General",
       "inferredCefr": "B1",
-      "cefrLabel": "A2+ → B1 Inicial (Base A1 dominada)",
+      "cefrLabel": "Nivel 66 · Conversación Intermedia",
       "recommendedStartUnit": "u3",
       "convalidatedUnits": [
-        "u1"
+        "u1",
+        "u2"
       ],
       "masteredTopicsEs": [
-        "Vocabulario esencial A1 y estructuras afirmativas básicas",
-        "Comprensión escrita de frases cotidianas y saludos",
-        "Constancia diaria comprobada en Duolingo"
+        "Vocabulario esencial de saludos, rutina y frases simples",
+        "Comprensión escrita básica en presente y pasado"
       ],
       "focusGapsEs": [
-        "Preposiciones y colocaciones fijas sin calcos (U3: depend on, good at)",
-        "Present Perfect con for/since vs Past Simple (U4)",
-        "Pronunciación natural y enlaces rápidos (TikTok Lab + Shadowing)",
-        "Soltura al responder preguntas abiertas con voz (Alex y Claire)"
+        "Conversación práctica de viajes (aeropuertos, hoteles, restaurantes)",
+        "Preposiciones y frases fijas sin traducir del español",
+        "Present Perfect con for/since y hablar de experiencias",
+        "Oído natural y pronunciación fluida con voz"
       ],
-      "coachSummaryEs": "En Duolingo ya lograste 30,810 XP de inglés con 118 días de racha. Saltamos lo básico de A1 y reforzamos desde U3 para convertir tu conocimiento escrito en inglés hablado real (bilingüe español + inglés).",
-      "syncedAt": "2026-12-27T18:43:38Z"
+      "coachSummaryEs": "Estándar Duolingo Nivel 66 (Conversación Intermedia) · 30,810 XP · 118 días de racha.",
+      "syncedAt": "2026-12-27T18:59:36Z"
     }
   }
 }

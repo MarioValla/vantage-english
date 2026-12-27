@@ -1,6 +1,6 @@
 """
 sync_duolingo.py — Sincroniza el progreso real de Duolingo (Mario y Liz)
-y genera duolingo-sync.json con inferencia pedagógica MCER (Español + Inglés).
+y genera duolingo-sync.json con el Estándar Duolingo para Viajes y Conversación General.
 """
 from __future__ import annotations
 
@@ -19,66 +19,127 @@ PROFILES = {
 
 
 def infer_pedagogy(english_xp: int, streak: int, motivation: str) -> dict:
-    if english_xp >= 40000:
+    track = "Viajes y Conversación General"
+    if english_xp >= 70000:
+        score = min(130, round(95 + (english_xp - 70000) / 2500))
         return {
-            "inferredCefr": "B1",
-            "cefrLabel": "B1 Ejecutivo (Base A1–A2 dominada)",
-            "recommendedStartUnit": "u4",
-            "convalidatedUnits": ["u1", "u2"],
+            "duolingoScore": score,
+            "generalStageLabel": "Avanzado",
+            "learningTrack": track,
+            "inferredCefr": "B2",
+            "cefrLabel": f"Nivel {score} · Avanzado",
+            "recommendedStartUnit": "u7",
+            "convalidatedUnits": ["u1", "u2", "u3", "u4", "u5", "u6"],
             "masteredTopicsEs": [
-                "Vocabulario base A1–A2 de rutina, familia, compras y viajes",
-                "Lectura y traducción escrita de oraciones simples en presente y pasado",
-                "Disciplina diaria demostrada (racha activa de alto impacto)",
+                "Vocabulario cotidiano, de viajes y conversación base consolidado",
+                "Estructuras de presente, pasado y frases frecuentes",
             ],
             "focusGapsEs": [
-                "Producción oral espontánea sin traducir del español (U4 Present Perfect, U5 Modales ejecutivos)",
-                "Phrasal verbs reales de oficina y vida diaria (U6: figure out, follow up, put off)",
-                "Oído rápido / Connected Speech (TikTok Lab: gonna, didja, would've, lemme)",
-                "Eliminar calcos L1 frecuentes (depend on, I agree, for vs since)",
+                "Fluidez espontánea en viajes, cultura y debates naturales",
+                "Oído rápido / Connected Speech en conversaciones reales",
+                "Expresiones idiomáticas y humor nativo sin traducir",
             ],
-            "coachSummaryEs": (
-                f"En Duolingo ya superaste {english_xp:,} XP de inglés con {streak} días de racha"
-                + (" (meta: trabajo)." if motivation == "work" else ".")
-                + " NO repetiremos vocabulario básico A1: enfocaremos tus sesiones en HABLAR fluido, entender inglés rápido real y sonar profesional en español + inglés."
-            ),
+            "coachSummaryEs": f"Estándar Duolingo Nivel {score} (Avanzado) · {english_xp:,} XP · {streak} días de racha.",
         }
-    if english_xp >= 20000:
+    if english_xp >= 40000:
+        score = min(94, round(75 + (english_xp - 40000) / 1500))
         return {
+            "duolingoScore": score,
+            "generalStageLabel": "Intermedio Fluido",
+            "learningTrack": track,
             "inferredCefr": "B1",
-            "cefrLabel": "A2+ → B1 Inicial (Base A1 dominada)",
+            "cefrLabel": f"Nivel {score} · Intermedio Fluido",
+            "recommendedStartUnit": "u4",
+            "convalidatedUnits": ["u1", "u2", "u3"],
+            "masteredTopicsEs": [
+                "Vocabulario cotidiano, rutina, compras y viajes básicos",
+                "Lectura y armado de oraciones comunes en presente y pasado",
+            ],
+            "focusGapsEs": [
+                "Conversación fluida en viajes (aeropuerto, hotel, restaurante, imprevistos)",
+                "Hablar sin traducir del español y evitar calcos comunes",
+                "Oído rápido / Connected Speech (gonna, wanna, didja, lemme)",
+                "Phrasal verbs de calle y vida diaria",
+            ],
+            "coachSummaryEs": f"Estándar Duolingo Nivel {score} (Intermedio Fluido) · {english_xp:,} XP · {streak} días de racha.",
+        }
+    if english_xp >= 25000:
+        score = min(74, round(60 + (english_xp - 25000) / 1000))
+        return {
+            "duolingoScore": score,
+            "generalStageLabel": "Conversación Intermedia",
+            "learningTrack": track,
+            "inferredCefr": "B1",
+            "cefrLabel": f"Nivel {score} · Conversación Intermedia",
+            "recommendedStartUnit": "u3",
+            "convalidatedUnits": ["u1", "u2"],
+            "masteredTopicsEs": [
+                "Vocabulario esencial de saludos, rutina y frases simples",
+                "Comprensión escrita básica en presente y pasado",
+            ],
+            "focusGapsEs": [
+                "Conversación práctica de viajes (aeropuertos, hoteles, restaurantes)",
+                "Preposiciones y frases fijas sin traducir del español",
+                "Present Perfect con for/since y hablar de experiencias",
+                "Oído natural y pronunciación fluida con voz",
+            ],
+            "coachSummaryEs": f"Estándar Duolingo Nivel {score} (Conversación Intermedia) · {english_xp:,} XP · {streak} días de racha.",
+        }
+    if english_xp >= 15000:
+        score = min(59, round(45 + (english_xp - 15000) / 670))
+        return {
+            "duolingoScore": score,
+            "generalStageLabel": "Conversación Inicial",
+            "learningTrack": track,
+            "inferredCefr": "A2",
+            "cefrLabel": f"Nivel {score} · Conversación Inicial",
             "recommendedStartUnit": "u3",
             "convalidatedUnits": ["u1"],
             "masteredTopicsEs": [
-                "Vocabulario esencial A1 y estructuras afirmativas básicas",
-                "Comprensión escrita de frases cotidianas y saludos",
-                "Constancia diaria comprobada en Duolingo",
+                "Saludos, vocabulario básico y frases cotidianas cortas",
             ],
             "focusGapsEs": [
-                "Preposiciones y colocaciones fijas sin calcos (U3: depend on, good at)",
-                "Present Perfect con for/since vs Past Simple (U4)",
-                "Pronunciación natural y enlaces rápidos (TikTok Lab + Shadowing)",
-                "Soltura al responder preguntas abiertas con voz (Alex y Claire)",
+                "Frases prácticas de viajes, comida y conversación diaria",
+                "Ganar soltura hablando en voz alta sin traducir palabra por palabra",
             ],
-            "coachSummaryEs": (
-                f"En Duolingo ya lograste {english_xp:,} XP de inglés con {streak} días de racha. "
-                "Saltamos lo básico de A1 y reforzamos desde U3 para convertir tu conocimiento escrito en inglés hablado real (bilingüe español + inglés)."
-            ),
+            "coachSummaryEs": f"Estándar Duolingo Nivel {score} (Conversación Inicial) · {english_xp:,} XP · {streak} días de racha.",
         }
+    if english_xp >= 5000:
+        score = min(44, round(25 + (english_xp - 5000) / 500))
+        return {
+            "duolingoScore": score,
+            "generalStageLabel": "Base Cotidiana",
+            "learningTrack": track,
+            "inferredCefr": "A2",
+            "cefrLabel": f"Nivel {score} · Base Cotidiana",
+            "recommendedStartUnit": "u2",
+            "convalidatedUnits": ["u1"],
+            "masteredTopicsEs": [
+                "Vocabulario inicial y saludos básicos",
+            ],
+            "focusGapsEs": [
+                "Preguntas prácticas para viajar y charlar en el día a día",
+                "Comprensión auditiva lenta y natural en español + inglés",
+            ],
+            "coachSummaryEs": f"Estándar Duolingo Nivel {score} (Base Cotidiana) · {english_xp:,} XP · {streak} días de racha.",
+        }
+    score = max(10, min(24, round(10 + english_xp / 350)))
     return {
-        "inferredCefr": "A2",
-        "cefrLabel": "A1–A2 (En construcción)",
+        "duolingoScore": score,
+        "generalStageLabel": "Inicial",
+        "learningTrack": track,
+        "inferredCefr": "A1",
+        "cefrLabel": f"Nivel {score} · Inicial",
         "recommendedStartUnit": "u1",
         "convalidatedUnits": [],
         "masteredTopicsEs": [
             "Primer contacto con vocabulario cotidiano en inglés",
         ],
         "focusGapsEs": [
-            "Estructuras base Cambridge (Do/Does, Did, sujeto obligatorio)",
-            "Oído real y pronunciación guiada en español + inglés desde el Día 1",
+            "Frases esenciales para viajes y conversaciones cotidianas",
+            "Oído y pronunciación guiada en español + inglés desde el inicio",
         ],
-        "coachSummaryEs": (
-            f"Llevas {english_xp:,} XP en inglés y {streak} días de racha. Arrancamos con base sólida Cambridge desde U1 con apoyo claro en español."
-        ),
+        "coachSummaryEs": f"Estándar Duolingo Nivel {score} (Inicial) · {english_xp:,} XP · {streak} días de racha.",
     }
 
 
